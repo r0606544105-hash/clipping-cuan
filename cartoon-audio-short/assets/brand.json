@@ -1,0 +1,21 @@
+{
+  "name": "CuanToon",
+  "handle": "@CuanToon",
+  "cta_enabled": true,
+  "cta_text": "Follow CuanToon biar nggak ketinggalan video berikutnya!",
+  "cta_seconds": 2.6,
+  "follow_label": "Follow",
+  "following_label": "Following",
+  "corner_tag": {"enabled": true, "text": "Follow @CuanToon", "from": 3.0, "to": 5.0},
+  "colors": {"accent": "#F2445A", "plum": "#4A2040", "cream": "#FFF6E5", "sub_fill": "#FFFFFF", "sub_active": "#FFD84A"},
+  "promo": {
+    "enabled": false,
+    "mode": "card",
+    "seconds": 3.0,
+    "title": "Nama Produk Digital",
+    "lines": ["Manfaat utama produk", "Bonus / harga spesial"],
+    "button": "Cek link di bio",
+    "icon": "book",
+    "clip": ""
+  }
+}

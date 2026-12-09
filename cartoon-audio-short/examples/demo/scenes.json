@@ -1,0 +1,31 @@
+{
+  "title": "Pedagang yang Kaya karena Satu Koin",
+  "cast": {
+    "budi":   {"preset": "merchant"},
+    "tetangga": {"preset": "office", "shirt": "#F2B84B"}
+  },
+  "scenes": [
+    {"say": "Seorang pedagang jadi kaya cuma karena satu kebiasaan aneh.",
+     "bg": "market", "chars": [{"id": "budi", "face": "money", "pose": "thumb"}],
+     "props": [{"icon": "coin", "screen": true, "x": 800, "y": 560, "size": 220, "at": "kaya"}]},
+    {"say": "Tiap pagi, dia menyisihkan satu koin ke celengan.",
+     "bg": "room", "chars": [{"id": "budi", "x": -150, "face": "happy", "pose": "hold", "hold": "coin"}],
+     "props": [{"icon": "piggy", "x": 190, "y": 0, "size": 260, "at": "celengan"}]},
+    {"say": "Tetangganya tertawa. Satu koin? Buat apa?",
+     "chars": [{"id": "budi", "face": "confused", "pose": "shrug"},
+               {"id": "tetangga", "face": "laugh", "pose": "belly", "act": "laugh@tertawa",
+                "beats": [{"at": "Buat", "pose": "point", "face": "smug"}]}]},
+    {"say": "Sepuluh tahun kemudian, celengannya penuh sampai pecah.",
+     "bg": "room", "light": "golden", "shot": "wide",
+     "chars": [{"id": "budi", "x": -200, "face": "shock", "pose": "scared", "beats": [{"at": "pecah", "act": "jump"}]}],
+     "props": [{"icon": "piggy", "x": 170, "size": 300, "anim": "shake", "until": "pecah"},
+               {"icon": "coins", "x": 170, "size": 280, "at": "pecah"}],
+     "fx": ["coins@pecah", "shake@pecah"]},
+    {"say": "Ternyata, yang bikin kaya bukan jumlahnya, tapi kebiasaannya.",
+     "bg": "studio", "shot": "close", "chars": [{"id": "budi", "face": "proud", "pose": "temple"}],
+     "fx": ["sparkle@kebiasaannya"]},
+    {"say": "Cek ebook Cuan Harian di link bio.",
+     "bg": "studio", "chars": [{"id": "budi", "x": -180, "face": "grin", "pose": "present"}],
+     "props": [{"icon": "book", "text": "CUAN", "x": 200, "y": 300, "size": 260, "anim": "float"}]}
+  ]
+}
