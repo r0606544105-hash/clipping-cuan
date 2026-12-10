@@ -15,7 +15,8 @@ The style reference is a channel studied privately. **Never upload, publish or s
 **Never say the channel's name in a voice-over or description.**
 
 ## User rules (non-negotiable)
-- No captions, labels or title cards in the video (captions are a separate green-screen clip).
+- No labels or title cards in the 3D render. **Subtitles are always made** at the end (skill `captions`): the
+  subtitled film (`<Title> - subtitle.mp4`, burned in, ready to upload), plus the green-screen clip and `captions.srt`.
 - Language comes from the script preamble (`Language:` / `Bahasa:`); default English.
 - Voice: one steady tone, flowing without pauses.
 - Jokes are researched real facts.
@@ -91,7 +92,9 @@ the summary does not cover a problem.
    Every fix = WHERE / PROBLEM / CHANGE / KEEP in frames; fix the 3 worst, re-render only that range.
 10. Final render — **Pre-render QA gate first**, then `render_final.mjs` only. Never plain `npx remotion render`.
 11. Deliver — `ffprobe` check (1440x2560, 30/1, planned duration), then the final mp4 is named with the upload title (`<Video Title>.mp4`, Windows-safe), then `dump_shots.mjs` + `export_extras.py` (captions.srt, shots.edl, stems/).
-    Then the green-screen captions clip (skill `captions`): 10 s test to the user first, full length after OK. Never skip it.
+    Then the subtitles (skill `captions`): 10 s test to the user first, full length after OK. Never skip it. Deliver
+    `<Title> - subtitle.mp4` (burned in, `--burn`), `captions_green.mp4` (for AE) and `captions.srt` (for the upload).
+    Every mp4 sent to the user is H.264 yuv420p + `-movflags +faststart` (a yuvj420p / moov-at-end file does not open on phones).
 
 Mode branch: `World: minecraft` in the script preamble -> voxel pipeline (`src/minecraft`, `mc-*` commands,
 safe-zone check; `frame_check` does not see mobs; keying uses `scripts/mccheck` (mcq + gate), see "Keying toolkit"): `bible/modes/minecraft.md`. Otherwise pick a template above.

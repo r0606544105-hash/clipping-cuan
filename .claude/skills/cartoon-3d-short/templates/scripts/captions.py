@@ -12,6 +12,9 @@
 # Outputs in <out_dir>: captions_green.mp4 (pure #00FF00, film size/fps, silent), captions.json (chunk timings),
 # and with --preview <film.mp4>: captions_preview.mp4 = the film with the green clip keyed on top, same span, with sound.
 # --alpha also writes captions_alpha.mov (ProRes 4444 with real transparency, no keying needed).
+# Always writes captions.srt (same chunks, for the YouTube/TikTok subtitle upload).
+# --burn <film.mp4> writes <out_dir>/<film name> - subtitle.mp4: the WHOLE film with the subtitles burned in, sound
+#   kept, H.264 yuv420p + faststart (plays on phones and in chat apps). Give --dur as the film length.
 import argparse, json, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -24,6 +27,8 @@ ap.add_argument("--w", type=int, default=1440); ap.add_argument("--h", type=int,
 FONT_CANDIDATES = [
     "C:/Windows/Fonts/ariblk.ttf",                                   # Windows: Arial Black
     "/System/Library/Fonts/Supplemental/Arial Black.ttf",            # macOS
+    "/usr/share/fonts/opentype/inter/Inter-Black.otf",               # Linux (fonts-inter)
+    "/usr/share/fonts/truetype/montserrat/Montserrat-Black.ttf",
     "/Library/Fonts/Arial Black.ttf",
     "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
     "/usr/share/fonts/truetype/msttcorefonts/Arial_Black.ttf",       # Linux (ttf-mscorefonts)
@@ -33,8 +38,8 @@ FONT_CANDIDATES = [
 ]
 ap.add_argument("--font", default=next((f for f in FONT_CANDIDATES if os.path.exists(f)), None),
                 help="TTF/OTF font file (default: the first heavy sans found on this OS)")
-ap.add_argument("--size", type=float, default=0.032, help="font size as a fraction of the frame height")
-ap.add_argument("--y", type=float, default=0.715, help="caption centre (capitals middle) as a fraction of the frame height")
+ap.add_argument("--size", type=float, default=None, help="font size as a fraction of the frame height (0.032 green clip, 0.045 with --burn)")
+ap.add_argument("--y", type=float, default=None, help="caption centre (capitals middle) as a fraction of the frame height (0.715, 0.68 with --burn)")
 ap.add_argument("--max-words", type=int, default=3)
 ap.add_argument("--max-width", type=float, default=0.68,
                 help="widest caption as a fraction of the frame width (0.68 = 16 %% clear each side, off the Shorts buttons)")
@@ -45,7 +50,12 @@ ap.add_argument("--strip-punct", action="store_true", help="drop trailing . , ; 
 ap.add_argument("--no-pop", action="store_true");ap.add_argument("--lower", action="store_true", help="keep the script's case")
 ap.add_argument("--preview", default=None, help="film mp4 to key the captions over for a check")
 ap.add_argument("--alpha", action="store_true")
+ap.add_argument("--keep", action="append", default=[], help="phrase never split across captions (repeatable)")
+ap.add_argument("--burn", default=None, help="film mp4: write '<film name> - subtitle.mp4' with the subtitles burned in")
 a = ap.parse_args()
+# burned-in subtitles are read on a phone with no editor in between: bigger, a little higher (still inside the safe zone)
+if a.size is None: a.size = 0.045 if a.burn else 0.032
+if a.y is None: a.y = 0.68 if a.burn else 0.715
 if not a.font or not os.path.exists(a.font):
     sys.exit(f"captions.py: no font found ({a.font!r}). Pass one with --font /path/to/font.ttf")
 
@@ -91,10 +101,21 @@ if cur: phrases.append(cur)
 
 # 2) each phrase is cut into chunks of <= max_words by the cheapest split: no chunk ends on a glue word,
 #    no name is torn in two (Mona | Lisa), no lonely single word, no flash shorter than 0.3 s, fewer chunks preferred
+KEEP = [k.lower().split() for k in a.keep]
+def keep_cut(ph, j):  # a cut before ph[j] that tears a --keep phrase
+    for kp in KEEP:
+        for st0 in range(max(0, j - len(kp) + 1), j):
+            if [bare(x["w"]) for x in ph[st0:st0 + len(kp)]] == [bare(w) for w in kp]: return True
+    return False
+def is_keep(c): return any([bare(x["w"]) for x in c] == [bare(w) for w in kp] for kp in KEEP)
+
 def cost(ph, i, j):
     c = ph[i:j]
+    if j - i > a.max_words and not is_keep(c): return 1e6
+    if j < len(ph) and keep_cut(ph, j): return 1e6
     txt = " ".join(clean(x["w"]) for x in c)
-    k = 1.0 + (40 if text_w(txt if a.lower else txt.upper()) * 1.06 > a.max_width * W and j - i > 1 else 0)
+    over = text_w(txt if a.lower else txt.upper()) * 1.06 / (a.max_width * W)
+    k = 1.0 + (40 + 200 * (over - 1) if over > 1 and j - i > 1 else 0)   # the further over, the worse (shrinks less)
     if j - i == 1 and len(ph) > 1: k += 2
     if bare(c[-1]["w"]) in GLUE and j < len(ph): k += 4
     if j < len(ph) and ph[j]["w"][:1].isupper() and c[-1]["w"][:1].isupper() and j - 1 > 0: k += 4
@@ -106,7 +127,7 @@ for ph in phrases:
     n = len(ph)
     best = [0.0] + [1e9] * n; cut = [0] * (n + 1)
     for j in range(1, n + 1):
-        for i in range(max(0, j - a.max_words), j):
+        for i in range(max(0, j - a.max_words - 1), j):  # one more word only for a --keep phrase
             v = best[i] + cost(ph, i, j)
             if v < best[j]: best[j], cut[j] = v, i
     seg, j = [], n
@@ -126,6 +147,11 @@ for k, c in enumerate(chunks):
                 "f0": max(0, round(s * FPS) - a.lead), "f1": round(e * FPS)})
 os.makedirs(a.out, exist_ok=True)
 json.dump(out, open(os.path.join(a.out, "captions.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+def _ts(t):
+    ms = round(t * 1000); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+with open(os.path.join(a.out, "captions.srt"), "w", encoding="utf-8") as fh:
+    for i, c in enumerate(out, 1):
+        fh.write(f"{i}\n{_ts(c['s'])} --> {_ts(c['e'])}\n{c['text']}\n\n")
 
 # ---------------- one sprite per chunk ----------------
 def sprite(text):
@@ -134,7 +160,7 @@ def sprite(text):
         l, t, r, b = f.getbbox(text, stroke_width=stroke)
         if (r - l + shadow[0]) * 1.06 <= W * a.max_width or f.size < 20: break
         f = ImageFont.truetype(a.font, int(f.size * 0.95))
-        print(f"  shrunk to {f.size}px to fit: {text}")
+    if f.size != font.size: print(f"  shrunk to {f.size}px to fit: {text}")
     # the sprite is centred on the CAPITALS' middle, so a comma or a Q never shifts a caption up or down
     _, ct, _, cb = f.getbbox("H")
     mid = (ct + cb) / 2
@@ -205,6 +231,18 @@ if a.preview:
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a.start), "-t", str(end_t - a.start), "-i", a.preview,
                     "-i", green_path, "-filter_complex",
                     "[1:v]colorkey=0x00FF00:0.30:0.08,despill=type=green[c];[0:v][c]overlay=0:0:shortest=1[v]",
-                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", prev],
-                   check=True)
+                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                    "-movflags", "+faststart", prev], check=True)
     print("preview ->", prev)
+
+# ---------------- the subtitled film (burned in) ----------------
+# keyed from the green clip, so it is exactly what AE would give; the film must start at 0 s (--start 0)
+if a.burn:
+    if a.start: sys.exit("--burn needs --start 0 and --dur = the film length")
+    stem = os.path.splitext(os.path.basename(a.burn))[0]
+    burned = os.path.join(a.out, f"{stem} - subtitle.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a.burn, "-i", green_path, "-filter_complex",
+                    "[1:v]colorkey=0x00FF00:0.30:0.08,despill=type=green[c];[0:v][c]overlay=0:0:shortest=1[v]",
+                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-profile:v", "high", "-crf", "16", "-preset", "slow",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", burned], check=True)
+    print("subtitled film ->", burned)

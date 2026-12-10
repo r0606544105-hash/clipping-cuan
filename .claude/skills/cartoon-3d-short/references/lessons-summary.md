@@ -73,3 +73,12 @@ one-line commands that cost a whole render.
 - Saturation comes from albedo (warm stone, lime grass tips), not the grade.
 - To swing a camera without re-blocking, move the whole layout rigidly with it (`rig` in Court.tsx).
 - Never judge a look test from the two comparison stills only: render a 10-frame strip across the clip and check framing and transitions against the analysis shot table. Two stills hid a hard cut and a subject on the frame edge.
+- [subtitles] every short gets subtitles: `captions.py --burn <film.mp4>` writes `<film> - subtitle.mp4` (burned in,
+  4.5 % at 68 % by default) next to `captions_green.mp4` and `captions.srt`. Seconds to redo; no 3D re-render. (kurir 2026-12-10)
+- [delivery] an mp4 for the user must be yuv420p + `-movflags +faststart`: Remotion's yuvj420p with the moov at the end
+  did not open on the user's phone. (kurir 2026-12-10)
+- [render, no GPU] Linux container without GPU: Chrome GL `swangle` works, but one GPU process serialises every tab, so
+  `--concurrency` does not help. Split the draft into 4 `--range` parts in 4 processes (~4x), concat the `_silent.mp4`s,
+  then mux the mix. ~25 min for 1246 frames at 540x960 on 4 cores. (kurir 2026-12-10)
+- [words] no faster-whisper (pip/huggingface blocked): `scripts/words_fallback.py` (silencedetect + syllables + DP on
+  punctuation); approximate, tell the user. (kurir 2026-12-10)
