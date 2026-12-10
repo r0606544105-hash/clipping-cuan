@@ -1,0 +1,20 @@
+{
+  "title": "Kurir dan Paket Dua Ribu",
+  "cast": {"udin": {"preset": "courier"}, "pak": {"preset": "office"}},
+  "scenes": [
+    {"say": "Seorang kurir mengantar paket ke rumah pak Budi.",
+     "bg": "town", "chars": [{"id": "udin", "face": "happy", "pose": "hold", "hold": "box", "enter": "pop"}]},
+    {"say": "Isinya cuma barang seharga dua ribu rupiah.",
+     "chars": [{"id": "udin", "face": "smug", "pose": "hold", "hold": "box"},
+               {"id": "pak", "face": "shock", "pose": "scared"}],
+     "props": [{"icon": "price", "text": "Rp2.000", "screen": true, "x": 760, "y": 600, "size": 240, "at": "dua"}]},
+    {"say": "Besoknya hujan deras, dia tetap datang lagi.",
+     "bg": "town", "light": "storm", "fx": ["rain@hujan"],
+     "chars": [{"id": "udin", "face": "nervous", "pose": "hold", "hold": "box"}]},
+    {"say": "Ternyata pak Budi checkout seratus paket pakai paylater.",
+     "light": "golden", "shot": "wide",
+     "chars": [{"id": "udin", "x": -200, "face": "shock", "pose": "scared", "beats": [{"at": "seratus", "act": "jump"}]},
+               {"id": "pak", "face": "grin", "pose": "present", "hold": {"icon": "phone", "text": "PAYLATER"}}],
+     "fx": ["shake@seratus"], "twist": true}
+  ]
+}
