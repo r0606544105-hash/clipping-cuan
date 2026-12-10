@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaflet skill GitHub</title>
+<meta name="claude:search" content="Leaflet edukasi berbahasa Indonesia untuk belajar skill GitHub dari nol: alur kerja clone, branch, commit, push, pull request dan merge yang digambar sebagai peta jalur cabang. Berisi contekan perintah Git, fitur GitHub penting, contoh pesan commit, kamus istilah, dan rencana latihan empat minggu. Tampil gelap di layar dan rapi saat dicetak, seperti brosur atau cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a friendly, exact pocket brochure for beginners
+   IDEA a printed leaflet that behaves like a transit map of a Git repository
+   PICTURE the branch graph: main line, a feature branch leaving and merging back, each station a step
+   COLOUR plum-black ground, white ink, rose for the active branch, dusk for main and quiet parts
+   TYPE Inter Tight 300 large for titles, Inter for text, JetBrains Mono for commands
+   LAYOUT title across the top, map full width under it; below, bands of columns; phone stacks */
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fbf7fc;--soft:#d9cfe0;--rose:#ff8fa3;--dusk:#8f7aa8;--panel:#241629;--line:#3b2a44;--code:#2c1b33}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-weight:300;font-size:clamp(36px,5.4vw,52px);max-width:16ch}
+h2{font-weight:300;font-size:clamp(28px,3.4vw,36px);margin-bottom:18px}
+h3{font-weight:600;font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px}
+a{color:var(--rose)}
+code,.cmd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:22px}
+.lead{font-size:17px;color:var(--soft);max-width:60ch;margin:0}
+.scroll{overflow-x:auto}
+.fig{position:relative;min-height:300px;min-width:640px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+svg text{font-family:Inter,sans-serif;font-size:14px;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.note{font-size:13px;color:var(--dusk);margin-top:10px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rose);color:var(--bg);font-weight:600;margin-bottom:10px}
+.steps li.main::before{background:var(--dusk);color:var(--ink)}
+.steps p{color:var(--soft);font-size:15px}
+.steps code{display:block;background:var(--code);border-radius:8px;padding:8px 10px;color:var(--rose)}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--dusk);font-size:14px}
+td.cmd{color:var(--rose);white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.bar h2{margin:0}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rose);background:transparent;color:var(--rose);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--rose) 14%,transparent)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feat div{border-top:2px solid var(--dusk);padding-top:12px}
+.feat p{color:var(--soft);font-size:15px}
+.msg{display:grid;gap:8px;margin:12px 0 18px}
+.msg div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:baseline;background:var(--panel);border-radius:8px;padding:8px 12px}
+.msg b{font-size:13px}
+.ok b{color:var(--rose)}.no b{color:var(--dusk)}
+.no code{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--dusk)}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px}
+dt{font-weight:600;color:var(--rose)}
+dd{margin:0;color:var(--soft);font-size:15px}
+.plan{display:grid;gap:12px}
+.wk{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.wk h3{margin:0;font-size:17px}
+.wk p{margin:0;color:var(--soft);font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(7,14px);gap:4px}
+.cells i{width:14px;height:14px;border-radius:3px;background:var(--line)}
+.foot{border-top:1px solid var(--line)}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.links a{display:block;font-weight:600;margin-bottom:2px}
+.links span{color:var(--soft);font-size:15px}
+.small{font-size:13px;color:var(--dusk);margin-top:22px}
+@media(max-width:900px){.steps,.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.steps,.feat,.links{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;white-space:normal}.wk{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+@media print{
+:root{--bg:#fff;--ink:#14101a;--soft:#3d3445;--rose:#c2334f;--dusk:#6a5584;--panel:#f6f1f8;--line:#ddd3e3;--code:#f6f1f8}
+@page{size:A4;margin:12mm}
+body{font-size:12pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.band{padding:8mm 0}
+button,.note{display:none}
+.steps li,.feat div,.wk,.msg div,tr{break-inside:avoid}
+h2{break-after:avoid}
+.fig{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <h1>Skill GitHub: dari commit pertama sampai pull request</h1>
+   <p class="lead">Git mencatat setiap perubahan kode di komputermu. GitHub menyimpan catatan itu di internet supaya bisa dibagikan, direview, dan dikerjakan bersama tim. Peta di bawah adalah alur kerja yang akan kamu pakai setiap hari.</p>
+  </div>
+  <div class="scroll map"><div class="fig" id="fig"><svg id="graph" role="img" aria-label="Peta cabang Git: clone, branch, commit, push, pull request, lalu merge kembali ke main"></svg></div></div>
+  <p class="note">Garis ungu adalah branch main. Garis merah muda adalah branch fitur yang kamu kerjakan, lalu digabung kembali lewat pull request.</p>
+ </div>
+</header>
+
+<section class="band" id="alur">
+ <div class="wrap">
+  <h2>Alur kerja harian dalam enam langkah</h2>
+  <ol class="steps">
+   <li class="main"><h3>Clone</h3><p>Salin repository dari GitHub ke komputermu, lengkap dengan seluruh riwayatnya.</p><code>git clone https://github.com/akun/repo.git</code></li>
+   <li><h3>Branch</h3><p>Buat cabang baru untuk satu tugas, supaya main tetap stabil.</p><code>git switch -c fitur-login</code></li>
+   <li><h3>Commit</h3><p>Pilih file yang berubah, lalu simpan sebagai satu titik riwayat dengan pesan yang jelas.</p><code>git add . &amp;&amp; git commit -m "Tambah form login"</code></li>
+   <li><h3>Push</h3><p>Kirim commit dari komputermu ke repository di GitHub.</p><code>git push -u origin fitur-login</code></li>
+   <li><h3>Pull request</h3><p>Di halaman repo, klik Compare &amp; pull request. Jelaskan perubahanmu dan minta review dari teman tim.</p><code>Tab "Pull requests" → New</code></li>
+   <li class="main"><h3>Merge</h3><p>Setelah disetujui dan semua cek lulus, gabungkan ke main. Lalu perbarui salinan lokalmu.</p><code>git switch main &amp;&amp; git pull</code></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="contekan">
+ <div class="wrap split">
+  <div>
+   <div class="bar"><h2>Contekan perintah Git</h2><button type="button" id="copy">Salin semua perintah</button></div>
+   <table class="stack" id="cheat"><thead><tr><th>Perintah</th><th>Fungsinya</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div>
+   <h2>Fitur GitHub yang wajib dikenal</h2>
+   <div class="feat" id="feat"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="commit">
+ <div class="wrap split">
+  <div>
+   <h2>Pesan commit yang enak dibaca</h2>
+   <p>Tulis apa yang berubah dalam satu kalimat perintah, maksimal sekitar 50 karakter. Satu commit untuk satu perubahan yang utuh.</p>
+   <div class="msg">
+    <div class="ok"><b>Bagus</b><code>Tambah validasi email di form daftar</code></div>
+    <div class="ok"><b>Bagus</b><code>fix: tombol simpan tidak merespons di HP</code></div>
+    <div class="no"><b>Hindari</b><code>update</code></div>
+    <div class="no"><b>Hindari</b><code>fix lagi2 final bgt</code></div>
+   </div>
+   <h3>Jangan pernah commit</h3>
+   <p>Password, token API, dan file <code>.env</code>. Daftarkan di <code>.gitignore</code> sejak awal. Token yang terlanjur ter-push harus dianggap bocor dan segera diganti.</p>
+  </div>
+  <div>
+   <h2>Kamus singkat</h2>
+   <dl id="kamus"></dl>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rencana">
+ <div class="wrap">
+  <h2>Rencana latihan empat minggu</h2>
+  <div class="plan" id="plan"></div>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <h2>Belajar lebih lanjut, gratis</h2>
+  <div class="links">
+   <div><a href="https://skills.github.com">skills.github.com</a><span>Kursus interaktif GitHub Skills: kamu belajar langsung di repository sendiri.</span></div>
+   <div><a href="https://git-scm.com/book/id/v2">git-scm.com/book/id/v2</a><span>Buku Pro Git, tersedia terjemahan bahasa Indonesia.</span></div>
+   <div><a href="https://docs.github.com">docs.github.com</a><span>Dokumentasi resmi untuk semua fitur GitHub.</span></div>
+  </div>
+  <p class="small">Leaflet edukasi independen, bukan materi resmi GitHub. Untuk mencetak, gunakan Ctrl+P (Cmd+P di Mac), ukuran A4.</p>
+ </div>
+</footer>
+
+<script>
+{
+const cmds=[
+ ['git config --global user.name "Nama"','Atur nama penulis commit (sekali saja per komputer)'],
+ ['git init','Jadikan folder ini repository Git baru'],
+ ['git clone <url>','Salin repository dari GitHub ke komputer'],
+ ['git status','Lihat file yang berubah dan yang siap di-commit'],
+ ['git add <file>','Siapkan file untuk commit berikutnya'],
+ ['git commit -m "pesan"','Simpan perubahan sebagai satu titik riwayat'],
+ ['git log --oneline','Lihat riwayat commit secara ringkas'],
+ ['git diff','Lihat baris yang berubah sebelum di-commit'],
+ ['git switch -c <nama>','Buat branch baru lalu pindah ke sana'],
+ ['git merge <branch>','Gabungkan branch lain ke branch aktif'],
+ ['git pull','Ambil dan gabungkan perubahan terbaru dari GitHub'],
+ ['git push','Kirim commit lokal ke GitHub'],
+ ['git restore <file>','Batalkan perubahan yang belum di-commit'],
+ ['git stash','Simpan sementara perubahan yang belum selesai']
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelector('#cheat tbody').innerHTML=cmds.map(([c,d])=>`<tr><td class="cmd" data-l="Perintah">${esc(c)}</td><td data-l="Fungsinya">${esc(d)}</td></tr>`).join('');
+
+const feats=[
+ ['Issues','Daftar tugas, bug, dan ide. Bisa diberi label, ditugaskan ke orang, dan ditutup otomatis dari commit.'],
+ ['Pull request','Tempat mengusulkan perubahan, berdiskusi, dan memberi review baris per baris sebelum merge.'],
+ ['Actions','Otomatisasi tes, build, dan deploy lewat file YAML di folder .github/workflows.'],
+ ['Pages','Hosting gratis untuk website statis langsung dari repository.'],
+ ['Projects','Papan tugas ala kanban yang terhubung dengan issues dan pull request.'],
+ ['Fork','Salinan repo orang lain di akunmu, untuk berkontribusi ke proyek open source.']
+];
+document.getElementById('feat').innerHTML=feats.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const kamus=[
+ ['Repository','Folder proyek beserta seluruh riwayat perubahannya.'],
+ ['Commit','Satu titik simpan dengan pesan, penulis, dan waktu.'],
+ ['Branch','Jalur kerja terpisah; main adalah jalur utama.'],
+ ['Remote','Alamat repo di server, biasanya bernama origin.'],
+ ['Merge','Menggabungkan riwayat dua branch.'],
+ ['Conflict','Dua branch mengubah baris yang sama; kamu memilih hasil akhirnya.'],
+ ['README','Halaman depan repo: apa proyeknya dan cara memakainya.'],
+ ['.gitignore','Daftar file yang tidak boleh dilacak Git.']
+];
+document.getElementById('kamus').innerHTML=kamus.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');
+
+const plan=[
+ ['Minggu 1','Pasang Git, buat akun GitHub, atur nama dan email. Buat repo pertama dengan README, lalu latih add, commit, dan push setiap hari.',3],
+ ['Minggu 2','Latih branch dan merge di repo sendiri. Sengaja buat conflict kecil lalu selesaikan. Tambahkan .gitignore.',4],
+ ['Minggu 3','Buka issue dan pull request, minta teman mereview. Coba satu kursus di GitHub Skills dan terbitkan halaman dengan Pages.',5],
+ ['Minggu 4','Fork proyek open source, perbaiki hal kecil seperti typo di dokumentasi, dan kirim pull request pertamamu.',6]
+];
+document.getElementById('plan').innerHTML=plan.map(([w,d,n])=>{
+ const cells=Array.from({length:7},(_,i)=>`<i style="${i<n?`background:color-mix(in srgb,var(--rose) ${40+i*9}%,var(--panel))`:''}"></i>`).join('');
+ return `<div class="wk"><h3>${w}</h3><p>${d}</p><div class="cells" aria-label="${n} dari 7 hari latihan">${cells}</div></div>`;
+}).join('');
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(cmds.map(([c,d])=>`${c}   # ${d}`).join('\n'));btn.textContent='Tersalin'}
+ catch(e){btn.textContent='Gagal menyalin, pilih teks tabel'}
+ setTimeout(()=>{btn.textContent='Salin semua perintah'},2200);
+});
+
+const s=document.getElementById('graph');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const cs=getComputedStyle(document.documentElement);
+ const rose=cs.getPropertyValue('--rose').trim(),dusk=cs.getPropertyValue('--dusk').trim(),ink=cs.getPropertyValue('--ink').trim(),panel=cs.getPropertyValue('--panel').trim();
+ const my=H*0.7,fy=H*0.32,X=f=>Math.round(f*W);
+ const curve=(a,b,y1,y2)=>`M${X(a)} ${y1} C${X((a+b)/2)} ${y1} ${X((a+b)/2)} ${y2} ${X(b)} ${y2}`;
+ const dot=(f,y,c,big)=>`<circle cx="${X(f)}" cy="${y}" r="${big?11:8}" fill="${panel}" stroke="${c}" stroke-width="4"/>`;
+ const lab=(f,y,t,c,w)=>`<text x="${X(f)}" y="${y}" text-anchor="middle" fill="${c}" font-weight="${w||400}">${t}</text>`;
+ const pw=118,px=0.77;
+ let o='';
+ o+=`<path d="M${X(0.03)} ${my} H${X(0.97)}" stroke="${dusk}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+ o+=`<path d="${curve(0.17,0.29,my,fy)} H${X(0.82)} ${curve(0.82,0.93,fy,my).replace(/^M[^C]+/,'')}" stroke="${rose}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+ o+=`<text x="${X(0.03)}" y="${my-18}" fill="${dusk}" font-weight="600">main</text>`;
+ o+=`<text x="${X(0.31)}" y="${fy+30}" fill="${rose}" font-weight="600">fitur-login</text>`;
+ o+=dot(0.07,my,dusk,1)+lab(0.07,my+36,'1 clone',ink,600);
+ o+=dot(0.17,my,dusk)+lab(0.17,my+36,'2 branch',ink,600);
+ o+=dot(0.52,my,dusk)+lab(0.52,my+36,'pull dari tim',dusk);
+ o+=dot(0.36,fy,rose)+lab(0.36,fy-24,'3 commit',ink,600);
+ o+=dot(0.49,fy,rose)+lab(0.49,fy-24,'commit',ink);
+ o+=dot(0.62,fy,rose)+lab(0.62,fy-24,'4 push',ink,600);
+ o+=`<rect x="${X(px)-pw/2}" y="${fy-17}" width="${pw}" height="34" rx="17" fill="${rose}"/><text x="${X(px)}" y="${fy+5}" text-anchor="middle" fill="${panel}" style="stroke:none" font-weight="600">5 pull request</text>`;
+ o+=dot(0.93,my,rose,1)+lab(0.93,my+36,'6 merge',ink,600);
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
