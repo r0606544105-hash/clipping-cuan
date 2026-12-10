@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leaflet kemitraan sachet Haratō</title>
-<meta name="claude:search" content="Leaflet kemitraan dua halaman bertema hijau untuk menawarkan minuman sachet kopi dan matcha siap saji kepada pemilik warung, kafe, dan hotel. Menampilkan tujuh gelas minuman polos tanpa merek, angka modal, harga jual dan untung per sachet, daftar lengkap keuntungan mitra, kalkulator untung bulanan, dan kolom kontak. Siap dicetak A4 seperti brosur atau flyer promosi.">
+<meta name="claude:search" content="Leaflet kemitraan dua halaman bertema hijau untuk menawarkan minuman sachet kopi dan matcha siap saji kepada pemilik warung, kafe, dan hotel. Menampilkan delapan gelas minuman polos tanpa merek, angka modal, harga jual dan untung per sachet, daftar lengkap keuntungan mitra, kalkulator untung bulanan, dan kolom kontak. Siap dicetak A4 seperti brosur atau flyer promosi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a lively, confident sales leaflet for small shop and cafe owners
    IDEA a printed two-sided A4 leaflet handed over at a counter: front sells the drinks, back proves the money
-   PICTURE seven plain cups standing in a row on a leaf-green counter, ready for the partner's own logo
+   PICTURE eight plain cups standing in a row on a leaf-green counter, ready for the partner's own logo
    COLOUR deep matcha #0c4a2a ground, leaf green #2f9e4f, fresh lime #c9ef6b accent, cream #fbf8ee panels
    TYPE Plus Jakarta Sans 800 for headings and figures, 500 for text
    LAYOUT each sheet is one A4 page; on screen sheets flow full width; below 600px cups wrap and cards stack */
@@ -31,16 +31,16 @@ p{margin:0}
 .hero h1{color:#fff;max-width:15ch}
 .hero .lead{font-size:18px;margin-top:12px;max-width:40ch;color:var(--onDeep)}
 .stage{position:relative;padding:8px clamp(12px,3vw,32px) 0}
-.cups{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:end;z-index:1}
+.cups{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;z-index:1}
 .cups figure{margin:0;text-align:center}
 .cups figcaption{display:none}
 .tw{overflow-x:auto}
-.cups img{display:block;width:118%;max-width:none;margin-left:-9%;filter:drop-shadow(0 10px 6px rgba(0,30,10,.35))}
+.cups img{display:block;width:108%;max-width:none;margin-left:-4%;filter:drop-shadow(0 10px 6px rgba(0,30,10,.35))}
 .counter{background:var(--leaf);margin-top:-34px;padding:46px clamp(12px,3vw,32px) 18px;position:relative}
 .counter::before{content:"";position:absolute;left:0;right:0;top:-1px;height:14px;background:linear-gradient(var(--deep),transparent);opacity:.35}
-.names{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;color:#fff;font-weight:700;font-size:13px;line-height:1.2}
+.names{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;text-align:center;color:#fff;font-weight:700;font-size:13px;line-height:1.2}
 .names span{display:block}
-.series{display:grid;grid-template-columns:3fr 4fr;gap:4px;margin-top:10px}
+.series{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px}
 .series div{border-top:2px solid var(--lime);color:var(--lime);font-weight:800;font-size:13px;padding-top:4px;text-align:center}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--lime);color:var(--deep)}
 .figs div{padding:16px clamp(12px,2vw,22px);border-left:1px solid rgba(12,74,42,.18)}
@@ -86,7 +86,7 @@ td.big{font-weight:800;color:var(--leaf)}
 .core{margin-top:18px}
 .money .quote{display:none}
 @media(max-width:720px){.front,.money,.cta{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}.figs div:nth-child(n+3){border-top:1px solid rgba(12,74,42,.18)}}
-@media(max-width:600px){.sheet{margin:0}.ben{grid-template-columns:minmax(0,1fr)}.cups,.names{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}.series{display:none}.names span{font-size:12px}.cups img{width:100%;margin-left:0}.cups figcaption{display:block;color:#fff;font-weight:700;font-size:12px;line-height:1.2;margin-top:4px}.cups{grid-template-columns:repeat(3,minmax(0,1fr))}.cups figure:last-child{grid-column:2}.names{display:none}.counter{margin-top:-20px;padding-top:24px}.stage{padding-bottom:24px}th,td{padding:8px}}
+@media(max-width:600px){.sheet{margin:0}.ben{grid-template-columns:minmax(0,1fr)}.cups,.names{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}.series{display:none}.names span{font-size:12px}.cups img{width:100%;margin-left:0}.cups figcaption{display:block;color:#fff;font-weight:700;font-size:12px;line-height:1.2;margin-top:4px}.cups{grid-template-columns:repeat(4,minmax(0,1fr))}.names{display:none}.counter{margin-top:-20px;padding-top:24px}.stage{padding-bottom:24px}th,td{padding:8px}}
 @media print{
 @page{size:A4;margin:0}
 body{background:#fff;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -138,7 +138,7 @@ h1{font-size:38px;max-width:19ch}
   </div>
   <div class="counter">
    <div class="names" id="names"></div>
-   <div class="series"><div>Matcha series</div><div>Coffee series</div></div>
+   <div class="series"><div>Matcha series</div><div>Signature drinks</div></div>
   </div>
  </div>
  <div class="figs">
@@ -209,13 +209,14 @@ h1{font-size:38px;max-width:19ch}
 <script>
 {
 const menu=[
+ ['strawberry-matcha','Strawberry Matcha'],
+ ['corn-latte','Corn Latte'],
+ ['choco-lava','Choco Lava'],
  ['matcha-latte','Matcha Latte'],
- ['matcha-strawberry','Matcha Strawberry'],
- ['matcha-corn-latte','Matcha Corn Latte'],
+ ['butterscotch','Butterscotch'],
+ ['kopi-gula-aren','Kopi Gula Aren'],
  ['matcha-shotgun','Matcha Shotgun'],
- ['creamy-coffee-latte','Creamy Coffee Latte'],
- ['butterscotch-sea-salt-latte','Butterscotch Sea Salt Latte'],
- ['kopi-gula-aren','Kopi Gula Aren']
+ ['creamy-caffe-latte','Creamy Caffe Latte']
 ];
 document.getElementById('cups').innerHTML=menu.map(([f,n])=>`<figure><img src="img/${f}.webp" alt="${n} dalam gelas polos"><figcaption>${n}</figcaption></figure>`).join('');
 document.getElementById('names').innerHTML=menu.map(([,n])=>`<span>${n}</span>`).join('');
@@ -235,9 +236,9 @@ const ben=[
   ['Tidak ada bahan terbuang.','Kemasan per porsi, tidak ada stok yang basi atau kedaluwarsa.'],
   ['Rasa sama di setiap sachet.','Kualitas tidak bergantung pada siapa yang menyajikan.']]],
  ['Menambah pelanggan dan penjualan',[
-  ['Memperkaya menu.','Tujuh varian langsung tersedia: tiga matcha dan empat kopi.'],
+  ['Memperkaya menu.','Delapan varian langsung tersedia: empat Matcha series dan empat Signature drinks.'],
   ['Menarik pelanggan baru.','Matcha menjangkau pelanggan yang tidak minum kopi: satu etalase, dua pasar.'],
-  ['Menu kekinian.','Butterscotch Sea Salt Latte dan Matcha Strawberry digemari anak muda.']]],
+  ['Menu kekinian.','Varian seperti Butterscotch, Strawberry Matcha, dan Choco Lava digemari anak muda.']]],
  ['Untung yang jelas',[
   ['Harga jual bebas.','Rekomendasi Rp13.000, untung Rp3.000 per sachet.'],
   ['Bisa dihitung sejak awal.','Jual 20 sachet sehari, dapat sekitar Rp1,8 juta per bulan.'],
