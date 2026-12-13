@@ -1,0 +1,834 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.72,
+   "end": 1.02,
+   "name": "stand-up cloth rustle",
+   "layer": "foley",
+   "sync": "rise from bed"
+  },
+  {
+   "time": 1.165,
+   "end": 1.325,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 0"
+  },
+  {
+   "time": 1.415,
+   "end": 1.575,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 0"
+  },
+  {
+   "time": 1.665,
+   "end": 1.825,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 0"
+  },
+  {
+   "time": 1.915,
+   "end": 2.075,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 0"
+  },
+  {
+   "time": 2.25,
+   "end": 2.87,
+   "name": "phone buzz",
+   "layer": "foley",
+   "sync": "buzz in pocket"
+  },
+  {
+   "time": 3.0,
+   "end": 3.16,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 2"
+  },
+  {
+   "time": 3.28,
+   "end": 3.9,
+   "name": "phone buzz",
+   "layer": "foley",
+   "sync": "buzz in pocket"
+  },
+  {
+   "time": 3.868,
+   "end": 4.028,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 1"
+  },
+  {
+   "time": 4.082,
+   "end": 4.242,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 1"
+  },
+  {
+   "time": 4.295,
+   "end": 4.455,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 1"
+  },
+  {
+   "time": 4.48,
+   "end": 4.8,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 4.74,
+   "end": 5.19,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 5.05,
+   "end": 5.21,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 3"
+  },
+  {
+   "time": 5.11,
+   "end": 5.27,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 4"
+  },
+  {
+   "time": 5.17,
+   "end": 5.33,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 5"
+  },
+  {
+   "time": 5.24,
+   "end": 5.54,
+   "name": "stand-up cloth rustle",
+   "layer": "foley",
+   "sync": "rise from bed"
+  },
+  {
+   "time": 5.465,
+   "end": 5.625,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 2"
+  },
+  {
+   "time": 5.615,
+   "end": 5.775,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 2"
+  },
+  {
+   "time": 5.62,
+   "end": 5.67,
+   "name": "TV click on",
+   "layer": "foley",
+   "sync": "TV turns on"
+  },
+  {
+   "time": 5.64,
+   "end": 6.62,
+   "name": "TV chatter",
+   "layer": "foley",
+   "sync": "TV running"
+  },
+  {
+   "time": 6.025,
+   "end": 6.185,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 3"
+  },
+  {
+   "time": 6.215,
+   "end": 6.375,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 3"
+  },
+  {
+   "time": 6.34,
+   "end": 6.69,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 6.598,
+   "end": 6.628,
+   "name": "TV off (cut)",
+   "layer": "foley",
+   "sync": "cut to night 3"
+  },
+  {
+   "time": 6.6,
+   "end": 6.69,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 6"
+  },
+  {
+   "time": 6.645,
+   "end": 6.735,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 7"
+  },
+  {
+   "time": 6.69,
+   "end": 6.78,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 8"
+  },
+  {
+   "time": 6.735,
+   "end": 6.825,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 9"
+  },
+  {
+   "time": 6.78,
+   "end": 6.87,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 10"
+  },
+  {
+   "time": 6.825,
+   "end": 6.915,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 11"
+  },
+  {
+   "time": 6.87,
+   "end": 6.96,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 12"
+  },
+  {
+   "time": 6.915,
+   "end": 7.005,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 13"
+  },
+  {
+   "time": 6.96,
+   "end": 7.05,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 14"
+  },
+  {
+   "time": 7.0,
+   "end": 7.5,
+   "name": "yawn stretch rustle",
+   "layer": "foley",
+   "sync": "arms up"
+  },
+  {
+   "time": 7.005,
+   "end": 7.095,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 15"
+  },
+  {
+   "time": 7.05,
+   "end": 7.14,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 16"
+  },
+  {
+   "time": 7.095,
+   "end": 7.185,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "DAY 17"
+  },
+  {
+   "time": 7.42,
+   "end": 7.82,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 8.0,
+   "end": 13.0,
+   "name": "clock ticking faster and faster",
+   "layer": "ambience",
+   "sync": "clock hands spin"
+  },
+  {
+   "time": 8.05,
+   "end": 8.14,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.135,
+   "end": 8.225,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.22,
+   "end": 8.31,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.305,
+   "end": 8.395,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.39,
+   "end": 8.48,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.475,
+   "end": 8.565,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.56,
+   "end": 8.65,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.645,
+   "end": 8.735,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.73,
+   "end": 8.82,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.815,
+   "end": 8.905,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.9,
+   "end": 8.99,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 8.985,
+   "end": 9.075,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 9.07,
+   "end": 9.16,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 9.155,
+   "end": 9.245,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 9.24,
+   "end": 9.33,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 9.325,
+   "end": 9.415,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 9.41,
+   "end": 9.5,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 9.45,
+   "end": 10.45,
+   "name": "rain on the window",
+   "layer": "ambience",
+   "sync": "window rain state"
+  },
+  {
+   "time": 9.495,
+   "end": 9.585,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 9.58,
+   "end": 9.67,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2026"
+  },
+  {
+   "time": 9.665,
+   "end": 9.755,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 9.75,
+   "end": 9.84,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 9.835,
+   "end": 9.925,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 9.92,
+   "end": 10.01,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.005,
+   "end": 10.095,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.09,
+   "end": 10.18,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.175,
+   "end": 10.265,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.26,
+   "end": 10.35,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.345,
+   "end": 10.435,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.35,
+   "end": 11.3,
+   "name": "winter wind",
+   "layer": "ambience",
+   "sync": "window snow state"
+  },
+  {
+   "time": 10.43,
+   "end": 10.52,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.515,
+   "end": 10.605,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.6,
+   "end": 10.69,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.685,
+   "end": 10.775,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.77,
+   "end": 10.86,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.855,
+   "end": 10.945,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 10.94,
+   "end": 11.03,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 11.025,
+   "end": 11.115,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 11.11,
+   "end": 11.2,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 11.195,
+   "end": 11.285,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 11.28,
+   "end": 11.37,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2035"
+  },
+  {
+   "time": 11.365,
+   "end": 11.455,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 11.475,
+   "end": 11.565,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 11.585,
+   "end": 11.675,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 11.695,
+   "end": 11.785,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 11.805,
+   "end": 11.895,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 11.915,
+   "end": 12.005,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 12.025,
+   "end": 12.115,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 12.135,
+   "end": 12.225,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 12.245,
+   "end": 12.335,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 12.355,
+   "end": 12.445,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 12.465,
+   "end": 12.555,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 12.575,
+   "end": 12.665,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 12.685,
+   "end": 12.775,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 12.795,
+   "end": 12.885,
+   "name": "calendar page flip",
+   "layer": "foley",
+   "sync": "2050"
+  },
+  {
+   "time": 13.0,
+   "end": 13.04,
+   "name": "phone screen off",
+   "layer": "foley",
+   "sync": "screen goes dark"
+  },
+  {
+   "time": 13.7,
+   "end": 14.25,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 14.36,
+   "end": 14.56,
+   "name": "cane grabbed",
+   "layer": "foley",
+   "sync": "hand closes on cane"
+  },
+  {
+   "time": 14.55,
+   "end": 15.0,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 15.07,
+   "end": 15.21,
+   "name": "cane tap",
+   "layer": "foley",
+   "sync": "cane tip lands"
+  },
+  {
+   "time": 15.145,
+   "end": 15.365,
+   "name": "footstep (old, heavy)",
+   "layer": "foley",
+   "sync": "foot contact walk 4"
+  },
+  {
+   "time": 15.47,
+   "end": 15.61,
+   "name": "cane tap",
+   "layer": "foley",
+   "sync": "cane tip lands"
+  },
+  {
+   "time": 15.545,
+   "end": 15.765,
+   "name": "footstep (old, heavy)",
+   "layer": "foley",
+   "sync": "foot contact walk 4"
+  },
+  {
+   "time": 15.87,
+   "end": 16.01,
+   "name": "cane tap",
+   "layer": "foley",
+   "sync": "cane tip lands"
+  },
+  {
+   "time": 15.945,
+   "end": 16.165,
+   "name": "footstep (old, heavy)",
+   "layer": "foley",
+   "sync": "foot contact walk 4"
+  },
+  {
+   "time": 16.27,
+   "end": 16.41,
+   "name": "cane tap",
+   "layer": "foley",
+   "sync": "cane tip lands"
+  },
+  {
+   "time": 16.345,
+   "end": 16.565,
+   "name": "footstep (old, heavy)",
+   "layer": "foley",
+   "sync": "foot contact walk 4"
+  },
+  {
+   "time": 17.16,
+   "end": 17.58,
+   "name": "dust blow",
+   "layer": "foley",
+   "sync": "breath on guitar"
+  },
+  {
+   "time": 17.24,
+   "end": 18.14,
+   "name": "dust scatter",
+   "layer": "foley",
+   "sync": "dust particles"
+  },
+  {
+   "time": 17.74,
+   "end": 17.94,
+   "name": "guitar lifted",
+   "layer": "foley",
+   "sync": "neck grip"
+  },
+  {
+   "time": 17.84,
+   "end": 17.98,
+   "name": "cane rests on stool",
+   "layer": "foley",
+   "sync": "cane knock"
+  },
+  {
+   "time": 18.12,
+   "end": 18.52,
+   "name": "stool creak",
+   "layer": "foley",
+   "sync": "old man sits on stool"
+  },
+  {
+   "time": 18.53,
+   "end": 20.0,
+   "name": "guitar pluck (high E)",
+   "layer": "foley",
+   "sync": "first string"
+  },
+  {
+   "time": 18.9,
+   "end": 19.02,
+   "name": "distant morning bird",
+   "layer": "ambience",
+   "sync": "sunrise"
+  },
+  {
+   "time": 19.2,
+   "end": 20.0,
+   "name": "soft strum",
+   "layer": "foley",
+   "sync": "strumming hand"
+  },
+  {
+   "time": 19.25,
+   "end": 19.37,
+   "name": "distant morning bird",
+   "layer": "ambience",
+   "sync": "sunrise"
+  },
+  {
+   "time": 19.5,
+   "end": 19.62,
+   "name": "distant morning bird",
+   "layer": "ambience",
+   "sync": "sunrise"
+  },
+  {
+   "time": 19.64,
+   "end": 20.0,
+   "name": "soft strum",
+   "layer": "foley",
+   "sync": "strumming hand"
+  }
+ ]
+}
