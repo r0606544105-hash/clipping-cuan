@@ -27,5 +27,29 @@
     "video_id": "lVrlVELZNu0",
     "publish_at": "2026-12-14T12:00:00Z",
     "uploaded_from_sha": "fa362fc5c5ea32dcb3f46c433eac51f99f75d07d"
+  },
+  {
+    "slug": "five-more-minutes",
+    "status": "ready",
+    "mp4": "projects/five-more-minutes/output/five-more-minutes_9x16.mp4",
+    "commit": "b4fe269a5d8f632bb0d2773dabdfe7472f8382d3",
+    "title": "Five More Minutes… ⏰ #shorts",
+    "description": "Five more minutes… every single morning. ⏰\n\nWhat do you always say \"five more minutes\" to? Tell me in the comments 👇\n\n#stickman #shorts #motivation #procrastination #morningroutine #wakeup",
+    "tags": [
+      "stickman",
+      "five more minutes",
+      "snooze",
+      "alarm clock",
+      "procrastination",
+      "motivation",
+      "morning routine",
+      "wake up early",
+      "life lesson",
+      "animated short",
+      "time flies"
+    ],
+    "pinned_comment": "What do you always say \"five more minutes\" to?",
+    "made": "2026-12-14",
+    "review": "Quality gate passed (see projects/five-more-minutes/README.md); not listened to in real time."
   }
 ]
