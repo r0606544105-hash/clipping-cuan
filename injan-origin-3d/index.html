@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Injan Origin — Kopi Robusta dan Kayu Manis Kerinci</title>
+<meta name="description" content="Kami menghadirkan kekayaan hasil bumi Kerinci melalui kopi dan kayu manis pilihan. Rooted in Nature, Grown with Integrity.">
+<meta name="theme-color" content="#2a1810">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loader" aria-hidden="true"><span></span></div>
+
+<header class="hero see" id="top">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top"><img src="img/logo.jpg" alt="Injan Origin"></a>
+      <div><a href="#produk">Produk</a><a href="#pesan">Cara pesan</a><a href="#kontak">Kontak</a></div>
+    </nav>
+    <div class="hero-body">
+      <p class="tag rv">Kerinci, Jambi · 700–900 mdpl</p>
+      <h1 class="rv">Dari petani untuk negeri.</h1>
+      <p class="rv">Kami menghadirkan kekayaan hasil bumi Kerinci melalui kopi dan kayu manis pilihan, dengan mengutamakan kualitas, keaslian, serta hubungan yang berintegritas bersama para petani lokal.</p>
+      <p class="tag rv">Injan Origin — Rooted in Nature, Grown with Integrity.</p>
+      <div class="rv">
+        <a class="btn" href="https://wa.me/6281532656362?text=Halo%20Injan%20Origin%2C%20saya%20mau%20tanya%20harga%20dan%20sampel.">Pesan lewat WhatsApp</a><a class="btn ghost" href="#produk">Lihat produk</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scroll<i></i></div>
+</header>
+
+<main>
+<section class="solid"><div class="wrap">
+  <h2 class="rv">Tentang kami</h2>
+  <p class="about rv">Injan Origin berasal dari Kerinci, Jambi. Kopi robusta kami tumbuh di ketinggian 700–900 mdpl. Kayu manis Kerinci sendiri dikenal sebagai salah satu cassia vera unggulan dunia, tumbuh subur di dataran tinggi Kerinci dan dipanen dari kebun petani setempat. Kami menjual langsung dari petani, tanpa banyak perantara, untuk kafe, roastery, toko rempah, dan reseller di seluruh Indonesia.</p>
+</div></section>
+
+<section id="produk" class="solid" style="padding-top:0"><div class="wrap">
+  <h2 class="rv">Produk kami</h2>
+  <p class="lead rv">Harga menyesuaikan jumlah dan tujuan. Hubungi kami untuk harga terbaru.</p>
+  <div class="grid">
+    <article class="prod rv tilt">
+      <img src="img/produk-kopi.jpg" alt="Biji kopi mentah dan secangkir kopi seduh" loading="lazy">
+      <h3>Kopi robusta Kerinci</h3>
+      <p>Tersedia dalam bentuk mentah (green bean) dan sangrai.</p>
+      <dl>
+        <div><dt>Asal</dt><dd>Kerinci, Jambi</dd></div>
+        <div><dt>Ketinggian</dt><dd>700–900 mdpl</dd></div>
+        <div><dt>Pengolahan</dt><dd>Kering</dd></div>
+        <div><dt>Green bean</dt><dd>Asalan, kemasan karung. Minimum 20 kg</dd></div>
+        <div><dt>Sangrai</dt><dd>Kemasan plastik. Minimum 5 kg</dd></div>
+        <div><dt>Kapasitas</dt><dd>Sekitar 300–1.000 kg per bulan</dd></div>
+      </dl>
+    </article>
+    <article class="prod cin rv tilt">
+      <img src="img/produk-kayumanis.jpg" alt="Kayu manis batang Kerinci" loading="lazy">
+      <h3>Kayu manis Kerinci</h3>
+      <p>Batang dan stik, dikeringkan alami.</p>
+      <dl>
+        <div><dt>Asal</dt><dd>Kerinci, Jambi</dd></div>
+        <div><dt>Bentuk</dt><dd>Batang (KM, KF, dan KS) dan stik</dd></div>
+        <div><dt>Kemasan</dt><dd>Batang dalam karung, stik dalam plastik</dd></div>
+        <div><dt>Minimum</dt><dd>Hubungi kami</dd></div>
+        <div><dt>Kapasitas</dt><dd>Sekitar 300–1.000 kg per bulan</dd></div>
+      </dl>
+    </article>
+  </div>
+</div></section>
+
+<!-- Interlude 3D: kamera terbang keluar ke lereng Kerinci -->
+<section class="film see" id="film" aria-label="Asal Kerinci">
+  <div class="film-sticky">
+    <p class="film-line" data-at="0.08"><span>Tumbuh di lereng</span> dataran tinggi Kerinci.</p>
+    <p class="film-line" data-at="0.36"><span>700–900 mdpl,</span> dipanen dari kebun petani setempat.</p>
+    <p class="film-line" data-at="0.64"><span>Rooted in Nature,</span> Grown with Integrity.</p>
+  </div>
+</section>
+
+<section class="solid"><div class="wrap">
+  <h2 class="rv">Kopi Robusta Kerinci</h2>
+  <p class="lead rv">Foto kopi robusta dari kebun dan hasil panen kami.</p>
+  <div class="gal">
+    <figure class="rv"><img src="img/kebun-kopi.jpg" alt="Pohon kopi berbuah di kebun" loading="lazy"><figcaption>Pohon kopi berbuah di kebun</figcaption></figure>
+    <figure class="rv"><img src="img/greenbean-karung.jpg" alt="Green bean robusta dalam karung" loading="lazy"><figcaption>Robusta Green Bean Grade 3</figcaption></figure>
+    <figure class="rv"><img src="img/greenbean-dekat.jpg" alt="Green bean robusta dari dekat" loading="lazy"><figcaption>Robusta Green Bean Grade 3</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="solid" style="padding-top:0"><div class="wrap">
+  <h2 class="rv">Kayu manis Kerinci</h2>
+  <p class="lead rv">Batang dan stik kayu manis pilihan dari Kerinci.</p>
+  <div class="cgal">
+    <figure class="rv"><img src="img/kayumanis-stik.jpg" alt="Kayu manis stik dalam bungkus jaring" loading="lazy"><figcaption>Kayu manis stik</figcaption></figure>
+    <figure class="rv"><img src="img/kayumanis-batang.jpg" alt="Kayu manis batang dari dekat" loading="lazy"><figcaption>Kayu manis batang (KM, KF, dan KS)</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="pesan" class="solid" style="padding-top:0"><div class="wrap">
+  <h2 class="rv">Cara memesan</h2>
+  <p class="lead rv">Mudah dan jelas, dari pesan pertama sampai barang tiba.</p>
+  <ol class="steps">
+    <li class="rv"><b>Hubungi kami</b><span>Lewat WhatsApp: sebutkan produk, jumlah, dan kota tujuan.</span></li>
+    <li class="rv"><b>Sepakati harga</b><span>Kami kirim harga dan nomor rekening lewat WhatsApp.</span></li>
+    <li class="rv"><b>Pembayaran</b><span>Transfer ke rekening yang kami berikan.</span></li>
+    <li class="rv"><b>Barang dikirim</b><span>Diproses sekitar 2 hari, kami kirim nomor resi.</span></li>
+  </ol>
+</div></section>
+
+<section class="solid" style="padding-top:0"><div class="wrap facts">
+  <div class="rv"><h3>Cocok untuk</h3><p>Kafe dan roastery, toko rempah dan bahan kue, produsen minuman, serta reseller.</p></div>
+  <div class="rv"><h3>Pengiriman</h3><p>Ke seluruh Indonesia lewat ekspedisi. Untuk pesanan dalam jumlah besar, ongkir ditanggung Injan Origin. Hubungi kami untuk ketentuannya.</p></div>
+  <div class="rv"><h3>Waktu proses</h3><p>Sekitar 2 hari setelah pembayaran diterima. Kami membalas pesan setiap hari.</p></div>
+</div></section>
+
+<section id="kontak" class="contact see"><div class="wrap">
+  <h2 class="rv">Hubungi Injan Origin</h2>
+  <p class="lead rv">Kirim pesan berisi produk, jumlah kebutuhan, dan kota tujuan. Kami membalas setiap hari.</p>
+  <ul class="rv">
+    <li>WhatsApp: <a href="https://wa.me/6281532656362">0815 3265 6362</a></li>
+    <li>Email: <a href="mailto:injanorigin@gmail.com">injanorigin@gmail.com</a></li>
+    <li>Instagram: <a href="https://instagram.com/injan_origin">@injan_origin</a></li>
+    <li>Lokasi: Kerinci, Jambi</li>
+  </ul>
+  <a class="btn rv" href="https://wa.me/6281532656362?text=Halo%20Injan%20Origin%2C%20saya%20mau%20tanya%20harga%20dan%20sampel.">Pesan lewat WhatsApp</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Injan Origin, Kerinci, Jambi. Dari petani untuk negeri.</div></footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
