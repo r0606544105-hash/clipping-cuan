@@ -1,0 +1,757 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 0.41,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 0.376,
+   "end": 0.536,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 0.6,
+   "end": 8.0,
+   "name": "morning city hum",
+   "layer": "ambience",
+   "sync": "window daylight"
+  },
+  {
+   "time": 0.7,
+   "end": 3.4,
+   "name": "7:05 train arrives, waits, departs",
+   "layer": "foley",
+   "sync": "train in window (world.train_positions)"
+  },
+  {
+   "time": 1.55,
+   "end": 1.88,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 1.846,
+   "end": 2.006,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 2.4,
+   "end": 2.65,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 2.616,
+   "end": 2.776,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 3.15,
+   "end": 3.33,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 3.296,
+   "end": 3.456,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 3.62,
+   "end": 5.6,
+   "name": "late train arrives and pulls away",
+   "layer": "foley",
+   "sync": "train in window"
+  },
+  {
+   "time": 3.86,
+   "end": 4.21,
+   "name": "blanket thrown back",
+   "layer": "foley",
+   "sync": "blanket moves"
+  },
+  {
+   "time": 3.92,
+   "end": 4.22,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 4.2,
+   "end": 4.45,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 4.542,
+   "end": 4.702,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 0"
+  },
+  {
+   "time": 4.728,
+   "end": 4.888,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 0"
+  },
+  {
+   "time": 4.915,
+   "end": 5.075,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 0"
+  },
+  {
+   "time": 5.62,
+   "end": 6.32,
+   "name": "defeated sigh",
+   "layer": "foley",
+   "sync": "shoulders slump"
+  },
+  {
+   "time": 6.0,
+   "end": 7.6,
+   "name": "day-2 train departs",
+   "layer": "foley",
+   "sync": "train in window"
+  },
+  {
+   "time": 6.04,
+   "end": 6.28,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 6.246,
+   "end": 6.406,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 6.47,
+   "end": 6.65,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 6.616,
+   "end": 6.776,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 6.84,
+   "end": 7.0,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 6.966,
+   "end": 7.126,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 7.3,
+   "end": 7.6,
+   "name": "prop up rustle",
+   "layer": "foley",
+   "sync": "blanket moves"
+  },
+  {
+   "time": 7.34,
+   "end": 7.64,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 7.7,
+   "end": 8.1,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 8.0,
+   "end": 8.25,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 8.12,
+   "end": 8.34,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 8.2,
+   "end": 12.4,
+   "name": "rain / winter wind flashes",
+   "layer": "ambience",
+   "sync": "window weather per jump"
+  },
+  {
+   "time": 8.216,
+   "end": 8.376,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 8.24,
+   "end": 12.56,
+   "name": "time-lapse train swishes",
+   "layer": "foley",
+   "sync": "blurred trains, one per snooze"
+  },
+  {
+   "time": 8.54,
+   "end": 8.87,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 8.74,
+   "end": 8.96,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 8.836,
+   "end": 8.996,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 9.048,
+   "end": 9.378,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 9.248,
+   "end": 9.468,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 9.344,
+   "end": 9.504,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 9.465,
+   "end": 9.795,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 9.665,
+   "end": 9.885,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 9.761,
+   "end": 9.921,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 9.807,
+   "end": 10.137,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 10.007,
+   "end": 10.227,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 10.103,
+   "end": 10.263,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 10.247,
+   "end": 10.417,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 10.287,
+   "end": 10.507,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 10.383,
+   "end": 10.543,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 10.477,
+   "end": 10.647,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 10.517,
+   "end": 10.737,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 10.613,
+   "end": 10.773,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 10.674,
+   "end": 10.836,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 10.706,
+   "end": 10.926,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 10.802,
+   "end": 10.962,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 10.857,
+   "end": 11.006,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 10.876,
+   "end": 11.096,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 10.972,
+   "end": 11.132,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 11.027,
+   "end": 11.176,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 11.046,
+   "end": 11.266,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 11.142,
+   "end": 11.302,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 11.197,
+   "end": 11.346,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 11.216,
+   "end": 11.436,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 11.312,
+   "end": 11.472,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 11.367,
+   "end": 11.516,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 11.386,
+   "end": 11.606,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 11.482,
+   "end": 11.642,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 11.537,
+   "end": 11.686,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 11.556,
+   "end": 11.776,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 11.652,
+   "end": 11.812,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 11.707,
+   "end": 11.856,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 11.726,
+   "end": 11.946,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 11.822,
+   "end": 11.982,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 11.877,
+   "end": 12.026,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 11.896,
+   "end": 12.116,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 11.992,
+   "end": 12.152,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 12.047,
+   "end": 12.196,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 12.066,
+   "end": 12.286,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 12.162,
+   "end": 12.322,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 12.217,
+   "end": 12.366,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 12.236,
+   "end": 12.456,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "clock year flips"
+  },
+  {
+   "time": 12.332,
+   "end": 12.492,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 12.4,
+   "end": 12.58,
+   "name": "dying alarm ring",
+   "layer": "foley",
+   "sync": "last ring fades"
+  },
+  {
+   "time": 12.62,
+   "end": 13.17,
+   "name": "clock powers down",
+   "layer": "foley",
+   "sync": "display dies"
+  },
+  {
+   "time": 13.66,
+   "end": 14.21,
+   "name": "old man pushes blanket away",
+   "layer": "foley",
+   "sync": "blanket moves"
+  },
+  {
+   "time": 14.0,
+   "end": 16.95,
+   "name": "last train departs",
+   "layer": "foley",
+   "sync": "train in window"
+  },
+  {
+   "time": 14.05,
+   "end": 14.5,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 14.62,
+   "end": 15.02,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 14.95,
+   "end": 15.45,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 15.445,
+   "end": 15.665,
+   "name": "footstep (old, slow)",
+   "layer": "foley",
+   "sync": "foot contact walk 1"
+  },
+  {
+   "time": 15.745,
+   "end": 15.965,
+   "name": "footstep (old, slow)",
+   "layer": "foley",
+   "sync": "foot contact walk 1"
+  },
+  {
+   "time": 16.045,
+   "end": 16.265,
+   "name": "footstep (old, slow)",
+   "layer": "foley",
+   "sync": "foot contact walk 1"
+  },
+  {
+   "time": 16.82,
+   "end": 17.72,
+   "name": "old sigh",
+   "layer": "foley",
+   "sync": "head lowers"
+  },
+  {
+   "time": 17.05,
+   "end": 17.31,
+   "name": "alarm ring",
+   "layer": "foley",
+   "sync": "clock shakes"
+  },
+  {
+   "time": 17.276,
+   "end": 17.436,
+   "name": "snooze slap",
+   "layer": "foley",
+   "sync": "palm hits snooze bar"
+  },
+  {
+   "time": 17.36,
+   "end": 17.66,
+   "name": "blanket thrown back",
+   "layer": "foley",
+   "sync": "blanket moves"
+  },
+  {
+   "time": 17.45,
+   "end": 17.73,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 17.74,
+   "end": 17.99,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 18.088,
+   "end": 18.248,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 2"
+  },
+  {
+   "time": 18.2,
+   "end": 18.32,
+   "name": "morning bird",
+   "layer": "ambience",
+   "sync": "sunrise"
+  },
+  {
+   "time": 18.262,
+   "end": 18.422,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 2"
+  },
+  {
+   "time": 18.435,
+   "end": 18.595,
+   "name": "footstep (young)",
+   "layer": "foley",
+   "sync": "foot contact walk 2"
+  },
+  {
+   "time": 18.55,
+   "end": 20.0,
+   "name": "morning train arrives on time",
+   "layer": "foley",
+   "sync": "train in window"
+  },
+  {
+   "time": 18.7,
+   "end": 19.2,
+   "name": "stretch inhale",
+   "layer": "foley",
+   "sync": "arms open wide"
+  },
+  {
+   "time": 18.75,
+   "end": 18.87,
+   "name": "morning bird",
+   "layer": "ambience",
+   "sync": "sunrise"
+  },
+  {
+   "time": 19.3,
+   "end": 19.42,
+   "name": "morning bird",
+   "layer": "ambience",
+   "sync": "sunrise"
+  },
+  {
+   "time": 19.6,
+   "end": 19.72,
+   "name": "morning bird",
+   "layer": "ambience",
+   "sync": "sunrise"
+  },
+  {
+   "time": 19.72,
+   "end": 20.0,
+   "name": "platform chime",
+   "layer": "foley",
+   "sync": "train stops at platform"
+  }
+ ]
+}
