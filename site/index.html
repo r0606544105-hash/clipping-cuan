@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Injan Origin — Kopi Robusta dan Kayu Manis Kerinci</title>
+<meta name="description" content="Kami menghadirkan kekayaan hasil bumi Kerinci melalui kopi dan kayu manis pilihan. Rooted in Nature, Grown with Integrity.">
+<meta name="theme-color" content="#120b07">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/DrawSVGPlugin.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loader" aria-hidden="true"><b>INJAN ORIGIN</b><span><i></i></span></div>
+
+<header class="top">
+  <a class="brand" href="#hero"><img src="img/logo.jpg" alt=""><span>INJAN ORIGIN</span></a>
+  <nav><a href="#produk">Produk</a><a href="#kerinci">Kerinci</a><a href="#pesan">Cara pesan</a><a href="#kontak">Kontak</a></nav>
+</header>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="explore" aria-hidden="true"><span>&#8595;</span> Scroll untuk menjelajah</div>
+
+<main>
+<!-- 1. HERO -->
+<section class="ch hero" id="hero">
+  <div class="pin">
+    <h1 class="hero-l">Bukan sekadar<br>biji kopi.</h1>
+    <p class="hero-r">Injan Origin adalah hasil bumi Kerinci, Jambi. Kopi robusta dan kayu manis pilihan, dipanen dari kebun petani setempat.</p>
+    <p class="hero-tag">Rooted in Nature, Grown with Integrity.</p>
+  </div>
+</section>
+
+<!-- 2. HEADLINE -->
+<section class="ch headline" id="kerinci">
+  <div class="pin">
+    <h2 class="big-split">Dari petani untuk negeri.</h2>
+    <p class="mini accent">INJAN ORIGIN · KERINCI, JAMBI</p>
+    <p class="corner-r">Kami menjual langsung dari petani, tanpa banyak perantara, untuk kafe, roastery, toko rempah, dan reseller di seluruh Indonesia.</p>
+  </div>
+</section>
+
+<!-- 3. TUMBUH DI KERINCI + galeri horizontal -->
+<section class="ch grown">
+  <div class="pin">
+    <div class="glow-title">
+      <p class="eyebrow">700–900 MDPL,</p>
+      <h2 class="glow">tumbuh di Kerinci</h2>
+    </div>
+    <div class="reel">
+      <figure class="card"><img src="img/kebun-kopi.jpg" alt="Pohon kopi berbuah di kebun"><figcaption>Pohon kopi berbuah di kebun</figcaption></figure>
+      <figure class="card"><img src="img/hero-kiri.jpg" alt="Kayu manis Kerinci"><figcaption>Kayu manis Kerinci</figcaption></figure>
+      <figure class="card mag">
+        <img src="img/greenbean-karung.jpg" alt="Green bean robusta dalam karung">
+        <div class="mag-ui">
+          <b>KERINCI</b>
+          <span class="mag-sub">Edisi panen · Robusta</span>
+          <span class="mag-hl">Dari kebun<br>petani</span>
+          <span class="mag-no">No.<br>26</span>
+          <span class="mag-bar"></span>
+        </div>
+        <figcaption>Robusta Green Bean Grade 3</figcaption>
+      </figure>
+      <figure class="card"><img src="img/greenbean-dekat.jpg" alt="Green bean robusta dari dekat"><figcaption>Robusta Green Bean Grade 3</figcaption></figure>
+      <figure class="card"><img src="img/kayumanis-stik.jpg" alt="Kayu manis stik dalam bungkus jaring"><figcaption>Kayu manis stik</figcaption></figure>
+      <figure class="card"><img src="img/kayumanis-batang.jpg" alt="Kayu manis batang dari dekat"><figcaption>Kayu manis batang (KM, KF, dan KS)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FOTO SINEMATIK -->
+<section class="ch cine">
+  <div class="pin">
+    <div class="cine-img"><img src="img/produk-kopi.jpg" alt="Biji kopi mentah dan secangkir kopi seduh"></div>
+    <h2 class="cine-t">Naikkan cita rasa<br>kopi Anda</h2>
+    <p class="cine-r">Kopi robusta Kerinci.<br>Mentah (green bean) dan sangrai.</p>
+  </div>
+</section>
+
+<!-- 4b. TERMAL -->
+<section class="ch thermal">
+  <div class="pin">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="heat" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.05 0.25 0.75 1 1 1"/>
+          <feFuncG type="table" tableValues="0.02 0.02 0.1 0.35 0.75 1"/>
+          <feFuncB type="table" tableValues="0.25 0.6 0.75 0.3 0.1 0.7"/>
+        </feComponentTransfer>
+      </filter>
+    </svg>
+    <div class="th-img"><img src="img/kayumanis-stik.jpg" alt="Kayu manis stik dikeringkan"></div>
+    <div class="th-img heat" aria-hidden="true"><img src="img/kayumanis-stik.jpg" alt=""></div>
+    <div class="th-scan" aria-hidden="true"></div>
+    <div class="th-hud" aria-hidden="true"><span>REC ●</span><span class="th-temp">IR · 00.0°</span></div>
+    <div class="th-t">
+      <p class="eyebrow">Dikeringkan alami</p>
+      <h2>Kering<br>sempurna</h2>
+      <p>Kopi diolah dengan pengolahan kering. Kayu manis batang dan stik dikeringkan alami sebelum dikemas.</p>
+    </div>
+    <p class="th-tag">PENGOLAHAN KERING · KERINCI</p>
+  </div>
+</section>
+
+<!-- 5. BLUEPRINT -->
+<section class="ch blueprint">
+  <div class="pin">
+    <div class="mat" aria-hidden="true"></div>
+    <div class="bp-head">
+      <p class="eyebrow">Anatomi sebutir biji</p>
+      <h2>Robusta Kerinci</h2>
+    </div>
+    <svg class="bp" viewBox="-200 -260 400 520" aria-hidden="true">
+      <ellipse class="dl" cx="0" cy="0" rx="150" ry="225"/>
+      <path class="dl" d="M0,-205 C55,-120 -55,-40 0,30 C50,95 -40,150 0,205"/>
+      <line class="dl h" x1="0" y1="-205" x2="55" y2="-120"/><line class="dl h" x1="0" y1="30" x2="-55" y2="-40"/>
+      <line class="dl h" x1="0" y1="30" x2="50" y2="95"/><line class="dl h" x1="0" y1="205" x2="-40" y2="150"/>
+      <g class="pts"><circle cx="0" cy="-205" r="5"/><circle cx="55" cy="-120" r="4"/><circle cx="-55" cy="-40" r="4"/><circle cx="0" cy="30" r="5"/><circle cx="50" cy="95" r="4"/><circle cx="-40" cy="150" r="4"/><circle cx="0" cy="205" r="5"/><circle cx="150" cy="0" r="5"/><circle cx="-150" cy="0" r="5"/></g>
+    </svg>
+    <ul class="specs">
+      <li style="--x:-1;--y:-1"><span>Asal</span>Kerinci, Jambi</li>
+      <li style="--x:1;--y:-1"><span>Ketinggian</span>700–900 mdpl</li>
+      <li style="--x:-1;--y:1"><span>Pengolahan</span>Kering</li>
+      <li style="--x:1;--y:1"><span>Kapasitas</span>300–1.000 kg / bulan</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. TEKSTUR MAKRO -->
+<section class="ch macro">
+  <div class="pin">
+    <div class="macro-img"><img src="img/greenbean-dekat.jpg" alt="Green bean robusta dari dekat"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="macro-t">
+      <p class="eyebrow">Pengolahan kering</p>
+      <h2>Green bean<br>asalan, Grade 3</h2>
+      <p>Dikemas dalam karung. Minimum pemesanan 20 kg.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CASSIA VERA -->
+<section class="ch cassia">
+  <div class="pin">
+    <div class="cassia-img"><img src="img/kayumanis-batang.jpg" alt="Kayu manis batang dari dekat"></div>
+    <div class="cassia-light" aria-hidden="true"></div>
+    <p class="eyebrow cassia-eb">Kayu manis Kerinci</p>
+    <h2 class="cassia-word">cassia vera</h2>
+    <p class="cassia-p">Kayu manis Kerinci dikenal sebagai salah satu cassia vera unggulan dunia, tumbuh subur di dataran tinggi Kerinci dan dipanen dari kebun petani setempat.</p>
+  </div>
+</section>
+
+<!-- 7b. PANGGUNG MERAH -->
+<section class="ch lineup">
+  <div class="pin">
+    <h2 class="lu-word" aria-label="Dua hasil bumi"><span>Dua hasil bumi</span><span aria-hidden="true">Dua hasil bumi</span></h2>
+    <div class="lu-shelf" aria-hidden="true"></div>
+    <div class="lu-labels">
+      <p><b>01</b>Kopi robusta<br><span>Green bean &amp; sangrai</span></p>
+      <p><b>02</b>Kayu manis<br><span>Batang &amp; stik</span></p>
+    </div>
+    <p class="lu-foot">Satu asal: Kerinci, Jambi</p>
+  </div>
+</section>
+
+<!-- 8. PRODUK -->
+<section class="block produk" id="produk">
+  <div class="wrap">
+    <p class="eyebrow rv">Harga menyesuaikan jumlah dan tujuan</p>
+    <h2 class="sec-t rv">Produk kami</h2>
+    <div class="grid">
+      <article class="prod rv">
+        <div class="prod-img"><img src="img/produk-kopi.jpg" alt="Biji kopi mentah dan secangkir kopi seduh" loading="lazy"></div>
+        <h3>Kopi robusta Kerinci</h3>
+        <p>Tersedia dalam bentuk mentah (green bean) dan sangrai.</p>
+        <dl>
+          <div><dt>Asal</dt><dd>Kerinci, Jambi</dd></div>
+          <div><dt>Ketinggian</dt><dd>700–900 mdpl</dd></div>
+          <div><dt>Pengolahan</dt><dd>Kering</dd></div>
+          <div><dt>Green bean</dt><dd>Asalan, kemasan karung. Minimum 20 kg</dd></div>
+          <div><dt>Sangrai</dt><dd>Kemasan plastik. Minimum 5 kg</dd></div>
+          <div><dt>Kapasitas</dt><dd>Sekitar 300–1.000 kg per bulan</dd></div>
+        </dl>
+      </article>
+      <article class="prod cin rv">
+        <div class="prod-img"><img src="img/produk-kayumanis.jpg" alt="Kayu manis batang Kerinci" loading="lazy"></div>
+        <h3>Kayu manis Kerinci</h3>
+        <p>Batang dan stik, dikeringkan alami.</p>
+        <dl>
+          <div><dt>Asal</dt><dd>Kerinci, Jambi</dd></div>
+          <div><dt>Bentuk</dt><dd>Batang (KM, KF, dan KS) dan stik</dd></div>
+          <div><dt>Kemasan</dt><dd>Batang dalam karung, stik dalam plastik</dd></div>
+          <div><dt>Minimum</dt><dd>Hubungi kami</dd></div>
+          <div><dt>Kapasitas</dt><dd>Sekitar 300–1.000 kg per bulan</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="note rv">Hubungi kami untuk harga terbaru.</p>
+  </div>
+</section>
+
+<!-- 9. COCOK UNTUK -->
+<section class="block untuk">
+  <div class="wrap">
+    <p class="eyebrow">Cocok untuk</p>
+    <ul class="stack">
+      <li>Kafe &amp; roastery</li>
+      <li>Toko rempah</li>
+      <li>&amp; bahan kue</li>
+      <li>Produsen minuman</li>
+      <li>Reseller</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 10. KARTU FAKTA (horizontal) -->
+<section class="ch facts">
+  <div class="pin">
+    <div class="facts-row">
+      <article class="fc f1"><p class="eyebrow">Pengiriman</p><h3>Ke seluruh Indonesia</h3><p>Lewat ekspedisi. Untuk pesanan dalam jumlah besar, ongkir ditanggung Injan Origin. Hubungi kami untuk ketentuannya.</p></article>
+      <article class="fc f2"><p class="eyebrow">Waktu proses</p><h3>±2 hari</h3><p>Sekitar 2 hari setelah pembayaran diterima. Kami membalas pesan setiap hari.</p></article>
+      <article class="fc f3 photo"><img src="img/greenbean-karung.jpg" alt="" loading="lazy"><p class="eyebrow">Green bean</p><h3>Min. 20 kg</h3><p>Asalan, kemasan karung.</p></article>
+      <article class="fc f4"><p class="eyebrow">Sangrai</p><h3>Min. 5 kg</h3><p>Kemasan plastik.</p></article>
+      <article class="fc f5 photo"><img src="img/kayumanis-stik.jpg" alt="" loading="lazy"><p class="eyebrow">Kapasitas</p><h3>300–1.000 kg</h3><p>Per bulan, untuk kopi maupun kayu manis.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 11. CARA PESAN -->
+<section class="block pesan" id="pesan">
+  <div class="wrap">
+    <p class="eyebrow rv">Mudah dan jelas, dari pesan pertama sampai barang tiba</p>
+    <h2 class="sec-t rv">Cara memesan</h2>
+    <ol class="steps">
+      <li class="rv"><b>Hubungi kami</b><span>Lewat WhatsApp: sebutkan produk, jumlah, dan kota tujuan.</span></li>
+      <li class="rv"><b>Sepakati harga</b><span>Kami kirim harga dan nomor rekening lewat WhatsApp.</span></li>
+      <li class="rv"><b>Pembayaran</b><span>Transfer ke rekening yang kami berikan.</span></li>
+      <li class="rv"><b>Barang dikirim</b><span>Diproses sekitar 2 hari, kami kirim nomor resi.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 12. PENUTUP -->
+<section class="ch final" id="kontak">
+  <div class="pin">
+    <p class="eyebrow">Pilih hasil bumi Kerinci</p>
+    <h2 class="final-word">INJAN<br>ORIGIN</h2>
+    <div class="final-cta">
+      <a class="btn" href="https://wa.me/6281532656362?text=Halo%20Injan%20Origin%2C%20saya%20mau%20tanya%20harga%20dan%20sampel.">Pesan lewat WhatsApp</a>
+      <a class="btn ghost" href="#produk">Lihat produk</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap cols">
+    <div><p class="eyebrow">Hubungi Injan Origin</p><p>Kirim pesan berisi produk, jumlah kebutuhan, dan kota tujuan. Kami membalas setiap hari.</p></div>
+    <div><p class="eyebrow">Kontak</p>
+      <a href="https://wa.me/6281532656362">WhatsApp 0815 3265 6362</a>
+      <a href="mailto:injanorigin@gmail.com">injanorigin@gmail.com</a>
+      <a href="https://instagram.com/injan_origin">Instagram @injan_origin</a>
+      <span>Kerinci, Jambi</span></div>
+    <div><p class="eyebrow">Jelajahi</p><a href="#produk">Produk</a><a href="#kerinci">Kerinci</a><a href="#pesan">Cara pesan</a></div>
+  </div>
+  <div class="wrap legal">© 2026 Injan Origin, Kerinci, Jambi. Dari petani untuk negeri.</div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
