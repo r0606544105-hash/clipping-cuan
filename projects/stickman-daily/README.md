@@ -54,4 +54,10 @@ rest of the run making **tomorrow's** video carefully. A video that fails the qu
      upload as `public` instead.
 6. Append a line to `log.md` (date, slug, title, YouTube URL, pinned-comment text) and set queue entry to `posted`.
    Commit + push. Report the link and the comment to pin.
+   TikTok is posted MANUALLY by the owner (TikTok refuses video URLs on raw.githubusercontent.com: "The video URL must
+   be on a domain or URL prefix verified for Windsor's TikTok app", tested 2026-12-14). So the report must also give,
+   for the video uploaded today: the direct MP4 download link
+   `https://github.com/r0606544105-hash/clipping-cuan/raw/<commit-sha>/<path-to-mp4>` and a ready-to-paste TikTok
+   caption (hook line + comment question + 3-5 hashtags incl. #stickman #fyp, max 150 chars), suggesting the owner posts
+   it at 19:00 WIB together with YouTube.
 7. If the upload fails (e.g. quota used), keep the entry `ready`, record `last_attempt` with the error, and report why.
