@@ -52,3 +52,23 @@ ffmpeg -i ../output/picture.mp4 -i ../audio/mix.wav -map 0:v -map 1:a -c:v copy 
 ## Status review
 
 Lihat bagian “Hasil cek” di bawah. Video belum diunggah ke mana pun. Konten ini berbahasa Indonesia dan bertema bisnis, jadi **tidak** masuk antrean harian The Quiet Stickman.
+
+## Hasil cek (2026-12-15)
+
+**Teknis (diukur):**
+
+- 1080×1920, H.264, 60 fps, 1860 frame, 31,00 detik.
+- AAC 256 kbps, 48 kHz.
+- Loudness −16,3 LUFS, true peak −1,3 dBTP (ffmpeg loudnorm).
+- Pose dicek di semua 1860 frame dengan pemeriksaan jangkauan tulang (STRICT): 0 pelanggaran.
+
+**Gambar (dicek di contact sheet setiap 0,5 detik, `review/final_sheet_*.jpg`):**
+
+- Semua beat naskah muncul berurutan dan tetap bisa dipahami tanpa suara.
+- Caption tidak terpotong di tepi layar.
+- Kartu nama jatuh ke lantai, tidak melayang.
+
+**Catatan jujur:**
+
+- Audio tidak bisa aku dengarkan langsung di lingkungan ini. Yang dicek hanya level, sinkron cue dan peak.
+- Tanda “!” saat Budi sadar (19 s) cukup kecil di shot lebar.
