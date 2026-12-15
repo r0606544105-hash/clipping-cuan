@@ -64,3 +64,35 @@ YouTube belum punya grafik replay untuk tiga video ini (live stream), dan transk
 - Tara Arts Game Indonesia: "HUNTING MONSTER DENGAN CHALLENGE RANDOM⁉️" (live, hunting pakai tantangan)
 - Christopher Devin: "MARI KITA COBAIN GAME BARU SAMBIL GACHA - GACHA!" (live, ada sesi gacha → paling cocok buat momen gacha Freya)
 - Kalla Hari: "Weekend Gini Enaknya Cobain Game Baru~" (live, first impression)
+
+### Radit x Meidy – daftar lengkap potongan (buat ±12 video)
+
+**Potongan isi (wajib, dari rentang 41:19–1:18:00):**
+| Kode | Potong | Puncak replay | Kekuatan |
+|---|---|---|---|
+| A | 42:50–44:40 | 43:41 | ⭐⭐⭐ |
+| B | 49:20–51:00 | 49:55 | ⭐⭐⭐ |
+| C | 56:20–58:00 | 56:57 | ⭐⭐⭐ |
+| D | 64:50–66:20 | 65:32 | ⭐⭐ |
+| E | 66:40–68:10 | 67:05 | ⭐⭐ |
+| F | 45:20–46:50 | 46:01 | ⭐ |
+| G | 68:20–69:30 | 68:39 | ⭐ |
+| H | 58:10–59:30 | 58:30 | ⭐ |
+| I | 73:40–74:50 | 74:06 | ⭐ |
+| J | 41:19–42:40 | 41:20 | ⭐ (awal rentang) |
+
+**Potongan hook (maks. 30% video, 2–5 detik, dari luar rentang):**
+| Kode | Potong | Puncak replay |
+|---|---|---|
+| H1 | 6:40–7:40 | 7:01 (tertinggi di video, 1.0) |
+| H2 | 15:15–16:15 | 15:36 (0.95) |
+| H3 | 25:20–26:20 | 25:44 (0.83) |
+| H4 | 23:50–24:40 | 24:11 |
+| H5 | 17:35–18:30 | 17:56 |
+| H6 | 22:15–23:05 | 22:37 |
+
+**Rencana 12 video (hook + isi):**
+1. H1 + A · 2. H2 + B · 3. H3 + C · 4. H1 + B · 5. H2 + C · 6. H3 + A
+7. H4 + D · 8. H5 + E · 9. H6 + F · 10. H4 + G · 11. H5 + H · 12. H6 + I (atau J)
+
+Satu potongan isi (±1,5 menit) juga bisa dibelah jadi 2 video 30–45 detik dengan hook berbeda.
