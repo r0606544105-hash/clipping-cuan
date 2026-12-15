@@ -30,7 +30,7 @@
   },
   {
     "slug": "five-more-minutes",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/five-more-minutes/output/five-more-minutes_9x16.mp4",
     "commit": "b4fe269a5d8f632bb0d2773dabdfe7472f8382d3",
     "title": "Five More Minutes… ⏰ #shorts",
@@ -50,6 +50,15 @@
     ],
     "pinned_comment": "What do you always say \"five more minutes\" to?",
     "made": "2026-12-14",
-    "review": "Quality gate passed (see projects/five-more-minutes/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/five-more-minutes/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-15T08:12Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=60wHDQwiTBg",
+    "video_id": "60wHDQwiTBg",
+    "publish_at": "2026-12-15T12:00:00Z",
+    "uploaded_from_sha": "b4fe269a5d8f632bb0d2773dabdfe7472f8382d3"
   }
 ]
