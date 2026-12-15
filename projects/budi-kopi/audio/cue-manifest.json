@@ -1,0 +1,758 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 31.0,
+ "voice_over": true,
+ "voice_source": "source/voiceover.mp3 (supplied ElevenLabs take)",
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 0.71,
+   "name": "VO: Ini Budi.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 0.0,
+   "end": 9.9,
+   "name": "bouncy pluck groove",
+   "layer": "music",
+   "sync": "launch, logo, cards, photos"
+  },
+  {
+   "time": 0.94,
+   "end": 3.1,
+   "name": "VO: Budi resmi jadi pengusaha kopi.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 1.3,
+   "end": 1.54,
+   "name": "sign drops",
+   "layer": "foley",
+   "sync": "banner falls"
+  },
+  {
+   "time": 1.54,
+   "end": 1.79,
+   "name": "sign lands",
+   "layer": "foley",
+   "sync": "banner stops"
+  },
+  {
+   "time": 1.56,
+   "end": 1.65,
+   "name": "confetti pop",
+   "layer": "foley",
+   "sync": "confetti burst"
+  },
+  {
+   "time": 3.47,
+   "end": 5.64,
+   "name": "VO: Hari pertama, Budi bikin logo.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 3.62,
+   "end": 4.95,
+   "name": "keyboard typing",
+   "layer": "foley",
+   "sync": "hands on laptop"
+  },
+  {
+   "time": 4.98,
+   "end": 6.12,
+   "name": "logo sparkle",
+   "layer": "foley",
+   "sync": "logo done"
+  },
+  {
+   "time": 5.7,
+   "end": 5.86,
+   "name": "calendar flip",
+   "layer": "foley",
+   "sync": "HARI 2"
+  },
+  {
+   "time": 5.74,
+   "end": 5.94,
+   "name": "card stack shuffle",
+   "layer": "foley",
+   "sync": "cards in hand"
+  },
+  {
+   "time": 5.92,
+   "end": 7.67,
+   "name": "VO: Hari kedua, kartu nama.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 6.62,
+   "end": 6.92,
+   "name": "card flick",
+   "layer": "foley",
+   "sync": "cards thrown"
+  },
+  {
+   "time": 6.7,
+   "end": 7.9,
+   "name": "cards flutter",
+   "layer": "foley",
+   "sync": "cards falling"
+  },
+  {
+   "time": 6.95,
+   "end": 7.05,
+   "name": "business-card pop",
+   "layer": "foley",
+   "sync": "big card"
+  },
+  {
+   "time": 7.72,
+   "end": 7.88,
+   "name": "calendar flip",
+   "layer": "foley",
+   "sync": "HARI 3"
+  },
+  {
+   "time": 7.87,
+   "end": 9.8,
+   "name": "VO: Hari ketiga, foto branding.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 7.9,
+   "end": 7.95,
+   "name": "tripod set",
+   "layer": "foley",
+   "sync": "tripod appears"
+  },
+  {
+   "time": 8.6,
+   "end": 8.72,
+   "name": "camera shutter",
+   "layer": "foley",
+   "sync": "flash"
+  },
+  {
+   "time": 9.24,
+   "end": 9.36,
+   "name": "camera shutter",
+   "layer": "foley",
+   "sync": "flash"
+  },
+  {
+   "time": 9.9,
+   "end": 10.35,
+   "name": "record-stop slowdown",
+   "layer": "music",
+   "sync": "day 30 cut"
+  },
+  {
+   "time": 9.92,
+   "end": 9.99,
+   "name": "calendar flip",
+   "layer": "foley",
+   "sync": "HARI 4"
+  },
+  {
+   "time": 10.05,
+   "end": 11.6,
+   "name": "crickets",
+   "layer": "foley",
+   "sync": "empty shop, day 30"
+  },
+  {
+   "time": 10.27,
+   "end": 11.31,
+   "name": "VO: Hari ketiga puluh...",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 11.71,
+   "end": 13.65,
+   "name": "VO: ...kopinya terjual tiga gelas.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 12.86,
+   "end": 12.96,
+   "name": "cup 1 pops up",
+   "layer": "foley",
+   "sync": "cup 1"
+  },
+  {
+   "time": 13.02,
+   "end": 13.12,
+   "name": "cup 2 pops up",
+   "layer": "foley",
+   "sync": "cup 2"
+  },
+  {
+   "time": 13.18,
+   "end": 13.28,
+   "name": "cup 3 pops up",
+   "layer": "foley",
+   "sync": "cup 3"
+  },
+  {
+   "time": 13.4,
+   "end": 14.58,
+   "name": "shop door bell",
+   "layer": "foley",
+   "sync": "someone enters"
+  },
+  {
+   "time": 13.44,
+   "end": 13.58,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 13.585,
+   "end": 13.725,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 13.7,
+   "end": 15.56,
+   "name": "sad trombone",
+   "layer": "music",
+   "sync": "after \"tiga gelas\""
+  },
+  {
+   "time": 13.729,
+   "end": 13.869,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 13.874,
+   "end": 14.014,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 14.018,
+   "end": 14.158,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 14.06,
+   "end": 15.25,
+   "name": "VO: Dua dibeli ibunya.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 14.163,
+   "end": 14.303,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 14.307,
+   "end": 14.447,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 14.452,
+   "end": 14.592,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 14.596,
+   "end": 14.736,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 14.8,
+   "end": 14.85,
+   "name": "cup picked up",
+   "layer": "foley",
+   "sync": "hand closes on cup"
+  },
+  {
+   "time": 15.04,
+   "end": 15.09,
+   "name": "cup picked up",
+   "layer": "foley",
+   "sync": "hand closes on cup"
+  },
+  {
+   "time": 15.345,
+   "end": 15.485,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 15.434,
+   "end": 15.574,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 15.523,
+   "end": 15.663,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 15.612,
+   "end": 15.752,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 15.64,
+   "end": 16.34,
+   "name": "VO: Satu lagi...",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 15.66,
+   "end": 17.78,
+   "name": "sneaky marimba",
+   "layer": "music",
+   "sync": "disguised mom"
+  },
+  {
+   "time": 15.7,
+   "end": 15.84,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 15.789,
+   "end": 15.929,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 15.878,
+   "end": 16.018,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 15.967,
+   "end": 16.107,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.056,
+   "end": 16.196,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.2,
+   "end": 17.38,
+   "name": "shop door bell",
+   "layer": "foley",
+   "sync": "someone enters"
+  },
+  {
+   "time": 16.203,
+   "end": 16.343,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.309,
+   "end": 16.449,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.416,
+   "end": 16.556,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.523,
+   "end": 16.663,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.61,
+   "end": 17.5,
+   "name": "VO: ibunya juga,",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 16.629,
+   "end": 16.769,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.736,
+   "end": 16.876,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.843,
+   "end": 16.983,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.949,
+   "end": 17.089,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 17.056,
+   "end": 17.196,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 17.3,
+   "end": 17.35,
+   "name": "cup picked up",
+   "layer": "foley",
+   "sync": "hand closes on cup"
+  },
+  {
+   "time": 17.8,
+   "end": 18.12,
+   "name": "record scratch",
+   "layer": "foley",
+   "sync": "\"tapi nyamar\""
+  },
+  {
+   "time": 17.81,
+   "end": 18.73,
+   "name": "VO: tapi nyamar.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 17.98,
+   "end": 18.38,
+   "name": "moustache falls off",
+   "layer": "foley",
+   "sync": "disguise fails"
+  },
+  {
+   "time": 18.25,
+   "end": 18.3,
+   "name": "moustache lands",
+   "layer": "foley",
+   "sync": "floor"
+  },
+  {
+   "time": 18.389,
+   "end": 18.529,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 18.463,
+   "end": 18.603,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 18.536,
+   "end": 18.676,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 18.609,
+   "end": 18.749,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 18.683,
+   "end": 18.823,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 18.756,
+   "end": 18.896,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 18.829,
+   "end": 18.969,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 18.903,
+   "end": 19.043,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 18.976,
+   "end": 19.116,
+   "name": "footstep (mom)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 19.0,
+   "end": 21.85,
+   "name": "VO: Budi sadar, dia sibuk jadi CEO...",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 19.0,
+   "end": 22.2,
+   "name": "thinking pad",
+   "layer": "music",
+   "sync": "realisation"
+  },
+  {
+   "time": 19.06,
+   "end": 20.26,
+   "name": "realisation ding",
+   "layer": "foley",
+   "sync": "\"Budi sadar\""
+  },
+  {
+   "time": 22.16,
+   "end": 23.67,
+   "name": "VO: lupa jadi tukang jualan.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 22.52,
+   "end": 22.78,
+   "name": "tie yanked off",
+   "layer": "foley",
+   "sync": "tie flies"
+  },
+  {
+   "time": 22.95,
+   "end": 23.67,
+   "name": "apron on",
+   "layer": "foley",
+   "sync": "apron pops on"
+  },
+  {
+   "time": 23.91,
+   "end": 25.83,
+   "name": "VO: Sekarang Budi nggak punya ring light.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 24.32,
+   "end": 24.62,
+   "name": "ring light shove",
+   "layer": "foley",
+   "sync": "push"
+  },
+  {
+   "time": 24.92,
+   "end": 25.62,
+   "name": "ring light crash",
+   "layer": "foley",
+   "sync": "falls off-frame"
+  },
+  {
+   "time": 25.1,
+   "end": 25.2,
+   "name": "hand dusting clap",
+   "layer": "foley",
+   "sync": "clap"
+  },
+  {
+   "time": 25.3,
+   "end": 30.3,
+   "name": "brighter groove",
+   "layer": "music",
+   "sync": "customers arrive"
+  },
+  {
+   "time": 25.4,
+   "end": 26.58,
+   "name": "shop door bell",
+   "layer": "foley",
+   "sync": "someone enters"
+  },
+  {
+   "time": 25.479,
+   "end": 25.619,
+   "name": "footstep (customer)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 25.613,
+   "end": 25.753,
+   "name": "footstep (customer)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 25.746,
+   "end": 25.886,
+   "name": "footstep (customer)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 25.879,
+   "end": 26.019,
+   "name": "footstep (customer)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 26.013,
+   "end": 26.153,
+   "name": "footstep (customer)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 26.146,
+   "end": 26.286,
+   "name": "footstep (customer)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 26.279,
+   "end": 26.419,
+   "name": "footstep (customer)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 26.29,
+   "end": 27.6,
+   "name": "VO: Tapi punya pembeli.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 26.413,
+   "end": 26.553,
+   "name": "footstep (customer)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 26.546,
+   "end": 26.686,
+   "name": "footstep (customer)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 27.12,
+   "end": 28.02,
+   "name": "ka-ching",
+   "layer": "foley",
+   "sync": "first real sale"
+  },
+  {
+   "time": 27.25,
+   "end": 29.3,
+   "name": "tally counter ticks",
+   "layer": "foley",
+   "sync": "TERJUAL rolls to 87"
+  },
+  {
+   "time": 27.83,
+   "end": 28.74,
+   "name": "VO: Jualan dulu.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 28.25,
+   "end": 29.15,
+   "name": "ka-ching (second sale)",
+   "layer": "foley",
+   "sync": "second cup"
+  },
+  {
+   "time": 29.07,
+   "end": 30.07,
+   "name": "VO: Gaya belakangan.",
+   "layer": "voice",
+   "sync": "caption"
+  },
+  {
+   "time": 29.3,
+   "end": 29.9,
+   "name": "customers cheer (claps)",
+   "layer": "foley",
+   "sync": "arms up"
+  },
+  {
+   "time": 30.1,
+   "end": 31.0,
+   "name": "final chord",
+   "layer": "music",
+   "sync": "end"
+  }
+ ]
+}
