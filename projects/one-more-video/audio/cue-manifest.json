@@ -1,0 +1,988 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 0.25,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 0.0,
+   "end": 20.0,
+   "name": "night room tone (night shots only)",
+   "layer": "ambience",
+   "sync": "bedroom cuts"
+  },
+  {
+   "time": 0.2,
+   "end": 0.29,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 0.25,
+   "end": 0.6,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 0.55,
+   "end": 0.64,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 0.6,
+   "end": 0.95,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 0.9,
+   "end": 0.99,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 0.95,
+   "end": 2.45,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 1.55,
+   "end": 1.8,
+   "name": "phone hits his face",
+   "layer": "foley",
+   "sync": "phone lands on head"
+  },
+  {
+   "time": 2.4,
+   "end": 2.49,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 2.45,
+   "end": 2.8,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 2.75,
+   "end": 2.84,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 2.8,
+   "end": 3.15,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 3.1,
+   "end": 3.19,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 3.15,
+   "end": 3.47,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 3.42,
+   "end": 3.51,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 3.47,
+   "end": 3.62,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 3.62,
+   "end": 4.0,
+   "name": "phone alarm 7:00",
+   "layer": "foley",
+   "sync": "screen blinks orange"
+  },
+  {
+   "time": 4.0,
+   "end": 4.18,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 4.0,
+   "end": 12.0,
+   "name": "office HVAC + distant keyboards (day shots only)",
+   "layer": "ambience",
+   "sync": "office cuts"
+  },
+  {
+   "time": 4.97,
+   "end": 5.22,
+   "name": "chair creak (snaps awake)",
+   "layer": "foley",
+   "sync": "head jerks up"
+  },
+  {
+   "time": 5.74,
+   "end": 6.04,
+   "name": "head hits the desk",
+   "layer": "foley",
+   "sync": "head lands on folded arms"
+  },
+  {
+   "time": 5.76,
+   "end": 6.16,
+   "name": "mug rattles",
+   "layer": "foley",
+   "sync": "desk shakes"
+  },
+  {
+   "time": 6.2,
+   "end": 6.38,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 6.33,
+   "end": 6.42,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 6.38,
+   "end": 6.63,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 6.58,
+   "end": 6.67,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 6.63,
+   "end": 6.88,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 6.83,
+   "end": 6.92,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 6.88,
+   "end": 7.0,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 6.88,
+   "end": 7.04,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 7.0,
+   "end": 7.18,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 7.035,
+   "end": 7.215,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 7.07,
+   "end": 7.25,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 7.5,
+   "end": 7.66,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 7.62,
+   "end": 7.8,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 7.655,
+   "end": 7.835,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 7.69,
+   "end": 7.87,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 7.74,
+   "end": 7.83,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 7.79,
+   "end": 8.032,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 7.982,
+   "end": 8.072,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 8.032,
+   "end": 8.153,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 8.033,
+   "end": 8.193,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 8.153,
+   "end": 8.333,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 8.188,
+   "end": 8.368,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 8.223,
+   "end": 8.403,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 8.492,
+   "end": 8.652,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 8.612,
+   "end": 8.792,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 8.647,
+   "end": 8.827,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 8.682,
+   "end": 8.862,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 8.732,
+   "end": 8.822,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 8.782,
+   "end": 8.93,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 8.88,
+   "end": 8.97,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 8.886,
+   "end": 9.046,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 8.93,
+   "end": 9.006,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 9.006,
+   "end": 9.186,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.041,
+   "end": 9.221,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.076,
+   "end": 9.256,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.225,
+   "end": 9.385,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 9.345,
+   "end": 9.525,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.38,
+   "end": 9.56,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.415,
+   "end": 9.595,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.447,
+   "end": 9.537,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 9.497,
+   "end": 9.637,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 9.517,
+   "end": 9.677,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 9.637,
+   "end": 9.817,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.672,
+   "end": 9.852,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.707,
+   "end": 9.887,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.768,
+   "end": 9.928,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 9.888,
+   "end": 10.068,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.923,
+   "end": 10.103,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.958,
+   "end": 10.138,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.963,
+   "end": 10.053,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 9.983,
+   "end": 10.143,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 10.013,
+   "end": 10.103,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 10.103,
+   "end": 10.283,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.138,
+   "end": 10.318,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.173,
+   "end": 10.353,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.183,
+   "end": 10.343,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 10.303,
+   "end": 10.483,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.338,
+   "end": 10.518,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.373,
+   "end": 10.463,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 10.373,
+   "end": 10.553,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.383,
+   "end": 10.543,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 10.423,
+   "end": 10.503,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 10.503,
+   "end": 10.683,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.538,
+   "end": 10.718,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.573,
+   "end": 10.753,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.583,
+   "end": 10.743,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 10.703,
+   "end": 10.883,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.738,
+   "end": 10.918,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.773,
+   "end": 10.863,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 10.773,
+   "end": 10.953,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.783,
+   "end": 10.943,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 10.823,
+   "end": 10.903,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 10.903,
+   "end": 11.083,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.938,
+   "end": 11.118,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.973,
+   "end": 11.153,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 10.983,
+   "end": 11.143,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 11.103,
+   "end": 11.283,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.138,
+   "end": 11.318,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.173,
+   "end": 11.263,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 11.173,
+   "end": 11.353,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.183,
+   "end": 11.343,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 11.223,
+   "end": 11.303,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 11.303,
+   "end": 11.483,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.338,
+   "end": 11.518,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.373,
+   "end": 11.553,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.383,
+   "end": 11.543,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 11.503,
+   "end": 11.683,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.538,
+   "end": 11.718,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.573,
+   "end": 11.663,
+   "name": "thumb swipe",
+   "layer": "foley",
+   "sync": "near hand flicks the screen"
+  },
+  {
+   "time": 11.573,
+   "end": 11.753,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.583,
+   "end": 11.743,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "day/night cut"
+  },
+  {
+   "time": 11.623,
+   "end": 11.703,
+   "name": "phone video audio",
+   "layer": "foley",
+   "sync": "screen colour = video"
+  },
+  {
+   "time": 11.703,
+   "end": 11.883,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.738,
+   "end": 11.918,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 11.773,
+   "end": 11.953,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 12.0,
+   "end": 15.94,
+   "name": "autoplay video audio (muffled more in the drawer)",
+   "layer": "foley",
+   "sync": "phone on"
+  },
+  {
+   "time": 12.38,
+   "end": 12.63,
+   "name": "phone hits his face (harder)",
+   "layer": "foley",
+   "sync": "phone lands on head"
+  },
+  {
+   "time": 12.62,
+   "end": 13.12,
+   "name": "blanket pushed off",
+   "layer": "foley",
+   "sync": "blanket lifts"
+  },
+  {
+   "time": 12.7,
+   "end": 13.05,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 13.64,
+   "end": 13.99,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 13.95,
+   "end": 14.25,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 14.2,
+   "end": 14.5,
+   "name": "bed creak",
+   "layer": "foley",
+   "sync": "weight change on bed"
+  },
+  {
+   "time": 14.535,
+   "end": 14.695,
+   "name": "footstep (bare, quiet)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 14.755,
+   "end": 14.915,
+   "name": "footstep (bare, quiet)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 14.975,
+   "end": 15.135,
+   "name": "footstep (bare, quiet)",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 15.1,
+   "end": 15.3,
+   "name": "drawer slides open",
+   "layer": "foley",
+   "sync": "drawer moves with the hand"
+  },
+  {
+   "time": 15.66,
+   "end": 15.86,
+   "name": "phone drops into drawer",
+   "layer": "foley",
+   "sync": "phone lands"
+  },
+  {
+   "time": 15.76,
+   "end": 15.94,
+   "name": "drawer shut",
+   "layer": "foley",
+   "sync": "drawer closes, light dies"
+  },
+  {
+   "time": 16.05,
+   "end": 16.85,
+   "name": "long breath in the dark",
+   "layer": "foley",
+   "sync": "shoulders drop"
+  },
+  {
+   "time": 16.42,
+   "end": 16.84,
+   "name": "blind cord pulled",
+   "layer": "foley",
+   "sync": "hand pulls the cord down"
+  },
+  {
+   "time": 16.42,
+   "end": 16.88,
+   "name": "blinds rattle up",
+   "layer": "foley",
+   "sync": "slats stack at the top"
+  },
+  {
+   "time": 16.42,
+   "end": 20.0,
+   "name": "crickets + soft night wind",
+   "layer": "ambience",
+   "sync": "blinds up"
+  },
+  {
+   "time": 17.72,
+   "end": 18.92,
+   "name": "shooting star shimmer",
+   "layer": "foley",
+   "sync": "shooting star"
+  },
+  {
+   "time": 18.3,
+   "end": 19.2,
+   "name": "calm exhale",
+   "layer": "foley",
+   "sync": "he relaxes at the window"
+  },
+  {
+   "time": 18.9,
+   "end": 19.02,
+   "name": "first morning bird",
+   "layer": "ambience",
+   "sync": "dawn"
+  },
+  {
+   "time": 19.35,
+   "end": 19.47,
+   "name": "first morning bird",
+   "layer": "ambience",
+   "sync": "dawn"
+  },
+  {
+   "time": 19.55,
+   "end": 19.67,
+   "name": "first morning bird",
+   "layer": "ambience",
+   "sync": "dawn"
+  }
+ ]
+}
