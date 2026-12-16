@@ -94,5 +94,30 @@
     "video_id": "ckkgGWM4i8E",
     "publish_at": "2026-12-16T12:00:00Z",
     "uploaded_from_sha": "6719f7313ef5c61cfa5f119b6c8c85b99a48be2d"
+  },
+  {
+    "slug": "call-them-later",
+    "status": "ready",
+    "mp4": "projects/call-them-later/output/call-them-later_9x16.mp4",
+    "commit": "2fd1749f499e4e12c7fc5804f1cd5c9526f7d9c2",
+    "title": "Call Them Later… 📞 #shorts",
+    "description": "\"Later, Mom.\" Until one day, the phone stops ringing. 📞\n\nWho should you call today? Tell me in the comments 👇\n\n#stickman #shorts #family #mom #callyourmom #motivation",
+    "tags": [
+      "stickman",
+      "call your mom",
+      "family",
+      "mom",
+      "parents",
+      "later",
+      "busy life",
+      "life lesson",
+      "motivation",
+      "animated short",
+      "emotional"
+    ],
+    "pinned_comment": "Who should you call today?",
+    "tiktok_caption": "\"Later, Mom.\" Until the phone stops ringing. 📞 Who should you call today? 👇 #stickman #fyp #family #callyourmom",
+    "made": "2026-12-16",
+    "review": "Quality gate passed (see projects/call-them-later/README.md); not listened to in real time."
   }
 ]
