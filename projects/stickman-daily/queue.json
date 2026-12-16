@@ -63,7 +63,7 @@
   },
   {
     "slug": "one-more-video",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/one-more-video/output/one-more-video_9x16.mp4",
     "commit": "6719f7313ef5c61cfa5f119b6c8c85b99a48be2d",
     "title": "One More Video… 📱 #shorts",
@@ -84,6 +84,15 @@
     "pinned_comment": "What keeps you scrolling at 3 a.m.?",
     "tiktok_caption": "One more video… every night. 📱 What keeps you scrolling at 3 a.m.? 👇 #stickman #fyp #doomscrolling #screentime",
     "made": "2026-12-15",
-    "review": "Quality gate passed (see projects/one-more-video/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/one-more-video/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-16T08:12Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=ckkgGWM4i8E",
+    "video_id": "ckkgGWM4i8E",
+    "publish_at": "2026-12-16T12:00:00Z",
+    "uploaded_from_sha": "6719f7313ef5c61cfa5f119b6c8c85b99a48be2d"
   }
 ]
