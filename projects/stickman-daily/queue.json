@@ -97,7 +97,7 @@
   },
   {
     "slug": "call-them-later",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/call-them-later/output/call-them-later_9x16.mp4",
     "commit": "2fd1749f499e4e12c7fc5804f1cd5c9526f7d9c2",
     "title": "Call Them Later… 📞 #shorts",
@@ -118,6 +118,15 @@
     "pinned_comment": "Who should you call today?",
     "tiktok_caption": "\"Later, Mom.\" Until the phone stops ringing. 📞 Who should you call today? 👇 #stickman #fyp #family #callyourmom",
     "made": "2026-12-16",
-    "review": "Quality gate passed (see projects/call-them-later/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/call-them-later/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-17T08:13Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=KMMla59mnkA",
+    "video_id": "KMMla59mnkA",
+    "publish_at": "2026-12-17T12:00:00Z",
+    "uploaded_from_sha": "2fd1749f499e4e12c7fc5804f1cd5c9526f7d9c2"
   }
 ]
