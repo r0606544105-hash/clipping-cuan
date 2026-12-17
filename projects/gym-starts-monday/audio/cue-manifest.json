@@ -1,0 +1,568 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 20.0,
+   "name": "room tone",
+   "layer": "ambience",
+   "sync": "living room"
+  },
+  {
+   "time": 0.08,
+   "end": 0.24,
+   "name": "arm swings out (pointing)",
+   "layer": "foley",
+   "sync": "points at the shoes"
+  },
+  {
+   "time": 0.5,
+   "end": 0.53,
+   "name": "clock tick (Sunday evening)",
+   "layer": "ambience",
+   "sync": "evening"
+  },
+  {
+   "time": 1.0,
+   "end": 1.03,
+   "name": "clock tick (Sunday evening)",
+   "layer": "ambience",
+   "sync": "evening"
+  },
+  {
+   "time": 1.24,
+   "end": 1.5,
+   "name": "hand into the chips bag",
+   "layer": "foley",
+   "sync": "hand dips into the bag"
+  },
+  {
+   "time": 1.5,
+   "end": 1.53,
+   "name": "clock tick (Sunday evening)",
+   "layer": "ambience",
+   "sync": "evening"
+  },
+  {
+   "time": 1.64,
+   "end": 1.86,
+   "name": "chips crunch",
+   "layer": "foley",
+   "sync": "hand at his mouth"
+  },
+  {
+   "time": 2.0,
+   "end": 2.03,
+   "name": "clock tick (Sunday evening)",
+   "layer": "ambience",
+   "sync": "evening"
+  },
+  {
+   "time": 2.02,
+   "end": 2.28,
+   "name": "hand into the chips bag",
+   "layer": "foley",
+   "sync": "hand dips into the bag"
+  },
+  {
+   "time": 2.42,
+   "end": 2.64,
+   "name": "chips crunch",
+   "layer": "foley",
+   "sync": "hand at his mouth"
+  },
+  {
+   "time": 2.5,
+   "end": 2.53,
+   "name": "clock tick (Sunday evening)",
+   "layer": "ambience",
+   "sync": "evening"
+  },
+  {
+   "time": 2.88,
+   "end": 3.02,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "Monday cut"
+  },
+  {
+   "time": 3.0,
+   "end": 3.18,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 3.0,
+   "end": 9.75,
+   "name": "morning street traffic (muffled)",
+   "layer": "ambience",
+   "sync": "morning light"
+  },
+  {
+   "time": 3.17,
+   "end": 3.47,
+   "name": "couch creak (leans forward)",
+   "layer": "foley",
+   "sync": "leans to the shoes"
+  },
+  {
+   "time": 4.16,
+   "end": 4.48,
+   "name": "flops back into the couch",
+   "layer": "foley",
+   "sync": "body hits the cushion"
+  },
+  {
+   "time": 4.18,
+   "end": 4.53,
+   "name": "cushion puff",
+   "layer": "foley",
+   "sync": "air lines from the cushion"
+  },
+  {
+   "time": 4.38,
+   "end": 4.83,
+   "name": "lazy sigh",
+   "layer": "foley",
+   "sync": "waves it off"
+  },
+  {
+   "time": 4.4,
+   "end": 4.54,
+   "name": "dismissive wave",
+   "layer": "foley",
+   "sync": "hand waves at the shoes"
+  },
+  {
+   "time": 5.08,
+   "end": 5.22,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "Monday cut"
+  },
+  {
+   "time": 5.2,
+   "end": 5.38,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 5.4,
+   "end": 5.85,
+   "name": "lazy sigh",
+   "layer": "foley",
+   "sync": "waves it off"
+  },
+  {
+   "time": 5.42,
+   "end": 5.56,
+   "name": "dismissive wave",
+   "layer": "foley",
+   "sync": "hand waves at the shoes"
+  },
+  {
+   "time": 5.86,
+   "end": 6.0,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "Monday cut"
+  },
+  {
+   "time": 5.96,
+   "end": 6.22,
+   "name": "hand into the chips bag",
+   "layer": "foley",
+   "sync": "hand dips into the bag"
+  },
+  {
+   "time": 5.98,
+   "end": 6.16,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 6.36,
+   "end": 6.58,
+   "name": "chips crunch",
+   "layer": "foley",
+   "sync": "hand at his mouth"
+  },
+  {
+   "time": 6.62,
+   "end": 6.76,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "Monday cut"
+  },
+  {
+   "time": 6.74,
+   "end": 6.92,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 6.96,
+   "end": 7.41,
+   "name": "lazy sigh",
+   "layer": "foley",
+   "sync": "waves it off"
+  },
+  {
+   "time": 6.98,
+   "end": 7.12,
+   "name": "dismissive wave",
+   "layer": "foley",
+   "sync": "hand waves at the shoes"
+  },
+  {
+   "time": 7.36,
+   "end": 7.5,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "Monday cut"
+  },
+  {
+   "time": 7.48,
+   "end": 7.74,
+   "name": "hand into the chips bag",
+   "layer": "foley",
+   "sync": "hand dips into the bag"
+  },
+  {
+   "time": 7.48,
+   "end": 7.66,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 7.88,
+   "end": 8.1,
+   "name": "chips crunch",
+   "layer": "foley",
+   "sync": "hand at his mouth"
+  },
+  {
+   "time": 8.08,
+   "end": 8.22,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "Monday cut"
+  },
+  {
+   "time": 8.2,
+   "end": 8.38,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 8.42,
+   "end": 8.87,
+   "name": "lazy sigh",
+   "layer": "foley",
+   "sync": "waves it off"
+  },
+  {
+   "time": 8.44,
+   "end": 8.58,
+   "name": "dismissive wave",
+   "layer": "foley",
+   "sync": "hand waves at the shoes"
+  },
+  {
+   "time": 8.8,
+   "end": 8.94,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "Monday cut"
+  },
+  {
+   "time": 8.92,
+   "end": 9.1,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 8.94,
+   "end": 9.2,
+   "name": "hand into the chips bag",
+   "layer": "foley",
+   "sync": "hand dips into the bag"
+  },
+  {
+   "time": 9.34,
+   "end": 9.56,
+   "name": "chips crunch",
+   "layer": "foley",
+   "sync": "hand at his mouth"
+  },
+  {
+   "time": 9.63,
+   "end": 9.77,
+   "name": "cut whoosh",
+   "layer": "foley",
+   "sync": "Monday cut"
+  },
+  {
+   "time": 9.75,
+   "end": 9.93,
+   "name": "calendar page tears off",
+   "layer": "foley",
+   "sync": "page flies off"
+  },
+  {
+   "time": 9.75,
+   "end": 20.0,
+   "name": "winter wind (opens up with the door)",
+   "layer": "ambience",
+   "sync": "snow / door"
+  },
+  {
+   "time": 10.05,
+   "end": 10.35,
+   "name": "couch creak (hands to knees)",
+   "layer": "foley",
+   "sync": "hands on thighs"
+  },
+  {
+   "time": 10.1,
+   "end": 10.52,
+   "name": "strained breath (rock)",
+   "layer": "foley",
+   "sync": "rocks forward"
+  },
+  {
+   "time": 10.28,
+   "end": 10.56,
+   "name": "couch springs",
+   "layer": "foley",
+   "sync": "rock"
+  },
+  {
+   "time": 10.68,
+   "end": 11.1,
+   "name": "strained breath (rock)",
+   "layer": "foley",
+   "sync": "rocks forward"
+  },
+  {
+   "time": 10.86,
+   "end": 11.14,
+   "name": "couch springs",
+   "layer": "foley",
+   "sync": "rock"
+  },
+  {
+   "time": 11.36,
+   "end": 11.76,
+   "name": "falls back into the couch",
+   "layer": "foley",
+   "sync": "body hits the cushion"
+  },
+  {
+   "time": 11.38,
+   "end": 11.78,
+   "name": "cushion puff",
+   "layer": "foley",
+   "sync": "air lines from the cushion"
+  },
+  {
+   "time": 11.56,
+   "end": 13.64,
+   "name": "out of breath (panting)",
+   "layer": "foley",
+   "sync": "chest heaves"
+  },
+  {
+   "time": 11.72,
+   "end": 11.92,
+   "name": "chips bag lands on the floor",
+   "layer": "foley",
+   "sync": "bag hits the floor"
+  },
+  {
+   "time": 11.74,
+   "end": 11.96,
+   "name": "chips spill",
+   "layer": "foley",
+   "sync": "bag lands"
+  },
+  {
+   "time": 12.21,
+   "end": 12.56,
+   "name": "scoots to the edge",
+   "layer": "foley",
+   "sync": "hip slides forward"
+  },
+  {
+   "time": 12.68,
+   "end": 12.98,
+   "name": "foot slides into the shoe",
+   "layer": "foley",
+   "sync": "foot enters the shoe"
+  },
+  {
+   "time": 12.86,
+   "end": 13.16,
+   "name": "foot slides into the shoe",
+   "layer": "foley",
+   "sync": "foot enters the shoe"
+  },
+  {
+   "time": 12.96,
+   "end": 13.26,
+   "name": "dust puff off the shoe",
+   "layer": "foley",
+   "sync": "dust burst"
+  },
+  {
+   "time": 13.14,
+   "end": 13.44,
+   "name": "dust puff off the shoe",
+   "layer": "foley",
+   "sync": "dust burst"
+  },
+  {
+   "time": 13.19,
+   "end": 13.54,
+   "name": "bending over the belly",
+   "layer": "foley",
+   "sync": "bends down"
+  },
+  {
+   "time": 13.7,
+   "end": 13.86,
+   "name": "lace pull",
+   "layer": "foley",
+   "sync": "hands loop the laces"
+  },
+  {
+   "time": 13.87,
+   "end": 14.03,
+   "name": "lace pull",
+   "layer": "foley",
+   "sync": "hands loop the laces"
+  },
+  {
+   "time": 14.04,
+   "end": 14.2,
+   "name": "lace pull",
+   "layer": "foley",
+   "sync": "hands loop the laces"
+  },
+  {
+   "time": 14.1,
+   "end": 14.32,
+   "name": "bow tightened",
+   "layer": "foley",
+   "sync": "bows appear"
+  },
+  {
+   "time": 14.21,
+   "end": 14.37,
+   "name": "lace pull",
+   "layer": "foley",
+   "sync": "hands loop the laces"
+  },
+  {
+   "time": 14.89,
+   "end": 15.44,
+   "name": "effort: pushes himself up",
+   "layer": "foley",
+   "sync": "rises"
+  },
+  {
+   "time": 14.94,
+   "end": 15.29,
+   "name": "couch creak (weight leaves)",
+   "layer": "foley",
+   "sync": "rises"
+  },
+  {
+   "time": 15.26,
+   "end": 15.31,
+   "name": "knee pop",
+   "layer": "foley",
+   "sync": "knees straighten"
+  },
+  {
+   "time": 15.61,
+   "end": 16.21,
+   "name": "breath after standing",
+   "layer": "foley",
+   "sync": "breathing"
+  },
+  {
+   "time": 16.175,
+   "end": 16.335,
+   "name": "sneaker footstep",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 16.635,
+   "end": 16.795,
+   "name": "sneaker footstep",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 17.095,
+   "end": 17.255,
+   "name": "sneaker footstep",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 17.32,
+   "end": 17.44,
+   "name": "door latch",
+   "layer": "foley",
+   "sync": "handle turns"
+  },
+  {
+   "time": 17.4,
+   "end": 17.95,
+   "name": "door hinge creak",
+   "layer": "foley",
+   "sync": "door swings open"
+  },
+  {
+   "time": 17.56,
+   "end": 20.0,
+   "name": "morning birds outside the door",
+   "layer": "ambience",
+   "sync": "door open, sunrise"
+  },
+  {
+   "time": 18.06,
+   "end": 18.86,
+   "name": "deep breath of morning air",
+   "layer": "foley",
+   "sync": "looks out"
+  },
+  {
+   "time": 18.695,
+   "end": 18.855,
+   "name": "sneaker footstep",
+   "layer": "foley",
+   "sync": "foot contact"
+  },
+  {
+   "time": 19.195,
+   "end": 19.355,
+   "name": "sneaker footstep",
+   "layer": "foley",
+   "sync": "foot contact"
+  }
+ ]
+}

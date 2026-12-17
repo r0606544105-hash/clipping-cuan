@@ -1,0 +1,20 @@
+reach violations: 0
+foot slides outside slip/walk windows: 0 []
+walk 1: frames with both feet airborne: 0; steps (who, land x): [('near', 363.5), ('far', 305.4), ('near', 294.6)]
+walk 2: frames with both feet airborne: 0; steps (who, land x): [('near', 263.1), ('far', 251.4)]
+feet in the shoes after the slip: near 0.00 far 0.00
+hands-to-laces max distance while tying: 3.12 (tying loop amplitude 3.2)
+hand-to-door-handle max gap while opening: 0.00
+hand-to-handle gap at the reach key: 0.00
+hands on thighs @10.05: near (478, 724) far (486, 728)
+hands on thighs @10.40: near (478, 724) far (486, 728)
+hands on thighs @10.98: near (478, 724) far (486, 728)
+hand in the bag before each bite (gap to bag opening): [0.0, 1.1, 0.0, 0.0, 0.0]
+hand at mouth at each crunch (gap): [0.0, 0.0, 0.0, 0.0, 0.0]
+far hand holds the bag until the final act, max drift from lap: 14.3
+largest per-frame joint moves (world px): [(21.7, 11.183, 'head'), (20.2, 11.167, 'head'), (19.3, 14.533, 'head'), (19.0, 3.333, 'head'), (18.7, 10.833, 'head'), (18.2, 11.2, 'head'), (17.9, 14.55, 'head'), (17.6, 10.533, 'head')]
+caption ink bounds: x 152-894, y 272-506; outside safe area: 0
+caption Gym starts / Monday.         0.30-2.30 (2.00 s)
+caption Next Monday.                 4.30-5.18 (0.88 s)
+caption Next Monday…                 6.80-7.46 (0.66 s)
+caption Monday / is today.           17.55-20.30 (2.45 s)
