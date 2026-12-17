@@ -128,5 +128,30 @@
     "video_id": "KMMla59mnkA",
     "publish_at": "2026-12-17T12:00:00Z",
     "uploaded_from_sha": "2fd1749f499e4e12c7fc5804f1cd5c9526f7d9c2"
+  },
+  {
+    "slug": "gym-starts-monday",
+    "status": "ready",
+    "mp4": "projects/gym-starts-monday/output/gym-starts-monday_9x16.mp4",
+    "commit": "358dfe945541d5d3c61d5c46ece729244742da10",
+    "title": "Gym Starts Monday… 🏋️ #shorts",
+    "description": "Gym starts Monday. Every Monday. 🏋️\n\nWhat are you saving for \"next Monday\"? Tell me in the comments 👇\n\n#stickman #shorts #motivation #fitness #procrastination #startToday",
+    "tags": [
+      "stickman",
+      "gym starts monday",
+      "next monday",
+      "procrastination",
+      "fitness motivation",
+      "workout",
+      "couch potato",
+      "start today",
+      "life lesson",
+      "animated short",
+      "motivation"
+    ],
+    "pinned_comment": "What are you saving for \"next Monday\"?",
+    "tiktok_caption": "Gym starts Monday… every Monday. 🏋️ What are you saving for next Monday? 👇 #stickman #fyp #gym #motivation",
+    "made": "2026-12-17",
+    "review": "Quality gate passed (see projects/gym-starts-monday/README.md); not listened to in real time."
   }
 ]
