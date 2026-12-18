@@ -1,0 +1,26 @@
+reach violations: 0
+foot moves outside cuts (no walking in this story; feet must stay planted): 0 []
+feet: [(308, 818.0, 284)]
+release @1.84: near hand (404, 668) inside box: True
+release @3.88: near hand (404, 668) inside box: True
+release @5.13: near hand (404, 668) inside box: True
+release @6.38: near hand (404, 668) inside box: True
+release @7.63: near hand (404, 668) inside box: True
+hand-to-lid max gap while pushing the lid: 0.00 (79 frames)
+hand-to-lid-edge gap at the reach key: 0.00
+pat @2.62 gap to lid top: 0.00
+pat @2.92 gap to lid top: 0.00
+pat @4.36 gap to lid top: 0.00
+pat @5.61 gap to lid top: 0.00
+pat @6.86 gap to lid top: 0.00
+pat @8.11 gap to lid top: 0.00
+beat @14.62 hand (332, 612) hip (293, 689)
+beat @15.17 hand (355, 503) hip (307, 689)
+beat @15.72 hand (331, 612) hip (293, 689)
+beat @16.27 hand (353, 502) hip (307, 689)
+largest per-frame joint moves (world px): [(27.0, 17.133, 'farelbow'), (25.6, 16.683, 'elbow'), (24.2, 9.233, 'hand'), (24.1, 9.383, 'farhand'), (23.5, 16.1, 'elbow'), (23.5, 15.0, 'elbow'), (22.4, 15.567, 'elbow'), (22.4, 15.55, 'elbow'), (21.9, 16.667, 'elbow'), (21.7, 17.117, 'farelbow')]
+caption ink bounds: x 173-871, y 263-505; outside safe area: 0
+caption Too nice / for today.        0.25-2.60 (2.35 s)
+caption Someday…                     4.80-5.66 (0.86 s)
+caption Someday / is not a day.      16.75-20.30 (3.25 s)
+min clearance caption bottom -> head top (px, 1920 frame): [(25.856515100212846, 0.47), (26.854300411652844, 0.45), (26.858171338510147, 0.48)]

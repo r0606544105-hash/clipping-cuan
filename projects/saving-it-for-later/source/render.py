@@ -1,0 +1,19 @@
+"""Render the picture track: 1080x1920, 60 fps, lossless-quality H.264."""
+import subprocess, sys, time
+from pathlib import Path
+import scene, story
+out = Path(sys.argv[1])
+W, H, FPS = 1080, 1920, 60
+n = round(FPS*story.DURATION)
+for i in range(n):
+    story.him_state(i/FPS)      # validate every pose (strict reach) before encoding
+cmd = ['ffmpeg','-hide_banner','-loglevel','warning','-y','-f','rawvideo','-pix_fmt','rgb24',
+       '-s',f'{W}x{H}','-r',str(FPS),'-i','pipe:0','-an','-c:v','libx264','-preset','medium',
+       '-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',str(out)]
+t0 = time.time()
+with subprocess.Popen(cmd, stdin=subprocess.PIPE) as p:
+    for i in range(n):
+        p.stdin.write(scene.frame(i/FPS, W).tobytes())
+        if i % 120 == 0: print(f'{i/FPS:5.1f}s  {time.time()-t0:6.1f}s', flush=True)
+    p.stdin.close(); p.wait()
+print('done', out, time.time()-t0)
