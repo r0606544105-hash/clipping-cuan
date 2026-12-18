@@ -5,3 +5,4 @@
 | 2026-12-15 | five-more-minutes | Five More Minutes… ⏰ #shorts | https://www.youtube.com/watch?v=60wHDQwiTBg (scheduled 19:00 WIB) | What do you always say "five more minutes" to? |
 | 2026-12-16 | one-more-video | One More Video… 📱 #shorts | https://www.youtube.com/watch?v=ckkgGWM4i8E (scheduled 19:00 WIB) | What keeps you scrolling at 3 a.m.? |
 | 2026-12-17 | call-them-later | Call Them Later… 📞 #shorts | https://www.youtube.com/watch?v=KMMla59mnkA (scheduled 19:00 WIB) | Who should you call today? |
+| 2026-12-18 | gym-starts-monday | Gym Starts Monday… 🏋️ #shorts | https://www.youtube.com/watch?v=AmSVmMUj8do (scheduled 19:00 WIB) | What are you saving for "next Monday"? |

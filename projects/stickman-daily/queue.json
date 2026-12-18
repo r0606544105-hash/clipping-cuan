@@ -131,7 +131,7 @@
   },
   {
     "slug": "gym-starts-monday",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/gym-starts-monday/output/gym-starts-monday_9x16.mp4",
     "commit": "358dfe945541d5d3c61d5c46ece729244742da10",
     "title": "Gym Starts Monday… 🏋️ #shorts",
@@ -152,6 +152,15 @@
     "pinned_comment": "What are you saving for \"next Monday\"?",
     "tiktok_caption": "Gym starts Monday… every Monday. 🏋️ What are you saving for next Monday? 👇 #stickman #fyp #gym #motivation",
     "made": "2026-12-17",
-    "review": "Quality gate passed (see projects/gym-starts-monday/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/gym-starts-monday/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-18T08:12Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=AmSVmMUj8do",
+    "video_id": "AmSVmMUj8do",
+    "publish_at": "2026-12-18T12:00:00Z",
+    "uploaded_from_sha": "358dfe945541d5d3c61d5c46ece729244742da10"
   }
 ]
