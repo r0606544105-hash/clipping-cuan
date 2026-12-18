@@ -162,5 +162,30 @@
     "video_id": "AmSVmMUj8do",
     "publish_at": "2026-12-18T12:00:00Z",
     "uploaded_from_sha": "358dfe945541d5d3c61d5c46ece729244742da10"
+  },
+  {
+    "slug": "saving-it-for-later",
+    "status": "ready",
+    "mp4": "projects/saving-it-for-later/output/saving-it-for-later_9x16.mp4",
+    "commit": "77c3770c2254d105e981f443cfb03993d0c62c1d",
+    "title": "Saving It for Someday… 📦 #shorts",
+    "description": "Too nice for today. Every day. 📦\n\nWhat are you saving for \"someday\"? Tell me in the comments 👇\n\n#stickman #shorts #motivation #someday #liveinthemoment #lifelesson",
+    "tags": [
+      "stickman",
+      "saving it for someday",
+      "someday",
+      "live in the moment",
+      "life is short",
+      "procrastination",
+      "motivation",
+      "life lesson",
+      "animated short",
+      "growing old",
+      "wear the nice shirt"
+    ],
+    "pinned_comment": "What are you saving for \"someday\"?",
+    "tiktok_caption": "Too nice for today… every day. 📦 What are you saving for someday? 👇 #stickman #fyp #someday #motivation",
+    "made": "2026-12-18",
+    "review": "Quality gate passed (see projects/saving-it-for-later/README.md); not listened to in real time."
   }
 ]
