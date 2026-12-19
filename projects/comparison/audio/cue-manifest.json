@@ -1,0 +1,610 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 20.0,
+   "name": "room tone",
+   "layer": "ambience",
+   "sync": "living room"
+  },
+  {
+   "time": 0.05,
+   "end": 3.05,
+   "name": "daytime birds outside",
+   "layer": "ambience",
+   "sync": "sunny window"
+  },
+  {
+   "time": 0.1,
+   "end": 0.21,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 0.15,
+   "end": 0.24,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 0.7,
+   "end": 0.81,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 0.75,
+   "end": 0.84,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 1.3,
+   "end": 1.41,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 1.35,
+   "end": 1.44,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 1.62,
+   "end": 1.92,
+   "name": "glare shimmer",
+   "layer": "foley",
+   "sync": "sun on the screen"
+  },
+  {
+   "time": 1.67,
+   "end": 2.02,
+   "name": "squint breath",
+   "layer": "foley",
+   "sync": "turns away from the glare"
+  },
+  {
+   "time": 2.2,
+   "end": 2.23,
+   "name": "ring in the fingers",
+   "layer": "foley",
+   "sync": "hand on the pull ring"
+  },
+  {
+   "time": 2.2,
+   "end": 2.52,
+   "name": "blind pulled down",
+   "layer": "foley",
+   "sync": "blind lowers"
+  },
+  {
+   "time": 2.22,
+   "end": 2.52,
+   "name": "blind roller",
+   "layer": "foley",
+   "sync": "blind lowers"
+  },
+  {
+   "time": 2.86,
+   "end": 2.97,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 2.91,
+   "end": 3.0,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 3.04,
+   "end": 3.24,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 3.2,
+   "end": 3.36,
+   "name": "day page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 3.2,
+   "end": 4.45,
+   "name": "evening breeze",
+   "layer": "ambience",
+   "sync": "window: sunset"
+  },
+  {
+   "time": 3.3,
+   "end": 3.9,
+   "name": "leaf drops off the plant",
+   "layer": "foley",
+   "sync": "a leaf falls"
+  },
+  {
+   "time": 3.38,
+   "end": 3.49,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 3.43,
+   "end": 3.52,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 3.92,
+   "end": 4.03,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 3.97,
+   "end": 4.06,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 4.0,
+   "end": 4.06,
+   "name": "leaf lands",
+   "layer": "foley",
+   "sync": "leaf on the cabinet/floor"
+  },
+  {
+   "time": 4.15,
+   "end": 4.55,
+   "name": "small sigh",
+   "layer": "foley",
+   "sync": "shoulders sink"
+  },
+  {
+   "time": 4.29,
+   "end": 4.49,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 4.45,
+   "end": 4.61,
+   "name": "day page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 4.45,
+   "end": 5.7,
+   "name": "drips after the rain",
+   "layer": "ambience",
+   "sync": "window: rainbow"
+  },
+  {
+   "time": 4.55,
+   "end": 5.15,
+   "name": "leaf drops off the plant",
+   "layer": "foley",
+   "sync": "a leaf falls"
+  },
+  {
+   "time": 4.63,
+   "end": 4.74,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 4.68,
+   "end": 4.77,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 5.17,
+   "end": 5.28,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 5.22,
+   "end": 5.31,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 5.25,
+   "end": 5.31,
+   "name": "leaf lands",
+   "layer": "foley",
+   "sync": "leaf on the cabinet/floor"
+  },
+  {
+   "time": 5.4,
+   "end": 5.8,
+   "name": "small sigh",
+   "layer": "foley",
+   "sync": "shoulders sink"
+  },
+  {
+   "time": 5.54,
+   "end": 5.74,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 5.7,
+   "end": 5.86,
+   "name": "day page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 5.7,
+   "end": 6.95,
+   "name": "crickets at night",
+   "layer": "ambience",
+   "sync": "window: stars"
+  },
+  {
+   "time": 5.8,
+   "end": 6.4,
+   "name": "leaf drops off the plant",
+   "layer": "foley",
+   "sync": "a leaf falls"
+  },
+  {
+   "time": 5.88,
+   "end": 5.99,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 5.93,
+   "end": 6.02,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 6.42,
+   "end": 6.53,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 6.47,
+   "end": 6.56,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 6.5,
+   "end": 6.56,
+   "name": "leaf lands",
+   "layer": "foley",
+   "sync": "leaf on the cabinet/floor"
+  },
+  {
+   "time": 6.65,
+   "end": 7.05,
+   "name": "small sigh",
+   "layer": "foley",
+   "sync": "shoulders sink"
+  },
+  {
+   "time": 6.79,
+   "end": 6.99,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 6.95,
+   "end": 7.11,
+   "name": "day page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 6.95,
+   "end": 8.2,
+   "name": "rain on the window",
+   "layer": "ambience",
+   "sync": "window: rain"
+  },
+  {
+   "time": 7.05,
+   "end": 7.65,
+   "name": "leaf drops off the plant",
+   "layer": "foley",
+   "sync": "a leaf falls"
+  },
+  {
+   "time": 7.13,
+   "end": 7.24,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 7.18,
+   "end": 7.27,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 7.67,
+   "end": 7.78,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 7.72,
+   "end": 7.81,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 7.75,
+   "end": 7.81,
+   "name": "leaf lands",
+   "layer": "foley",
+   "sync": "leaf on the cabinet/floor"
+  },
+  {
+   "time": 7.9,
+   "end": 8.3,
+   "name": "small sigh",
+   "layer": "foley",
+   "sync": "shoulders sink"
+  },
+  {
+   "time": 8.02,
+   "end": 8.26,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut to DAY 365"
+  },
+  {
+   "time": 8.2,
+   "end": 8.36,
+   "name": "day page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 8.4,
+   "end": 12.4,
+   "name": "wall clock in the dark room",
+   "layer": "ambience",
+   "sync": "blind down, silence"
+  },
+  {
+   "time": 8.44,
+   "end": 8.55,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 8.49,
+   "end": 8.58,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 8.6,
+   "end": 9.5,
+   "name": "last leaf trembles",
+   "layer": "foley",
+   "sync": "leaf shakes"
+  },
+  {
+   "time": 9.04,
+   "end": 9.15,
+   "name": "thumb swipe on the screen",
+   "layer": "foley",
+   "sync": "phone hand dips"
+  },
+  {
+   "time": 9.09,
+   "end": 9.18,
+   "name": "feed card pops out",
+   "layer": "ui",
+   "sync": "card leaves the phone"
+  },
+  {
+   "time": 9.5,
+   "end": 10.5,
+   "name": "last leaf drifts down",
+   "layer": "foley",
+   "sync": "leaf falls"
+  },
+  {
+   "time": 10.5,
+   "end": 10.59,
+   "name": "leaf lands on the screen",
+   "layer": "foley",
+   "sync": "leaf on the phone"
+  },
+  {
+   "time": 10.5,
+   "end": 10.8,
+   "name": "startled breath",
+   "layer": "foley",
+   "sync": "flinch"
+  },
+  {
+   "time": 10.52,
+   "end": 10.77,
+   "name": "screen glow dies",
+   "layer": "ui",
+   "sync": "glow goes out"
+  },
+  {
+   "time": 11.04,
+   "end": 11.56,
+   "name": "leaf slides off",
+   "layer": "foley",
+   "sync": "leaf falls to the floor"
+  },
+  {
+   "time": 11.05,
+   "end": 11.45,
+   "name": "phone into the pocket",
+   "layer": "foley",
+   "sync": "hand to the pocket"
+  },
+  {
+   "time": 11.56,
+   "end": 11.62,
+   "name": "leaf on the floor",
+   "layer": "foley",
+   "sync": "leaf lands"
+  },
+  {
+   "time": 12.22,
+   "end": 12.25,
+   "name": "ring in the fingers",
+   "layer": "foley",
+   "sync": "hand on the pull ring"
+  },
+  {
+   "time": 12.22,
+   "end": 12.4,
+   "name": "tug on the cord",
+   "layer": "foley",
+   "sync": "pulls the ring"
+  },
+  {
+   "time": 12.4,
+   "end": 12.7,
+   "name": "blind snaps up (roller)",
+   "layer": "foley",
+   "sync": "blind rolls up"
+  },
+  {
+   "time": 12.42,
+   "end": 12.67,
+   "name": "blind whoosh",
+   "layer": "foley",
+   "sync": "blind rolls up"
+  },
+  {
+   "time": 12.56,
+   "end": 13.16,
+   "name": "deep breath of light",
+   "layer": "foley",
+   "sync": "shades his eyes"
+  },
+  {
+   "time": 12.66,
+   "end": 20.0,
+   "name": "birds outside (sun)",
+   "layer": "ambience",
+   "sync": "blind up, sun in the window"
+  },
+  {
+   "time": 12.7,
+   "end": 12.9,
+   "name": "blind hits the top",
+   "layer": "foley",
+   "sync": "blind stops"
+  },
+  {
+   "time": 13.84,
+   "end": 14.19,
+   "name": "can handle grabbed",
+   "layer": "foley",
+   "sync": "hand on the can"
+  },
+  {
+   "time": 13.89,
+   "end": 14.24,
+   "name": "water sloshes",
+   "layer": "foley",
+   "sync": "can lifted"
+  },
+  {
+   "time": 14.52,
+   "end": 16.06,
+   "name": "water pouring into the pot",
+   "layer": "foley",
+   "sync": "water stream"
+  },
+  {
+   "time": 15.0,
+   "end": 16.4,
+   "name": "leaves unfurl",
+   "layer": "foley",
+   "sync": "plant straightens"
+  },
+  {
+   "time": 16.2,
+   "end": 16.4,
+   "name": "flower opens (pop)",
+   "layer": "foley",
+   "sync": "bloom"
+  },
+  {
+   "time": 16.66,
+   "end": 16.96,
+   "name": "can set down",
+   "layer": "foley",
+   "sync": "can on the cabinet"
+  },
+  {
+   "time": 17.4,
+   "end": 17.65,
+   "name": "leaf touched",
+   "layer": "foley",
+   "sync": "fingers on the leaf"
+  },
+  {
+   "time": 17.7,
+   "end": 18.3,
+   "name": "bird wings",
+   "layer": "foley",
+   "sync": "bird lands"
+  },
+  {
+   "time": 18.06,
+   "end": 18.56,
+   "name": "content exhale",
+   "layer": "foley",
+   "sync": "stands tall"
+  }
+ ]
+}
