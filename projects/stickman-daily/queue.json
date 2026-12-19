@@ -196,5 +196,30 @@
     "video_id": "Yq6-I3XsHpY",
     "publish_at": "2026-12-19T12:00:00Z",
     "uploaded_from_sha": "77c3770c2254d105e981f443cfb03993d0c62c1d"
+  },
+  {
+    "slug": "comparison",
+    "status": "ready",
+    "mp4": "projects/comparison/output/comparison_9x16.mp4",
+    "commit": "1fb006b81492a350f51b89af7beaf2eaef845d0b",
+    "title": "Stop Watching Their Lives… 📱 #shorts",
+    "description": "Their lives look so good… and yours is right next to you. 🌱\n\nWhat would you do today if you put your phone down? Tell me in the comments 👇\n\n#stickman #shorts #motivation #comparison #screentime #lifelesson",
+    "tags": [
+      "stickman",
+      "comparison",
+      "stop comparing",
+      "social media",
+      "screen time",
+      "phone addiction",
+      "start living",
+      "motivation",
+      "life lesson",
+      "animated short",
+      "self improvement"
+    ],
+    "pinned_comment": "What would you do today if you put your phone down?",
+    "tiktok_caption": "Their lives look so good… 📱 What would you do today if you put your phone down? 👇 #stickman #fyp #comparison #motivation",
+    "made": "2026-12-19",
+    "review": "Quality gate passed (see projects/comparison/README.md); not listened to in real time."
   }
 ]
