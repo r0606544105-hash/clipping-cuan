@@ -165,7 +165,7 @@
   },
   {
     "slug": "saving-it-for-later",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/saving-it-for-later/output/saving-it-for-later_9x16.mp4",
     "commit": "77c3770c2254d105e981f443cfb03993d0c62c1d",
     "title": "Saving It for Someday… 📦 #shorts",
@@ -186,6 +186,15 @@
     "pinned_comment": "What are you saving for \"someday\"?",
     "tiktok_caption": "Too nice for today… every day. 📦 What are you saving for someday? 👇 #stickman #fyp #someday #motivation",
     "made": "2026-12-18",
-    "review": "Quality gate passed (see projects/saving-it-for-later/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/saving-it-for-later/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-19T08:12Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=Yq6-I3XsHpY",
+    "video_id": "Yq6-I3XsHpY",
+    "publish_at": "2026-12-19T12:00:00Z",
+    "uploaded_from_sha": "77c3770c2254d105e981f443cfb03993d0c62c1d"
   }
 ]
