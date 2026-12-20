@@ -199,7 +199,7 @@
   },
   {
     "slug": "comparison",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/comparison/output/comparison_9x16.mp4",
     "commit": "1fb006b81492a350f51b89af7beaf2eaef845d0b",
     "title": "Stop Watching Their Lives… 📱 #shorts",
@@ -220,6 +220,15 @@
     "pinned_comment": "What would you do today if you put your phone down?",
     "tiktok_caption": "Their lives look so good… 📱 What would you do today if you put your phone down? 👇 #stickman #fyp #comparison #motivation",
     "made": "2026-12-19",
-    "review": "Quality gate passed (see projects/comparison/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/comparison/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-20T08:12Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=zORNnYJiw8I",
+    "video_id": "zORNnYJiw8I",
+    "publish_at": "2026-12-20T12:00:00Z",
+    "uploaded_from_sha": "1fb006b81492a350f51b89af7beaf2eaef845d0b"
   }
 ]

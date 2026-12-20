@@ -7,3 +7,4 @@
 | 2026-12-17 | call-them-later | Call Them Later… 📞 #shorts | https://www.youtube.com/watch?v=KMMla59mnkA (scheduled 19:00 WIB) | Who should you call today? |
 | 2026-12-18 | gym-starts-monday | Gym Starts Monday… 🏋️ #shorts | https://www.youtube.com/watch?v=AmSVmMUj8do (scheduled 19:00 WIB) | What are you saving for "next Monday"? |
 | 2026-12-19 | saving-it-for-later | Saving It for Someday… 📦 #shorts | https://www.youtube.com/watch?v=Yq6-I3XsHpY (scheduled 19:00 WIB) | What are you saving for "someday"? |
+| 2026-12-20 | comparison | Stop Watching Their Lives… 📱 #shorts | https://www.youtube.com/watch?v=zORNnYJiw8I (scheduled 19:00 WIB) | What would you do today if you put your phone down? |
