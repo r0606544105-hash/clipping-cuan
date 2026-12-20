@@ -1,0 +1,631 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 20.0,
+   "name": "room tone",
+   "layer": "ambience",
+   "sync": "room"
+  },
+  {
+   "time": 0.0,
+   "end": 4.8,
+   "name": "morning birds outside",
+   "layer": "ambience",
+   "sync": "window: morning"
+  },
+  {
+   "time": 0.14,
+   "end": 0.59,
+   "name": "jug plastic creaks in his grip",
+   "layer": "foley",
+   "sync": "hands on the jug neck"
+  },
+  {
+   "time": 0.17,
+   "end": 0.72,
+   "name": "strained effort",
+   "layer": "foley",
+   "sync": "heave"
+  },
+  {
+   "time": 0.37,
+   "end": 0.77,
+   "name": "water sloshes as it lifts",
+   "layer": "foley",
+   "sync": "jug leaves the floor"
+  },
+  {
+   "time": 0.84,
+   "end": 1.34,
+   "name": "jug drops back on the floor",
+   "layer": "foley",
+   "sync": "jug hits the floor"
+  },
+  {
+   "time": 0.86,
+   "end": 1.36,
+   "name": "water slosh after the drop",
+   "layer": "foley",
+   "sync": "jug rocks"
+  },
+  {
+   "time": 0.91,
+   "end": 1.41,
+   "name": "defeated exhale",
+   "layer": "foley",
+   "sync": "lets go"
+  },
+  {
+   "time": 1.1,
+   "end": 1.45,
+   "name": "ow (back)",
+   "layer": "foley",
+   "sync": "hand on the lower back"
+  },
+  {
+   "time": 1.64,
+   "end": 1.8,
+   "name": "backward step (toe lands first)",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 1.81,
+   "end": 1.97,
+   "name": "backward step (toe lands first)",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 1.98,
+   "end": 2.14,
+   "name": "backward step (toe lands first)",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 2.15,
+   "end": 2.31,
+   "name": "backward step (toe lands first)",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 2.46,
+   "end": 2.56,
+   "name": "hands slap the mat",
+   "layer": "foley",
+   "sync": "hands reach the floor"
+  },
+  {
+   "time": 2.74,
+   "end": 2.936,
+   "name": "feet land in the plank",
+   "layer": "foley",
+   "sync": "toes on the mat"
+  },
+  {
+   "time": 3.08,
+   "end": 3.5,
+   "name": "shaky push-up strain",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 3.5,
+   "end": 4.1,
+   "name": "big exhale: made it",
+   "layer": "foley",
+   "sync": "rep 1 done"
+  },
+  {
+   "time": 3.5,
+   "end": 3.59,
+   "name": "rep counter 1",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 3.67,
+   "end": 3.854,
+   "name": "knees on the mat",
+   "layer": "foley",
+   "sync": "kneels"
+  },
+  {
+   "time": 4.12,
+   "end": 4.15,
+   "name": "chalk picked up from the tray",
+   "layer": "foley",
+   "sync": "hand on the chalk"
+  },
+  {
+   "time": 4.24,
+   "end": 4.42,
+   "name": "chalk mark 1",
+   "layer": "foley",
+   "sync": "chalk on the board"
+  },
+  {
+   "time": 4.64,
+   "end": 4.86,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 4.8,
+   "end": 4.96,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 4.8,
+   "end": 6.1,
+   "name": "busy street at noon",
+   "layer": "ambience",
+   "sync": "window: noon"
+  },
+  {
+   "time": 5.26,
+   "end": 5.48,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 5.44,
+   "end": 5.53,
+   "name": "rep counter 11",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 5.82,
+   "end": 6.04,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 5.94,
+   "end": 6.16,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 6.0,
+   "end": 6.09,
+   "name": "rep counter 12",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 6.1,
+   "end": 6.26,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 6.1,
+   "end": 7.4,
+   "name": "evening birds",
+   "layer": "ambience",
+   "sync": "window: sunset"
+  },
+  {
+   "time": 6.5,
+   "end": 6.72,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 6.68,
+   "end": 6.77,
+   "name": "rep counter 24",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 7.02,
+   "end": 7.24,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 7.2,
+   "end": 7.29,
+   "name": "rep counter 25",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 7.24,
+   "end": 7.46,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 7.4,
+   "end": 7.56,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 7.4,
+   "end": 8.7,
+   "name": "crickets at night",
+   "layer": "ambience",
+   "sync": "window: night"
+  },
+  {
+   "time": 7.68,
+   "end": 7.9,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 7.86,
+   "end": 7.95,
+   "name": "rep counter 39",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 8.08,
+   "end": 8.3,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 8.26,
+   "end": 8.35,
+   "name": "rep counter 40",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 8.48,
+   "end": 8.7,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 8.54,
+   "end": 8.76,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 8.66,
+   "end": 8.75,
+   "name": "rep counter 41",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 8.7,
+   "end": 8.86,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 8.7,
+   "end": 10.0,
+   "name": "rain on the window",
+   "layer": "ambience",
+   "sync": "window: rain"
+  },
+  {
+   "time": 8.96,
+   "end": 9.18,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 9.14,
+   "end": 9.23,
+   "name": "rep counter 55",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 9.36,
+   "end": 9.58,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 9.54,
+   "end": 9.63,
+   "name": "rep counter 56",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 9.76,
+   "end": 9.98,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 9.84,
+   "end": 10.06,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 9.94,
+   "end": 10.03,
+   "name": "rep counter 57",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 10.0,
+   "end": 10.16,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 10.0,
+   "end": 20.0,
+   "name": "sunrise birds",
+   "layer": "ambience",
+   "sync": "window: sunrise"
+  },
+  {
+   "time": 10.26,
+   "end": 10.48,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 10.44,
+   "end": 10.53,
+   "name": "rep counter 98",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 10.64,
+   "end": 10.86,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 10.82,
+   "end": 10.91,
+   "name": "rep counter 99",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 11.02,
+   "end": 11.24,
+   "name": "rep exhale",
+   "layer": "foley",
+   "sync": "pushing up"
+  },
+  {
+   "time": 11.2,
+   "end": 11.4,
+   "name": "rep counter 100",
+   "layer": "ui",
+   "sync": "counter pops at the top of the rep"
+  },
+  {
+   "time": 11.36,
+   "end": 11.46,
+   "name": "push off",
+   "layer": "foley",
+   "sync": "feet leave the mat"
+  },
+  {
+   "time": 11.58,
+   "end": 11.758,
+   "name": "feet land by the hands",
+   "layer": "foley",
+   "sync": "jump in"
+  },
+  {
+   "time": 11.67,
+   "end": 11.97,
+   "name": "cloth",
+   "layer": "foley",
+   "sync": "stands up"
+  },
+  {
+   "time": 11.72,
+   "end": 12.22,
+   "name": "deep breath",
+   "layer": "foley",
+   "sync": "stands up"
+  },
+  {
+   "time": 12.987,
+   "end": 13.147,
+   "name": "footstep (heel strike)",
+   "layer": "foley",
+   "sync": "near foot lands"
+  },
+  {
+   "time": 13.293,
+   "end": 13.453,
+   "name": "footstep (heel strike)",
+   "layer": "foley",
+   "sync": "far foot lands"
+  },
+  {
+   "time": 13.6,
+   "end": 13.76,
+   "name": "footstep (heel strike)",
+   "layer": "foley",
+   "sync": "near foot lands"
+  },
+  {
+   "time": 14.02,
+   "end": 14.32,
+   "name": "hands grip the jug",
+   "layer": "foley",
+   "sync": "hands on the jug"
+  },
+  {
+   "time": 14.12,
+   "end": 14.52,
+   "name": "easy breath (no strain)",
+   "layer": "foley",
+   "sync": "lift"
+  },
+  {
+   "time": 14.18,
+   "end": 14.58,
+   "name": "water sloshes (lift)",
+   "layer": "foley",
+   "sync": "jug lifted"
+  },
+  {
+   "time": 14.94,
+   "end": 15.44,
+   "name": "water rushes to the neck",
+   "layer": "foley",
+   "sync": "jug tips over"
+  },
+  {
+   "time": 15.28,
+   "end": 15.48,
+   "name": "neck into the collar",
+   "layer": "foley",
+   "sync": "jug meets the dispenser"
+  },
+  {
+   "time": 15.4,
+   "end": 15.7,
+   "name": "jug seats in the dispenser (clunk)",
+   "layer": "foley",
+   "sync": "jug seated"
+  },
+  {
+   "time": 15.55,
+   "end": 15.77,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  },
+  {
+   "time": 15.79,
+   "end": 16.01,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  },
+  {
+   "time": 16.04,
+   "end": 16.18,
+   "name": "dusts off his hands (clap)",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 16.073,
+   "end": 16.293,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  },
+  {
+   "time": 16.28,
+   "end": 16.42,
+   "name": "dusts off his hands (clap)",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 16.4,
+   "end": 16.62,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  },
+  {
+   "time": 16.55,
+   "end": 16.85,
+   "name": "arm swings up",
+   "layer": "foley",
+   "sync": "flex"
+  },
+  {
+   "time": 16.77,
+   "end": 16.99,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  },
+  {
+   "time": 17.183,
+   "end": 17.403,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  },
+  {
+   "time": 17.64,
+   "end": 17.86,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  },
+  {
+   "time": 18.14,
+   "end": 18.36,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  },
+  {
+   "time": 18.16,
+   "end": 18.76,
+   "name": "content exhale",
+   "layer": "foley",
+   "sync": "relaxes"
+  },
+  {
+   "time": 18.64,
+   "end": 18.86,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  },
+  {
+   "time": 19.14,
+   "end": 19.36,
+   "name": "glug (bubble rises)",
+   "layer": "foley",
+   "sync": "bubbles in the jug"
+  }
+ ]
+}
