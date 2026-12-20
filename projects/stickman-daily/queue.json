@@ -230,5 +230,30 @@
     "video_id": "zORNnYJiw8I",
     "publish_at": "2026-12-20T12:00:00Z",
     "uploaded_from_sha": "1fb006b81492a350f51b89af7beaf2eaef845d0b"
+  },
+  {
+    "slug": "first-step",
+    "status": "ready",
+    "mp4": "projects/first-step/output/first-step_9x16.mp4",
+    "commit": "ad8c97df711ab5fd467bf8766484d12eab6450b5",
+    "title": "One Push-Up a Day… 💪 #shorts",
+    "description": "One push-up. One tally mark. Every day. 💪\n\nWhat's your \"one a day\"? Tell me in the comments 👇\n\n#stickman #shorts #motivation #smallsteps #discipline #fitness",
+    "tags": [
+      "stickman",
+      "one a day",
+      "small steps",
+      "push ups",
+      "discipline",
+      "consistency",
+      "habits",
+      "fitness motivation",
+      "self improvement",
+      "life lesson",
+      "animated short"
+    ],
+    "pinned_comment": "What's your \"one a day\"?",
+    "tiktok_caption": "One push-up a day… for a year. 💪 What's your \"one a day\"? 👇 #stickman #fyp #smallsteps #motivation",
+    "made": "2026-12-20",
+    "review": "Quality gate passed (see projects/first-step/README.md); not listened to in real time."
   }
 ]
