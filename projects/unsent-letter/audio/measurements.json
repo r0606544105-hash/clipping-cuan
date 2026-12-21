@@ -1,0 +1,7 @@
+{
+ "integrated_lufs": -17.39,
+ "true_peak_dbtp": -3.51,
+ "sample_peak": 0.6200000000000001,
+ "method": "ffmpeg loudnorm analysis of mix.wav",
+ "final_encoded_listening": "not_checked"
+}

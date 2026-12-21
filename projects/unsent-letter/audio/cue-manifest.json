@@ -1,0 +1,729 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 0.227,
+   "name": "pen writes \"S\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 0.0,
+   "end": 20.0,
+   "name": "room tone",
+   "layer": "ambience",
+   "sync": "room"
+  },
+  {
+   "time": 0.0,
+   "end": 4.6,
+   "name": "crickets outside",
+   "layer": "ambience",
+   "sync": "weather: clear"
+  },
+  {
+   "time": 0.252,
+   "end": 0.479,
+   "name": "pen writes \"O\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 0.504,
+   "end": 0.731,
+   "name": "pen writes \"R\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 0.756,
+   "end": 0.983,
+   "name": "pen writes \"R\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 1.008,
+   "end": 1.235,
+   "name": "pen writes \"Y\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 1.41,
+   "end": 1.45,
+   "name": "pen put down",
+   "layer": "foley",
+   "sync": "pen meets the desk"
+  },
+  {
+   "time": 1.46,
+   "end": 1.88,
+   "name": "paper fold + crease",
+   "layer": "foley",
+   "sync": "sheet folds"
+  },
+  {
+   "time": 1.94,
+   "end": 2.06,
+   "name": "letter picked up",
+   "layer": "foley",
+   "sync": "hand takes the letter"
+  },
+  {
+   "time": 2.08,
+   "end": 2.58,
+   "name": "hopeful inhale",
+   "layer": "foley",
+   "sync": "lifts the letter"
+  },
+  {
+   "time": 3.04,
+   "end": 3.28,
+   "name": "box lid hinge",
+   "layer": "foley",
+   "sync": "lid opens"
+  },
+  {
+   "time": 3.44,
+   "end": 3.58,
+   "name": "letter drops into the box",
+   "layer": "foley",
+   "sync": "letter released"
+  },
+  {
+   "time": 3.72,
+   "end": 3.9,
+   "name": "lid shuts (clack)",
+   "layer": "foley",
+   "sync": "lid meets the box"
+  },
+  {
+   "time": 3.76,
+   "end": 4.56,
+   "name": "sigh",
+   "layer": "foley",
+   "sync": "slumps"
+  },
+  {
+   "time": 4.44,
+   "end": 4.66,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 4.6,
+   "end": 4.66,
+   "name": "pen writes \"S\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 4.6,
+   "end": 4.76,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 4.6,
+   "end": 5.9,
+   "name": "rain on the window",
+   "layer": "ambience",
+   "sync": "weather: rain"
+  },
+  {
+   "time": 4.667,
+   "end": 4.727,
+   "name": "pen writes \"O\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 4.733,
+   "end": 4.793,
+   "name": "pen writes \"R\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 4.8,
+   "end": 4.86,
+   "name": "pen writes \"R\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 4.867,
+   "end": 4.927,
+   "name": "pen writes \"Y\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 4.933,
+   "end": 4.993,
+   "name": "pen writes \".\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 5.0,
+   "end": 5.22,
+   "name": "paper fold + crease",
+   "layer": "foley",
+   "sync": "sheet folds"
+  },
+  {
+   "time": 5.5,
+   "end": 5.64,
+   "name": "letter pushed onto the pile",
+   "layer": "foley",
+   "sync": "letter released"
+  },
+  {
+   "time": 5.74,
+   "end": 5.96,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 5.9,
+   "end": 5.94,
+   "name": "pen writes \"I\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 5.9,
+   "end": 6.06,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 5.9,
+   "end": 7.2,
+   "name": "winter wind (snow)",
+   "layer": "ambience",
+   "sync": "weather: snow"
+  },
+  {
+   "time": 5.944,
+   "end": 5.984,
+   "name": "pen writes \"'\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 5.989,
+   "end": 6.029,
+   "name": "pen writes \"M\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 6.078,
+   "end": 6.118,
+   "name": "pen writes \"S\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 6.122,
+   "end": 6.162,
+   "name": "pen writes \"O\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 6.167,
+   "end": 6.207,
+   "name": "pen writes \"R\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 6.211,
+   "end": 6.251,
+   "name": "pen writes \"R\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 6.256,
+   "end": 6.296,
+   "name": "pen writes \"Y\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 6.3,
+   "end": 6.52,
+   "name": "paper fold + crease",
+   "layer": "foley",
+   "sync": "sheet folds"
+  },
+  {
+   "time": 6.8,
+   "end": 6.94,
+   "name": "letter pushed onto the pile",
+   "layer": "foley",
+   "sync": "letter released"
+  },
+  {
+   "time": 7.04,
+   "end": 7.26,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 7.2,
+   "end": 7.245,
+   "name": "pen writes \"M\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 7.2,
+   "end": 7.36,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 7.2,
+   "end": 8.5,
+   "name": "spring night",
+   "layer": "ambience",
+   "sync": "weather: blossom"
+  },
+  {
+   "time": 7.25,
+   "end": 7.295,
+   "name": "pen writes \"I\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 7.3,
+   "end": 7.345,
+   "name": "pen writes \"S\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 7.35,
+   "end": 7.395,
+   "name": "pen writes \"S\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 7.45,
+   "end": 7.495,
+   "name": "pen writes \"Y\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 7.5,
+   "end": 7.545,
+   "name": "pen writes \"O\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 7.55,
+   "end": 7.595,
+   "name": "pen writes \"U\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 7.6,
+   "end": 7.82,
+   "name": "paper fold + crease",
+   "layer": "foley",
+   "sync": "sheet folds"
+  },
+  {
+   "time": 8.08,
+   "end": 8.2,
+   "name": "letter tossed",
+   "layer": "foley",
+   "sync": "letter leaves the hand"
+  },
+  {
+   "time": 8.34,
+   "end": 8.56,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 8.44,
+   "end": 8.56,
+   "name": "letter lands on the tower",
+   "layer": "foley",
+   "sync": "letter lands"
+  },
+  {
+   "time": 8.5,
+   "end": 8.56,
+   "name": "pen writes \"P\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 8.5,
+   "end": 8.66,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 8.5,
+   "end": 9.8,
+   "name": "summer crickets",
+   "layer": "ambience",
+   "sync": "weather: fireflies"
+  },
+  {
+   "time": 8.567,
+   "end": 8.627,
+   "name": "pen writes \"L\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 8.633,
+   "end": 8.693,
+   "name": "pen writes \"E\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 8.7,
+   "end": 8.76,
+   "name": "pen writes \"A\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 8.767,
+   "end": 8.827,
+   "name": "pen writes \"S\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 8.833,
+   "end": 8.893,
+   "name": "pen writes \"E\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 8.9,
+   "end": 9.12,
+   "name": "paper fold + crease",
+   "layer": "foley",
+   "sync": "sheet folds"
+  },
+  {
+   "time": 9.38,
+   "end": 9.5,
+   "name": "letter tossed",
+   "layer": "foley",
+   "sync": "letter leaves the hand"
+  },
+  {
+   "time": 9.64,
+   "end": 9.86,
+   "name": "day cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 9.74,
+   "end": 9.86,
+   "name": "letter lands on the tower",
+   "layer": "foley",
+   "sync": "letter lands"
+  },
+  {
+   "time": 9.8,
+   "end": 9.868,
+   "name": "pen writes \"S\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 9.8,
+   "end": 9.96,
+   "name": "DAY page flies off",
+   "layer": "foley",
+   "sync": "DAY card page"
+  },
+  {
+   "time": 9.8,
+   "end": 12.4,
+   "name": "autumn wind and leaves",
+   "layer": "ambience",
+   "sync": "weather: leaves"
+  },
+  {
+   "time": 9.876,
+   "end": 9.944,
+   "name": "pen writes \"O\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 9.952,
+   "end": 10.02,
+   "name": "pen writes \"R\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 10.028,
+   "end": 10.096,
+   "name": "pen writes \"R\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 10.1,
+   "end": 10.28,
+   "name": "distant box shuffle across the street",
+   "layer": "foley",
+   "sync": "friend carries a box"
+  },
+  {
+   "time": 10.104,
+   "end": 10.172,
+   "name": "pen writes \"Y\"",
+   "layer": "foley",
+   "sync": "pen tip on the sheet"
+  },
+  {
+   "time": 10.18,
+   "end": 10.42,
+   "name": "paper fold + crease",
+   "layer": "foley",
+   "sync": "sheet folds"
+  },
+  {
+   "time": 10.84,
+   "end": 10.89,
+   "name": "the friend's light switches off",
+   "layer": "foley",
+   "sync": "window goes dark"
+  },
+  {
+   "time": 10.9,
+   "end": 11.2,
+   "name": "sharp inhale",
+   "layer": "foley",
+   "sync": "head snaps up"
+  },
+  {
+   "time": 11.36,
+   "end": 11.64,
+   "name": "chair scrapes back",
+   "layer": "foley",
+   "sync": "he stands"
+  },
+  {
+   "time": 11.46,
+   "end": 11.62,
+   "name": "thigh bumps the desk",
+   "layer": "foley",
+   "sync": "tower starts to fall"
+  },
+  {
+   "time": 11.5,
+   "end": 12.3,
+   "name": "avalanche of letters",
+   "layer": "foley",
+   "sync": "tower collapses"
+  },
+  {
+   "time": 11.75,
+   "end": 12.35,
+   "name": "letters scatter",
+   "layer": "foley",
+   "sync": "letters hit the floor"
+  },
+  {
+   "time": 11.8,
+   "end": 12.5,
+   "name": "chair crashes to the floor",
+   "layer": "foley",
+   "sync": "chair lands"
+  },
+  {
+   "time": 11.92,
+   "end": 12.17,
+   "name": "turns",
+   "layer": "foley",
+   "sync": "turn"
+  },
+  {
+   "time": 12.38,
+   "end": 12.54,
+   "name": "footstep (room)",
+   "layer": "foley",
+   "sync": "near foot lands"
+  },
+  {
+   "time": 12.4,
+   "end": 20.0,
+   "name": "outside: wind, leaves",
+   "layer": "ambience",
+   "sync": "weather: leaves"
+  },
+  {
+   "time": 12.4,
+   "end": 20.0,
+   "name": "distant traffic hum",
+   "layer": "ambience",
+   "sync": "street"
+  },
+  {
+   "time": 12.63,
+   "end": 12.79,
+   "name": "footstep (pavement)",
+   "layer": "foley",
+   "sync": "near foot lands"
+  },
+  {
+   "time": 12.88,
+   "end": 13.04,
+   "name": "footstep (pavement)",
+   "layer": "foley",
+   "sync": "far foot lands"
+  },
+  {
+   "time": 13.13,
+   "end": 13.29,
+   "name": "footstep (pavement)",
+   "layer": "foley",
+   "sync": "near foot lands"
+  },
+  {
+   "time": 13.38,
+   "end": 13.54,
+   "name": "footstep (pavement)",
+   "layer": "foley",
+   "sync": "far foot lands"
+  },
+  {
+   "time": 13.76,
+   "end": 13.92,
+   "name": "knock on the door",
+   "layer": "foley",
+   "sync": "knuckles touch the door"
+  },
+  {
+   "time": 13.94,
+   "end": 14.1,
+   "name": "knock on the door",
+   "layer": "foley",
+   "sync": "knuckles touch the door"
+  },
+  {
+   "time": 14.12,
+   "end": 14.28,
+   "name": "knock on the door",
+   "layer": "foley",
+   "sync": "knuckles touch the door"
+  },
+  {
+   "time": 14.46,
+   "end": 14.51,
+   "name": "porch light on",
+   "layer": "foley",
+   "sync": "porch lamp lights"
+  },
+  {
+   "time": 14.58,
+   "end": 14.7,
+   "name": "door latch",
+   "layer": "foley",
+   "sync": "door unlocks"
+  },
+  {
+   "time": 14.62,
+   "end": 15.12,
+   "name": "door creaks open",
+   "layer": "foley",
+   "sync": "door swings"
+  },
+  {
+   "time": 15.58,
+   "end": 15.7,
+   "name": "letter changes hands",
+   "layer": "foley",
+   "sync": "hands meet on the letter"
+  },
+  {
+   "time": 16.31,
+   "end": 16.47,
+   "name": "friend's footstep",
+   "layer": "foley",
+   "sync": "friend near foot lands"
+  },
+  {
+   "time": 16.4,
+   "end": 16.8,
+   "name": "hug (cloth)",
+   "layer": "foley",
+   "sync": "arms wrap"
+  },
+  {
+   "time": 16.5,
+   "end": 16.66,
+   "name": "friend's footstep",
+   "layer": "foley",
+   "sync": "friend far foot lands"
+  },
+  {
+   "time": 16.9,
+   "end": 17.8,
+   "name": "relieved exhale",
+   "layer": "foley",
+   "sync": "hug settles"
+  },
+  {
+   "time": 17.7,
+   "end": 17.79,
+   "name": "pat on the back",
+   "layer": "foley",
+   "sync": "friend hand touches his back"
+  },
+  {
+   "time": 18.1,
+   "end": 18.19,
+   "name": "pat on the back",
+   "layer": "foley",
+   "sync": "friend hand touches his back"
+  },
+  {
+   "time": 18.5,
+   "end": 18.59,
+   "name": "pat on the back",
+   "layer": "foley",
+   "sync": "friend hand touches his back"
+  }
+ ]
+}
