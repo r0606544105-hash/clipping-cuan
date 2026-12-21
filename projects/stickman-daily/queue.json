@@ -264,5 +264,30 @@
     "video_id": "o3WyEM8hhYY",
     "publish_at": "2026-12-21T12:00:00Z",
     "uploaded_from_sha": "ad8c97df711ab5fd467bf8766484d12eab6450b5"
+  },
+  {
+    "slug": "unsent-letter",
+    "status": "ready",
+    "mp4": "projects/unsent-letter/output/unsent-letter_9x16.mp4",
+    "commit": "e24f64e16cad13026a696f2353952c34d81e89a5",
+    "title": "I'll Send It Tomorrow… ✉️ #shorts",
+    "description": "Every night, one more letter. Never sent. ✉️\n\nWho do you owe a \"sorry\" to? Tell me in the comments 👇\n\n#stickman #shorts #friendship #sorry #regret #lifelesson",
+    "tags": [
+      "stickman",
+      "say it",
+      "sorry",
+      "apology",
+      "friendship",
+      "unsent letter",
+      "regret",
+      "too late",
+      "life lesson",
+      "animated short",
+      "emotional"
+    ],
+    "pinned_comment": "Who do you owe a \"sorry\" to?",
+    "tiktok_caption": "I'll send it… tomorrow. ✉️ Who do you owe a \"sorry\" to? 👇 #stickman #fyp #friendship #sorry",
+    "made": "2026-12-21",
+    "review": "Quality gate passed (see projects/unsent-letter/README.md); not listened to in real time."
   }
 ]
