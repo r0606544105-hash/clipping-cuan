@@ -233,7 +233,7 @@
   },
   {
     "slug": "first-step",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/first-step/output/first-step_9x16.mp4",
     "commit": "ad8c97df711ab5fd467bf8766484d12eab6450b5",
     "title": "One Push-Up a Day… 💪 #shorts",
@@ -254,6 +254,15 @@
     "pinned_comment": "What's your \"one a day\"?",
     "tiktok_caption": "One push-up a day… for a year. 💪 What's your \"one a day\"? 👇 #stickman #fyp #smallsteps #motivation",
     "made": "2026-12-20",
-    "review": "Quality gate passed (see projects/first-step/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/first-step/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-21T08:12Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=o3WyEM8hhYY",
+    "video_id": "o3WyEM8hhYY",
+    "publish_at": "2026-12-21T12:00:00Z",
+    "uploaded_from_sha": "ad8c97df711ab5fd467bf8766484d12eab6450b5"
   }
 ]
