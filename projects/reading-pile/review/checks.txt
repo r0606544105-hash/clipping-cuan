@@ -1,0 +1,15 @@
+reach violations: 0
+ankle moves outside the tiptoe (7.0-8.1) and the seated toe tap (17.2-): 0 []
+tiptoe: toe drift per frame max 0.19; toe tap: heel drift per frame max 0.00
+hand centre outside the held book (hand radius 7): max 5.0 at 9.48 hand (1468 samples)
+thud: book y at contact 623.75, slot 623.75
+pat 2.46: hand bottom -> cover -1.0
+pat 2.70: hand bottom -> cover -1.0
+clap 3.22: hand gap 1.4 (radii 13.6)
+clap 3.46: hand gap 1.4 (radii 13.6)
+largest per-frame joint moves (world px): [(26.0, 6.5, 'hand'), (24.8, 5.15, 'farelbow'), (24.5, 6.467, 'elbow'), (24.3, 8.017, 'farhand'), (24.0, 6.483, 'hand'), (23.6, 8.017, 'hand'), (23.3, 8.0, 'farhand'), (22.7, 9.817, 'hand'), (22.6, 8.0, 'hand'), (22.1, 9.817, 'farhand'), (21.7, 9.8, 'hand'), (21.7, 5.167, 'farelbow')]
+largest per-frame speed changes (pops): [(24.7, 6.5, 'hand'), (19.8, 8.017, 'hand'), (19.7, 8.017, 'farhand'), (19.2, 9.817, 'hand'), (18.8, 9.817, 'farhand'), (13.7, 6.483, 'elbow'), (12.7, 6.567, 'farhand'), (10.3, 6.45, 'elbow'), (10.0, 6.467, 'elbow'), (9.2, 5.133, 'farelbow'), (9.0, 5.117, 'farelbow'), (8.5, 5.167, 'farelbow')]
+head margin to the frame side, min px: (23, 11.52)
+caption ink x 112-968 y 265-489; frames outside the safe area: 0 []
+counter card px (104, 264, 976, 424) inside x 90-990, y 260-1500
+min gap caption -> head px: [(49, 3.08), (49, 3.1), (49, 3.12)] | counter card -> head/hands/book px: [(14, 7.62, 'book'), (14, 7.63, 'book'), (15, 7.6, 'book'), (15, 7.65, 'book')]

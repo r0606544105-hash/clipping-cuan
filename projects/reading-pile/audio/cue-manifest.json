@@ -1,0 +1,477 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 20.0,
+   "name": "room tone",
+   "layer": "ambience",
+   "sync": "room"
+  },
+  {
+   "time": 0.0,
+   "end": 4.4,
+   "name": "morning birds",
+   "layer": "ambience",
+   "sync": "window: sunny"
+  },
+  {
+   "time": 0.02,
+   "end": 0.18,
+   "name": "book lifted",
+   "layer": "foley",
+   "sync": "book rises"
+  },
+  {
+   "time": 0.12,
+   "end": 0.92,
+   "name": "new-book sparkle",
+   "layer": "foley",
+   "sync": "he admires the cover"
+  },
+  {
+   "time": 0.61,
+   "end": 0.77,
+   "name": "cover opens a crack",
+   "layer": "foley",
+   "sync": "cover swings"
+  },
+  {
+   "time": 1.3,
+   "end": 1.44,
+   "name": "cover snaps shut",
+   "layer": "foley",
+   "sync": "cover meets the pages"
+  },
+  {
+   "time": 1.5,
+   "end": 1.9,
+   "name": "sleeve swish",
+   "layer": "foley",
+   "sync": "carries the book"
+  },
+  {
+   "time": 2.1,
+   "end": 2.42,
+   "name": "book lands on the pile",
+   "layer": "foley",
+   "sync": "book meets the pile"
+  },
+  {
+   "time": 2.11,
+   "end": 2.41,
+   "name": "dust puff",
+   "layer": "foley",
+   "sync": "dust"
+  },
+  {
+   "time": 2.46,
+   "end": 2.55,
+   "name": "pat on the cover",
+   "layer": "foley",
+   "sync": "hand meets the book"
+  },
+  {
+   "time": 2.7,
+   "end": 2.79,
+   "name": "pat on the cover",
+   "layer": "foley",
+   "sync": "hand meets the book"
+  },
+  {
+   "time": 3.22,
+   "end": 3.36,
+   "name": "dusts off his hands",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 3.46,
+   "end": 3.6,
+   "name": "dusts off his hands",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 3.67,
+   "end": 3.76,
+   "name": "counter ticks up",
+   "layer": "foley",
+   "sync": "BOOKS 9 to 10"
+  },
+  {
+   "time": 4.26,
+   "end": 4.46,
+   "name": "season cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 4.4,
+   "end": 5.7,
+   "name": "rain on the window",
+   "layer": "ambience",
+   "sync": "window: rain"
+  },
+  {
+   "time": 4.66,
+   "end": 4.96,
+   "name": "lifts the book",
+   "layer": "foley",
+   "sync": "arms rise"
+  },
+  {
+   "time": 5.02,
+   "end": 5.34,
+   "name": "another book lands",
+   "layer": "foley",
+   "sync": "book meets the wall"
+  },
+  {
+   "time": 5.02,
+   "end": 5.11,
+   "name": "counter ticks up",
+   "layer": "foley",
+   "sync": "BOOKS +1"
+  },
+  {
+   "time": 5.56,
+   "end": 5.76,
+   "name": "season cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 5.7,
+   "end": 7.0,
+   "name": "winter wind",
+   "layer": "ambience",
+   "sync": "window: snow"
+  },
+  {
+   "time": 5.96,
+   "end": 6.26,
+   "name": "lifts the book",
+   "layer": "foley",
+   "sync": "arms rise"
+  },
+  {
+   "time": 6.32,
+   "end": 6.64,
+   "name": "another book lands",
+   "layer": "foley",
+   "sync": "book meets the wall"
+  },
+  {
+   "time": 6.32,
+   "end": 6.41,
+   "name": "counter ticks up",
+   "layer": "foley",
+   "sync": "BOOKS +1"
+  },
+  {
+   "time": 6.7,
+   "end": 6.79,
+   "name": "pats the wall of books",
+   "layer": "foley",
+   "sync": "palm meets the books"
+  },
+  {
+   "time": 6.86,
+   "end": 7.06,
+   "name": "season cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 7.0,
+   "end": 8.3,
+   "name": "spring birds, muffled",
+   "layer": "ambience",
+   "sync": "window: blossom"
+  },
+  {
+   "time": 7.12,
+   "end": 7.42,
+   "name": "tiptoe floor creak",
+   "layer": "foley",
+   "sync": "heels lift"
+  },
+  {
+   "time": 7.38,
+   "end": 7.68,
+   "name": "lifts the book",
+   "layer": "foley",
+   "sync": "arms rise"
+  },
+  {
+   "time": 7.74,
+   "end": 8.06,
+   "name": "another book lands",
+   "layer": "foley",
+   "sync": "book meets the wall"
+  },
+  {
+   "time": 7.74,
+   "end": 7.83,
+   "name": "counter ticks up",
+   "layer": "foley",
+   "sync": "BOOKS +1"
+  },
+  {
+   "time": 7.82,
+   "end": 8.42,
+   "name": "wall wobbles",
+   "layer": "foley",
+   "sync": "wall sways"
+  },
+  {
+   "time": 8.03,
+   "end": 8.214,
+   "name": "heels drop",
+   "layer": "foley",
+   "sync": "heels meet the floor"
+  },
+  {
+   "time": 8.16,
+   "end": 8.36,
+   "name": "season cut whoosh",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 8.3,
+   "end": 9.55,
+   "name": "evening crickets, muffled",
+   "layer": "ambience",
+   "sync": "window: sunset"
+  },
+  {
+   "time": 8.42,
+   "end": 8.72,
+   "name": "stool creak",
+   "layer": "foley",
+   "sync": "he stretches on the stool"
+  },
+  {
+   "time": 8.84,
+   "end": 9.04,
+   "name": "last book enters the gap",
+   "layer": "foley",
+   "sync": "book slides in"
+  },
+  {
+   "time": 8.9,
+   "end": 8.99,
+   "name": "counter ticks up",
+   "layer": "foley",
+   "sync": "BOOKS +1"
+  },
+  {
+   "time": 9.13,
+   "end": 9.23,
+   "name": "shoves the book in",
+   "layer": "foley",
+   "sync": "palm push"
+  },
+  {
+   "time": 9.22,
+   "end": 9.54,
+   "name": "book jams under the ceiling",
+   "layer": "foley",
+   "sync": "book stops"
+  },
+  {
+   "time": 9.41,
+   "end": 9.51,
+   "name": "shoves the book in",
+   "layer": "foley",
+   "sync": "palm push"
+  },
+  {
+   "time": 9.5,
+   "end": 9.82,
+   "name": "book jams under the ceiling",
+   "layer": "foley",
+   "sync": "light shuts out"
+  },
+  {
+   "time": 9.6,
+   "end": 10.1,
+   "name": "plaster crumbs",
+   "layer": "foley",
+   "sync": "crumbs fall"
+  },
+  {
+   "time": 10.37,
+   "end": 10.67,
+   "name": "drops into the chair",
+   "layer": "foley",
+   "sync": "sits"
+  },
+  {
+   "time": 10.74,
+   "end": 11.14,
+   "name": "armchair flop",
+   "layer": "foley",
+   "sync": "hips meet the cushion"
+  },
+  {
+   "time": 11.52,
+   "end": 12.42,
+   "name": "sigh",
+   "layer": "foley",
+   "sync": "head drops"
+  },
+  {
+   "time": 12.42,
+   "end": 12.7,
+   "name": "small gasp",
+   "layer": "foley",
+   "sync": "head lifts"
+  },
+  {
+   "time": 12.72,
+   "end": 13.07,
+   "name": "leans in",
+   "layer": "foley",
+   "sync": "reach"
+  },
+  {
+   "time": 13.08,
+   "end": 13.17,
+   "name": "hands grip the book",
+   "layer": "foley",
+   "sync": "hands meet the book"
+  },
+  {
+   "time": 13.12,
+   "end": 13.26,
+   "name": "tug",
+   "layer": "foley",
+   "sync": "book moves"
+  },
+  {
+   "time": 13.24,
+   "end": 13.42,
+   "name": "books knock",
+   "layer": "foley",
+   "sync": "wall shivers"
+  },
+  {
+   "time": 13.38,
+   "end": 13.52,
+   "name": "tug",
+   "layer": "foley",
+   "sync": "book moves"
+  },
+  {
+   "time": 13.5,
+   "end": 13.68,
+   "name": "books knock",
+   "layer": "foley",
+   "sync": "wall shivers"
+  },
+  {
+   "time": 13.62,
+   "end": 13.98,
+   "name": "book slides out",
+   "layer": "foley",
+   "sync": "book leaves the wall"
+  },
+  {
+   "time": 13.75,
+   "end": 20.0,
+   "name": "birds through the gap",
+   "layer": "ambience",
+   "sync": "the gap opens"
+  },
+  {
+   "time": 13.92,
+   "end": 14.82,
+   "name": "wall wobbles ... and holds",
+   "layer": "foley",
+   "sync": "wall sways"
+  },
+  {
+   "time": 14.08,
+   "end": 14.68,
+   "name": "plaster crumbs",
+   "layer": "foley",
+   "sync": "crumbs fall"
+  },
+  {
+   "time": 14.44,
+   "end": 14.94,
+   "name": "relieved exhale",
+   "layer": "foley",
+   "sync": "shoulders drop"
+  },
+  {
+   "time": 15.04,
+   "end": 15.49,
+   "name": "blows off the dust",
+   "layer": "foley",
+   "sync": "dust flies"
+  },
+  {
+   "time": 15.55,
+   "end": 15.71,
+   "name": "cover opens",
+   "layer": "foley",
+   "sync": "cover swings"
+  },
+  {
+   "time": 16.36,
+   "end": 16.52,
+   "name": "page turns",
+   "layer": "foley",
+   "sync": "page crosses the spine"
+  },
+  {
+   "time": 16.62,
+   "end": 17.82,
+   "name": "PAGES READ 0 to 1",
+   "layer": "foley",
+   "sync": "counter"
+  },
+  {
+   "time": 17.557,
+   "end": 17.717,
+   "name": "toe tap",
+   "layer": "foley",
+   "sync": "toes meet the floor"
+  },
+  {
+   "time": 18.271,
+   "end": 18.431,
+   "name": "toe tap",
+   "layer": "foley",
+   "sync": "toes meet the floor"
+  },
+  {
+   "time": 18.63,
+   "end": 18.79,
+   "name": "page turns",
+   "layer": "foley",
+   "sync": "page crosses the spine"
+  },
+  {
+   "time": 18.986,
+   "end": 19.146,
+   "name": "toe tap",
+   "layer": "foley",
+   "sync": "toes meet the floor"
+  },
+  {
+   "time": 19.7,
+   "end": 19.86,
+   "name": "toe tap",
+   "layer": "foley",
+   "sync": "toes meet the floor"
+  }
+ ]
+}
