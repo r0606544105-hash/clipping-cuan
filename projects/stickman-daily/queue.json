@@ -301,7 +301,7 @@
   },
   {
     "slug": "reading-pile",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/reading-pile/output/reading-pile_9x16.mp4",
     "commit": "e2e900801a993dd45bc933d7d7b4d64086a6d47a",
     "title": "I'll Read It This Weekend… 📚 #shorts",
@@ -322,6 +322,15 @@
     "pinned_comment": "Which book have you been \"about to read\" the longest?",
     "tiktok_caption": "68 books. 0 pages read. 📚 Which book have you been \"about to read\" the longest? 👇 #stickman #fyp #booktok #reading",
     "made": "2026-12-22",
-    "review": "Quality gate passed (see projects/reading-pile/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/reading-pile/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-23T08:13Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=vbOMZDzqQAM",
+    "video_id": "vbOMZDzqQAM",
+    "publish_at": "2026-12-23T12:00:00Z",
+    "uploaded_from_sha": "e2e900801a993dd45bc933d7d7b4d64086a6d47a"
   }
 ]
