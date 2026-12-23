@@ -332,5 +332,30 @@
     "video_id": "vbOMZDzqQAM",
     "publish_at": "2026-12-23T12:00:00Z",
     "uploaded_from_sha": "e2e900801a993dd45bc933d7d7b4d64086a6d47a"
+  },
+  {
+    "slug": "perfect-moment",
+    "status": "ready",
+    "mp4": "projects/perfect-moment/output/perfect-moment_9x16.mp4",
+    "commit": "5392b58f5b56675fc0ead4a38780c9125350f005",
+    "title": "Waiting for the Perfect Moment… 🌧️ #shorts",
+    "description": "Too cold. Too hot. Too windy. One year later… 🌧️\n\nWhat are you waiting for the \"perfect moment\" to do? Tell me in the comments 👇\n\n#stickman #shorts #motivation #perfectmoment #startToday #lifelesson",
+    "tags": [
+      "stickman",
+      "perfect moment",
+      "waiting",
+      "procrastination",
+      "start today",
+      "motivation",
+      "rain",
+      "kite",
+      "life lesson",
+      "animated short",
+      "self improvement"
+    ],
+    "pinned_comment": "What are you waiting for the \"perfect moment\" to do?",
+    "tiktok_caption": "Too cold. Too hot. Too windy… 🪁 What are you waiting for the \"perfect moment\" to do? 👇 #stickman #fyp #motivation",
+    "made": "2026-12-23",
+    "review": "Quality gate passed (see projects/perfect-moment/README.md); not listened to in real time."
   }
 ]
