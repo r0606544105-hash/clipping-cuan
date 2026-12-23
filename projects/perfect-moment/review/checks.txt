@@ -1,0 +1,15 @@
+reach violations: 0 of 1200 frames
+ankle moves outside doorstep hover / toe taps / walk / stomps: []
+far (standing) foot moves during the doorstep hover: 0
+walk: frames with both feet moving >1.2 units: 0 | contacts [(14.78, 306, 'far'), (15.06, 356, 'near'), (15.34, 394, 'far'), (15.62, 422, 'near')]
+lowest sole point below the floor line: max 0.00
+hand to door handle while the door moves: max (0.0, 14.48) (168 frames)
+hand inside the kite diamond (<1 = on it): max 0.87 at 7.25
+plink: palm (376, 601) under the drop at 377, 592
+rightmost body/kite point while the door is shut (door slab 309-319, handle hand allowed to 314): (319.6, 12.57)
+largest per-frame joint moves (world px): [(28.0, 7.533, 'farhand'), (28.0, 6.133, 'farhand'), (28.0, 4.733, 'farhand'), (27.9, 6.133, 'farelbow'), (26.1, 7.533, 'farelbow'), (26.0, 6.117, 'farelbow'), (25.9, 4.733, 'farelbow'), (25.9, 2.1, 'farhand'), (25.7, 7.517, 'farhand'), (25.7, 6.117, 'farhand'), (25.7, 4.717, 'farhand'), (23.6, 2.1, 'farelbow')]
+largest per-frame speed changes (pops): [(28.0, 7.533, 'farhand'), (28.0, 6.133, 'farhand'), (28.0, 4.733, 'farhand'), (27.9, 6.133, 'farelbow'), (26.1, 7.533, 'farelbow'), (25.9, 4.733, 'farelbow'), (25.9, 2.1, 'farhand'), (23.6, 2.1, 'farelbow'), (14.4, 19.583, 'knee'), (14.2, 6.1, 'farelbow'), (13.7, 6.117, 'farelbow'), (13.2, 18.817, 'farknee'), (12.8, 4.717, 'farelbow'), (11.7, 4.7, 'farelbow')]
+largest per-frame kite moves: [(13.9, 6.883), (13.8, 6.9), (12.5, 6.867), (12.2, 6.917)]
+head margin to the frame side, min px: (66, 11.38) | kite corners, hands, elbows, feet min px to a frame edge: [(39, 10.7, 'farelbow'), (39, 10.72, 'farelbow'), (39, 10.73, 'farelbow')]
+caption ink x 119-960 y 260-511; frames outside the safe area: 0 []
+min gap caption -> head px: (38, 5.48) | caption -> kite px: (51, 18.85)

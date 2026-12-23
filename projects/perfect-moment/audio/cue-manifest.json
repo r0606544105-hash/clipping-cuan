@@ -1,0 +1,694 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 20.0,
+   "name": "room tone",
+   "layer": "ambience",
+   "sync": "room"
+  },
+  {
+   "time": 0.0,
+   "end": 3.7,
+   "name": "garden birds",
+   "layer": "ambience",
+   "sync": "garden: c1"
+  },
+  {
+   "time": 0.02,
+   "end": 0.32,
+   "name": "eager step",
+   "layer": "foley",
+   "sync": "foot over the doorstep"
+  },
+  {
+   "time": 0.1,
+   "end": 0.28,
+   "name": "kite lifted",
+   "layer": "foley",
+   "sync": "kite rises"
+  },
+  {
+   "time": 0.42,
+   "end": 0.77,
+   "name": "tiny cloud slides in",
+   "layer": "foley",
+   "sync": "cloud covers the sun"
+  },
+  {
+   "time": 0.62,
+   "end": 0.87,
+   "name": "arm reaches out",
+   "layer": "foley",
+   "sync": "palm out"
+  },
+  {
+   "time": 1.12,
+   "end": 1.42,
+   "name": "one drop: plink",
+   "layer": "foley",
+   "sync": "drop meets the palm"
+  },
+  {
+   "time": 1.17,
+   "end": 1.39,
+   "name": "gasp",
+   "layer": "foley",
+   "sync": "recoil"
+  },
+  {
+   "time": 1.6,
+   "end": 1.766,
+   "name": "foot back inside",
+   "layer": "foley",
+   "sync": "foot meets the mat"
+  },
+  {
+   "time": 1.84,
+   "end": 2.08,
+   "name": "door swings",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 2.1,
+   "end": 2.65,
+   "name": "door slams",
+   "layer": "foley",
+   "sync": "door meets the frame"
+  },
+  {
+   "time": 2.35,
+   "end": 3.55,
+   "name": "the sun is back",
+   "layer": "foley",
+   "sync": "cloud leaves"
+  },
+  {
+   "time": 3.0,
+   "end": 3.16,
+   "name": "toe tap",
+   "layer": "foley",
+   "sync": "toes meet the floor"
+  },
+  {
+   "time": 3.26,
+   "end": 3.42,
+   "name": "toe tap",
+   "layer": "foley",
+   "sync": "toes meet the floor"
+  },
+  {
+   "time": 3.52,
+   "end": 3.68,
+   "name": "toe tap",
+   "layer": "foley",
+   "sync": "toes meet the floor"
+  },
+  {
+   "time": 3.7,
+   "end": 5.1,
+   "name": "winter wind",
+   "layer": "ambience",
+   "sync": "garden: snow"
+  },
+  {
+   "time": 3.74,
+   "end": 3.98,
+   "name": "door opens",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 4.03,
+   "end": 4.38,
+   "name": "faceful of snow",
+   "layer": "foley",
+   "sync": "snow hits him"
+  },
+  {
+   "time": 4.12,
+   "end": 5.112,
+   "name": "teeth chatter",
+   "layer": "foley",
+   "sync": "shiver"
+  },
+  {
+   "time": 4.54,
+   "end": 4.73,
+   "name": "door swings",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 4.73,
+   "end": 5.28,
+   "name": "door slams",
+   "layer": "foley",
+   "sync": "door meets the frame"
+  },
+  {
+   "time": 5.1,
+   "end": 6.5,
+   "name": "cicadas in the heat",
+   "layer": "ambience",
+   "sync": "garden: heat"
+  },
+  {
+   "time": 5.14,
+   "end": 5.38,
+   "name": "door opens",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 5.38,
+   "end": 5.98,
+   "name": "oven breath",
+   "layer": "foley",
+   "sync": "heat hits him"
+  },
+  {
+   "time": 5.56,
+   "end": 6.11,
+   "name": "wilting sigh",
+   "layer": "foley",
+   "sync": "he sags"
+  },
+  {
+   "time": 5.94,
+   "end": 6.13,
+   "name": "door swings",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 6.13,
+   "end": 6.68,
+   "name": "door slams",
+   "layer": "foley",
+   "sync": "door meets the frame"
+  },
+  {
+   "time": 6.44,
+   "end": 6.53,
+   "name": "wipes his brow",
+   "layer": "foley",
+   "sync": "hand meets the head"
+  },
+  {
+   "time": 6.5,
+   "end": 7.9,
+   "name": "storm wind",
+   "layer": "ambience",
+   "sync": "garden: wind"
+  },
+  {
+   "time": 6.54,
+   "end": 6.78,
+   "name": "door opens",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 6.66,
+   "end": 6.9,
+   "name": "gust",
+   "layer": "foley",
+   "sync": "wind hits him"
+  },
+  {
+   "time": 6.82,
+   "end": 7.62,
+   "name": "kite flaps",
+   "layer": "foley",
+   "sync": "kite streams behind him"
+  },
+  {
+   "time": 6.94,
+   "end": 7.03,
+   "name": "leaf slaps his forehead",
+   "layer": "foley",
+   "sync": "leaf lands"
+  },
+  {
+   "time": 7.24,
+   "end": 7.54,
+   "name": "pushes against the wind",
+   "layer": "foley",
+   "sync": "leans into the door"
+  },
+  {
+   "time": 7.34,
+   "end": 7.53,
+   "name": "door swings",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 7.53,
+   "end": 8.08,
+   "name": "door slams",
+   "layer": "foley",
+   "sync": "door meets the frame"
+  },
+  {
+   "time": 7.9,
+   "end": 9.3,
+   "name": "birds on the perfect day",
+   "layer": "ambience",
+   "sync": "garden: perfect"
+  },
+  {
+   "time": 8.02,
+   "end": 8.64,
+   "name": "snore",
+   "layer": "foley",
+   "sync": "chest rises"
+  },
+  {
+   "time": 8.7,
+   "end": 9.2,
+   "name": "snore out",
+   "layer": "foley",
+   "sync": "chest falls"
+  },
+  {
+   "time": 9.3,
+   "end": 20.0,
+   "name": "rain",
+   "layer": "ambience",
+   "sync": "garden: rain"
+  },
+  {
+   "time": 9.4,
+   "end": 11.8,
+   "name": "gutter drips",
+   "layer": "ambience",
+   "sync": "rain"
+  },
+  {
+   "time": 9.9,
+   "end": 10.355,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 10.55,
+   "end": 11.45,
+   "name": "long sigh",
+   "layer": "foley",
+   "sync": "head sinks"
+  },
+  {
+   "time": 10.6,
+   "end": 11.055,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 10.95,
+   "end": 11.14,
+   "name": "quack",
+   "layer": "foley",
+   "sync": "beak opens"
+  },
+  {
+   "time": 11.07,
+   "end": 11.525,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 11.17,
+   "end": 11.42,
+   "name": "small breath in",
+   "layer": "foley",
+   "sync": "head lifts"
+  },
+  {
+   "time": 11.25,
+   "end": 11.28,
+   "name": "spider zips up",
+   "layer": "foley",
+   "sync": "spider leaves"
+  },
+  {
+   "time": 11.45,
+   "end": 11.64,
+   "name": "quack",
+   "layer": "foley",
+   "sync": "beak opens"
+  },
+  {
+   "time": 11.57,
+   "end": 12.025,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 11.65,
+   "end": 11.8,
+   "name": "quack",
+   "layer": "foley",
+   "sync": "beak opens"
+  },
+  {
+   "time": 11.74,
+   "end": 12.09,
+   "name": "stool creaks",
+   "layer": "foley",
+   "sync": "he stands up"
+  },
+  {
+   "time": 11.87,
+   "end": 12.22,
+   "name": "stands up",
+   "layer": "foley",
+   "sync": "body rises"
+  },
+  {
+   "time": 11.95,
+   "end": 12.15,
+   "name": "cobweb tears",
+   "layer": "foley",
+   "sync": "web snaps"
+  },
+  {
+   "time": 12.25,
+   "end": 12.705,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 12.5,
+   "end": 12.59,
+   "name": "hand on the handle",
+   "layer": "foley",
+   "sync": "hand meets the handle"
+  },
+  {
+   "time": 12.56,
+   "end": 12.86,
+   "name": "door opens after a year",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 12.82,
+   "end": 13.295,
+   "name": "rain in the face",
+   "layer": "foley",
+   "sync": "spray hits him"
+  },
+  {
+   "time": 12.88,
+   "end": 13.12,
+   "name": "gasp",
+   "layer": "foley",
+   "sync": "he flinches"
+  },
+  {
+   "time": 12.92,
+   "end": 13.375,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 13.24,
+   "end": 13.58,
+   "name": "door starts to close",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 13.72,
+   "end": 13.91,
+   "name": "quack",
+   "layer": "foley",
+   "sync": "beak opens"
+  },
+  {
+   "time": 13.74,
+   "end": 14.195,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 13.86,
+   "end": 14.16,
+   "name": "lifts the kite",
+   "layer": "foley",
+   "sync": "kite rises"
+  },
+  {
+   "time": 13.92,
+   "end": 14.07,
+   "name": "quack",
+   "layer": "foley",
+   "sync": "beak opens"
+  },
+  {
+   "time": 14.28,
+   "end": 14.48,
+   "name": "door flung open",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 14.5,
+   "end": 14.7,
+   "name": "door meets the wall",
+   "layer": "foley",
+   "sync": "door stops"
+  },
+  {
+   "time": 14.78,
+   "end": 14.952,
+   "name": "step over the doorstep",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 14.98,
+   "end": 15.435,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 15.02,
+   "end": 15.21,
+   "name": "quack",
+   "layer": "foley",
+   "sync": "beak opens"
+  },
+  {
+   "time": 15.06,
+   "end": 15.66,
+   "name": "steps into the puddle",
+   "layer": "foley",
+   "sync": "foot meets the water"
+  },
+  {
+   "time": 15.34,
+   "end": 15.94,
+   "name": "steps into the puddle",
+   "layer": "foley",
+   "sync": "foot meets the water"
+  },
+  {
+   "time": 15.48,
+   "end": 15.935,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 15.62,
+   "end": 16.17,
+   "name": "steps into the puddle",
+   "layer": "foley",
+   "sync": "foot meets the water"
+  },
+  {
+   "time": 15.86,
+   "end": 16.26,
+   "name": "deep breath in",
+   "layer": "foley",
+   "sync": "chest opens"
+  },
+  {
+   "time": 16.37,
+   "end": 16.77,
+   "name": "throws the kite up",
+   "layer": "foley",
+   "sync": "kite leaves his hand"
+  },
+  {
+   "time": 16.38,
+   "end": 16.53,
+   "name": "breathy laugh",
+   "layer": "foley",
+   "sync": "shoulders bounce"
+  },
+  {
+   "time": 16.47,
+   "end": 17.412,
+   "name": "string runs out",
+   "layer": "foley",
+   "sync": "kite climbs"
+  },
+  {
+   "time": 16.54,
+   "end": 16.995,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 16.674,
+   "end": 16.824,
+   "name": "breathy laugh",
+   "layer": "foley",
+   "sync": "shoulders bounce"
+  },
+  {
+   "time": 16.72,
+   "end": 17.62,
+   "name": "kite flutters",
+   "layer": "foley",
+   "sync": "kite in the wind"
+  },
+  {
+   "time": 16.968,
+   "end": 17.118,
+   "name": "breathy laugh",
+   "layer": "foley",
+   "sync": "shoulders bounce"
+  },
+  {
+   "time": 17.262,
+   "end": 17.412,
+   "name": "breathy laugh",
+   "layer": "foley",
+   "sync": "shoulders bounce"
+  },
+  {
+   "time": 17.3,
+   "end": 17.755,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 17.35,
+   "end": 18.55,
+   "name": "sun breaks through",
+   "layer": "foley",
+   "sync": "rainbow appears"
+  },
+  {
+   "time": 17.556,
+   "end": 17.706,
+   "name": "breathy laugh",
+   "layer": "foley",
+   "sync": "shoulders bounce"
+  },
+  {
+   "time": 17.6,
+   "end": 20.0,
+   "name": "birds after the rain",
+   "layer": "ambience",
+   "sync": "sun breaks through"
+  },
+  {
+   "time": 17.75,
+   "end": 17.95,
+   "name": "knee up",
+   "layer": "foley",
+   "sync": "foot leaves the puddle"
+  },
+  {
+   "time": 17.851,
+   "end": 18.001,
+   "name": "breathy laugh",
+   "layer": "foley",
+   "sync": "shoulders bounce"
+  },
+  {
+   "time": 18.06,
+   "end": 18.515,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 18.06,
+   "end": 18.723,
+   "name": "stomps in the puddle",
+   "layer": "foley",
+   "sync": "foot meets the water"
+  },
+  {
+   "time": 18.145,
+   "end": 18.295,
+   "name": "breathy laugh",
+   "layer": "foley",
+   "sync": "shoulders bounce"
+  },
+  {
+   "time": 18.51,
+   "end": 18.71,
+   "name": "knee up",
+   "layer": "foley",
+   "sync": "foot leaves the puddle"
+  },
+  {
+   "time": 18.82,
+   "end": 19.275,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 18.82,
+   "end": 19.483,
+   "name": "stomps in the puddle",
+   "layer": "foley",
+   "sync": "foot meets the water"
+  },
+  {
+   "time": 19.27,
+   "end": 19.47,
+   "name": "knee up",
+   "layer": "foley",
+   "sync": "foot leaves the puddle"
+  },
+  {
+   "time": 19.58,
+   "end": 20.0,
+   "name": "duckling lands in the puddle",
+   "layer": "foley",
+   "sync": "duck meets the water"
+  },
+  {
+   "time": 19.58,
+   "end": 20.0,
+   "name": "stomps in the puddle",
+   "layer": "foley",
+   "sync": "foot meets the water"
+  }
+ ]
+}
