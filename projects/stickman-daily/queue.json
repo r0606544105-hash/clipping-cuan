@@ -366,5 +366,30 @@
     "video_id": "ZYgRlO_7-Jc",
     "publish_at": "2026-12-24T12:00:00Z",
     "uploaded_from_sha": "5392b58f5b56675fc0ead4a38780c9125350f005"
+  },
+  {
+    "slug": "fear-of-failing",
+    "status": "ready",
+    "mp4": "projects/fear-of-failing/output/fear-of-failing_9x16.mp4",
+    "commit": "4b303b01791bf02d4584b188d36080f889dfa963",
+    "title": "What If I Fail? 🎤 #shorts",
+    "description": "100 nights too scared to sing. Then one person clapped. 🎤\n\nWhat would you try if you weren't afraid to fail? Tell me in the comments 👇\n\n#stickman #shorts #motivation #fearoffailure #courage #lifelesson",
+    "tags": [
+      "stickman",
+      "fear of failure",
+      "what if i fail",
+      "stage fright",
+      "courage",
+      "confidence",
+      "motivation",
+      "singing",
+      "life lesson",
+      "animated short",
+      "self improvement"
+    ],
+    "pinned_comment": "What would you try if you weren't afraid to fail?",
+    "tiktok_caption": "100 nights too scared to sing. 🎤 What would you try if you weren't afraid to fail? 👇 #stickman #fyp #motivation",
+    "made": "2026-12-24",
+    "review": "Quality gate passed (see projects/fear-of-failing/README.md); not listened to in real time."
   }
 ]
