@@ -1,0 +1,1037 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 0.4,
+   "name": "curtain brushes past",
+   "layer": "foley",
+   "sync": "he comes out"
+  },
+  {
+   "time": 0.0,
+   "end": 20.0,
+   "name": "room tone",
+   "layer": "ambience",
+   "sync": "empty hall"
+  },
+  {
+   "time": 0.0,
+   "end": 1.42,
+   "name": "applause, cut short by the cough",
+   "layer": "ambience",
+   "sync": "audience claps"
+  },
+  {
+   "time": 0.0,
+   "end": 3.7,
+   "name": "house murmur",
+   "layer": "ambience",
+   "sync": "audience: n1"
+  },
+  {
+   "time": 0.2,
+   "end": 0.367,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 0.575,
+   "end": 0.742,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 0.95,
+   "end": 1.117,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 1.3,
+   "end": 1.5,
+   "name": "cough",
+   "layer": "foley",
+   "sync": "the man in the bowler hat jerks"
+  },
+  {
+   "time": 1.37,
+   "end": 1.59,
+   "name": "gasp",
+   "layer": "foley",
+   "sync": "he flinches"
+  },
+  {
+   "time": 1.48,
+   "end": 2.28,
+   "name": "song sheet shakes",
+   "layer": "foley",
+   "sync": "page trembles"
+  },
+  {
+   "time": 1.52,
+   "end": 1.69,
+   "name": "cough",
+   "layer": "foley",
+   "sync": "second jerk"
+  },
+  {
+   "time": 2.513,
+   "end": 2.673,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 2.675,
+   "end": 2.835,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 2.837,
+   "end": 2.998,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 2.86,
+   "end": 3.28,
+   "name": "curtain swings",
+   "layer": "foley",
+   "sync": "he disappears behind it"
+  },
+  {
+   "time": 3.0,
+   "end": 3.16,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 3.7,
+   "end": 5.2,
+   "name": "house murmur",
+   "layer": "ambience",
+   "sync": "audience: n2"
+  },
+  {
+   "time": 4.0,
+   "end": 4.55,
+   "name": "microphone squeals",
+   "layer": "foley",
+   "sync": "finger meets the mic"
+  },
+  {
+   "time": 4.0,
+   "end": 4.3,
+   "name": "mic thump",
+   "layer": "foley",
+   "sync": "finger meets the mic"
+  },
+  {
+   "time": 4.1,
+   "end": 4.3,
+   "name": "gasp",
+   "layer": "foley",
+   "sync": "he jumps"
+  },
+  {
+   "time": 4.45,
+   "end": 4.61,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 4.58,
+   "end": 4.74,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 4.7,
+   "end": 5.12,
+   "name": "curtain swings",
+   "layer": "foley",
+   "sync": "he disappears behind it"
+  },
+  {
+   "time": 4.71,
+   "end": 4.87,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 4.84,
+   "end": 5.0,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 5.2,
+   "end": 6.7,
+   "name": "house murmur",
+   "layer": "ambience",
+   "sync": "audience: n3"
+  },
+  {
+   "time": 5.6,
+   "end": 5.92,
+   "name": "shakes the page",
+   "layer": "foley",
+   "sync": "page shaken"
+  },
+  {
+   "time": 6.06,
+   "end": 6.09,
+   "name": "note lands",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 6.07,
+   "end": 6.23,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 6.095,
+   "end": 6.125,
+   "name": "note lands",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 6.13,
+   "end": 6.16,
+   "name": "note lands",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 6.165,
+   "end": 6.195,
+   "name": "note lands",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 6.18,
+   "end": 6.34,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 6.2,
+   "end": 6.23,
+   "name": "note lands",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 6.235,
+   "end": 6.265,
+   "name": "note lands",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 6.26,
+   "end": 6.68,
+   "name": "curtain swings",
+   "layer": "foley",
+   "sync": "he disappears behind it"
+  },
+  {
+   "time": 6.27,
+   "end": 6.3,
+   "name": "note lands",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 6.29,
+   "end": 6.45,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 6.305,
+   "end": 6.335,
+   "name": "note lands",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 6.34,
+   "end": 6.37,
+   "name": "note lands",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 6.4,
+   "end": 6.56,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 6.76,
+   "end": 7.01,
+   "name": "one foot comes out",
+   "layer": "foley",
+   "sync": "leg reaches"
+  },
+  {
+   "time": 7.32,
+   "end": 7.57,
+   "name": "seat folds up",
+   "layer": "foley",
+   "sync": "listener gets up"
+  },
+  {
+   "time": 7.326,
+   "end": 7.486,
+   "name": "toe taps",
+   "layer": "foley",
+   "sync": "toes meet the floor"
+  },
+  {
+   "time": 7.42,
+   "end": 7.72,
+   "name": "foot pulled back",
+   "layer": "foley",
+   "sync": "leg disappears"
+  },
+  {
+   "time": 7.611,
+   "end": 7.771,
+   "name": "toe taps",
+   "layer": "foley",
+   "sync": "toes meet the floor"
+  },
+  {
+   "time": 8.32,
+   "end": 8.72,
+   "name": "door swings",
+   "layer": "foley",
+   "sync": "door moves"
+  },
+  {
+   "time": 8.85,
+   "end": 9.4,
+   "name": "exit door falls shut",
+   "layer": "foley",
+   "sync": "door closes"
+  },
+  {
+   "time": 9.2,
+   "end": 9.8,
+   "name": "sigh",
+   "layer": "foley",
+   "sync": "head sinks"
+  },
+  {
+   "time": 9.77,
+   "end": 10.27,
+   "name": "curtain lets him through",
+   "layer": "foley",
+   "sync": "he comes out"
+  },
+  {
+   "time": 9.995,
+   "end": 10.162,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 10.37,
+   "end": 10.537,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 10.745,
+   "end": 10.912,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 11.12,
+   "end": 11.287,
+   "name": "step on the boards",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 11.33,
+   "end": 11.49,
+   "name": "cobweb tears",
+   "layer": "foley",
+   "sync": "hand closes round the stand"
+  },
+  {
+   "time": 11.38,
+   "end": 11.47,
+   "name": "hand on the stand",
+   "layer": "foley",
+   "sync": "hand meets the pole"
+  },
+  {
+   "time": 11.62,
+   "end": 11.92,
+   "name": "taps the mic",
+   "layer": "foley",
+   "sync": "fingers meet the mic"
+  },
+  {
+   "time": 11.84,
+   "end": 12.14,
+   "name": "taps the mic",
+   "layer": "foley",
+   "sync": "fingers meet the mic"
+  },
+  {
+   "time": 11.9,
+   "end": 12.2,
+   "name": "breath in",
+   "layer": "foley",
+   "sync": "chest rises"
+  },
+  {
+   "time": 12.2,
+   "end": 13.4,
+   "name": "he sings, small",
+   "layer": "voice (synthesised, wordless)",
+   "sync": "notes leave his mouth"
+  },
+  {
+   "time": 13.02,
+   "end": 13.22,
+   "name": "hides behind the sheet",
+   "layer": "foley",
+   "sync": "page goes up"
+  },
+  {
+   "time": 13.26,
+   "end": 13.76,
+   "name": "page trembles",
+   "layer": "foley",
+   "sync": "he shakes"
+  },
+  {
+   "time": 13.32,
+   "end": 13.82,
+   "name": "the broken note clunks on the stage",
+   "layer": "foley",
+   "sync": "note meets the boards"
+  },
+  {
+   "time": 13.54,
+   "end": 13.728,
+   "name": "bounce",
+   "layer": "foley",
+   "sync": "note bounces"
+  },
+  {
+   "time": 13.78,
+   "end": 14.03,
+   "name": "somebody hops onto a seat",
+   "layer": "foley",
+   "sync": "pompom pops up"
+  },
+  {
+   "time": 14.1,
+   "end": 14.26,
+   "name": "one pair of hands",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 14.27,
+   "end": 14.43,
+   "name": "lowers the sheet",
+   "layer": "foley",
+   "sync": "page comes down"
+  },
+  {
+   "time": 14.4,
+   "end": 14.56,
+   "name": "one pair of hands",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 14.7,
+   "end": 14.86,
+   "name": "one pair of hands",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 14.99,
+   "end": 15.29,
+   "name": "throws the sheet away",
+   "layer": "foley",
+   "sync": "page leaves his hand"
+  },
+  {
+   "time": 15.0,
+   "end": 15.16,
+   "name": "one pair of hands",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 15.3,
+   "end": 15.46,
+   "name": "one pair of hands",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 15.54,
+   "end": 15.88,
+   "name": "deep breath in",
+   "layer": "foley",
+   "sync": "chest rises"
+  },
+  {
+   "time": 15.72,
+   "end": 15.81,
+   "name": "grabs the stand",
+   "layer": "foley",
+   "sync": "hand meets the pole"
+  },
+  {
+   "time": 15.9,
+   "end": 20.0,
+   "name": "he sings out loud",
+   "layer": "voice (synthesised, wordless)",
+   "sync": "notes leave his mouth"
+  },
+  {
+   "time": 15.95,
+   "end": 16.0,
+   "name": "footlight on",
+   "layer": "foley",
+   "sync": "lamp lights"
+  },
+  {
+   "time": 16.02,
+   "end": 16.07,
+   "name": "footlight on",
+   "layer": "foley",
+   "sync": "lamp lights"
+  },
+  {
+   "time": 16.02,
+   "end": 16.07,
+   "name": "footlight on",
+   "layer": "foley",
+   "sync": "lamp lights"
+  },
+  {
+   "time": 16.09,
+   "end": 16.14,
+   "name": "footlight on",
+   "layer": "foley",
+   "sync": "lamp lights"
+  },
+  {
+   "time": 16.09,
+   "end": 16.14,
+   "name": "footlight on",
+   "layer": "foley",
+   "sync": "lamp lights"
+  },
+  {
+   "time": 16.16,
+   "end": 16.21,
+   "name": "footlight on",
+   "layer": "foley",
+   "sync": "lamp lights"
+  },
+  {
+   "time": 16.16,
+   "end": 16.21,
+   "name": "footlight on",
+   "layer": "foley",
+   "sync": "lamp lights"
+  },
+  {
+   "time": 16.23,
+   "end": 16.28,
+   "name": "footlight on",
+   "layer": "foley",
+   "sync": "lamp lights"
+  },
+  {
+   "time": 16.23,
+   "end": 16.28,
+   "name": "footlight on",
+   "layer": "foley",
+   "sync": "lamp lights"
+  },
+  {
+   "time": 16.28,
+   "end": 16.78,
+   "name": "sheet settles",
+   "layer": "foley",
+   "sync": "page meets the floor"
+  },
+  {
+   "time": 16.3,
+   "end": 16.46,
+   "name": "the kid claps along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 16.3,
+   "end": 16.46,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  },
+  {
+   "time": 16.7,
+   "end": 16.9,
+   "name": "seat taken",
+   "layer": "foley",
+   "sync": "listener drops into a seat"
+  },
+  {
+   "time": 16.7,
+   "end": 16.86,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  },
+  {
+   "time": 17.1,
+   "end": 17.26,
+   "name": "the kid claps along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.1,
+   "end": 17.26,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.1,
+   "end": 17.3,
+   "name": "seat taken",
+   "layer": "foley",
+   "sync": "listener drops into a seat"
+  },
+  {
+   "time": 17.1,
+   "end": 17.26,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  },
+  {
+   "time": 17.1,
+   "end": 20.0,
+   "name": "the house warms up again",
+   "layer": "ambience",
+   "sync": "listeners return"
+  },
+  {
+   "time": 17.106,
+   "end": 17.266,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.112,
+   "end": 17.272,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.118,
+   "end": 17.278,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.5,
+   "end": 17.7,
+   "name": "seat taken",
+   "layer": "foley",
+   "sync": "listener drops into a seat"
+  },
+  {
+   "time": 17.5,
+   "end": 17.66,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  },
+  {
+   "time": 17.9,
+   "end": 18.06,
+   "name": "the kid claps along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.9,
+   "end": 18.06,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.9,
+   "end": 18.06,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.9,
+   "end": 18.1,
+   "name": "seat taken",
+   "layer": "foley",
+   "sync": "listener drops into a seat"
+  },
+  {
+   "time": 17.9,
+   "end": 18.06,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  },
+  {
+   "time": 17.906,
+   "end": 18.066,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.906,
+   "end": 18.066,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.912,
+   "end": 18.072,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.912,
+   "end": 18.072,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.918,
+   "end": 18.078,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 17.918,
+   "end": 18.078,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.3,
+   "end": 18.5,
+   "name": "seat taken",
+   "layer": "foley",
+   "sync": "listener drops into a seat"
+  },
+  {
+   "time": 18.3,
+   "end": 18.46,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  },
+  {
+   "time": 18.7,
+   "end": 18.86,
+   "name": "the kid claps along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.7,
+   "end": 18.86,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.7,
+   "end": 18.86,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.7,
+   "end": 18.86,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.7,
+   "end": 18.9,
+   "name": "seat taken",
+   "layer": "foley",
+   "sync": "listener drops into a seat"
+  },
+  {
+   "time": 18.7,
+   "end": 18.86,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  },
+  {
+   "time": 18.706,
+   "end": 18.866,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.706,
+   "end": 18.866,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.706,
+   "end": 18.866,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.712,
+   "end": 18.872,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.712,
+   "end": 18.872,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.712,
+   "end": 18.872,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.718,
+   "end": 18.878,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.718,
+   "end": 18.878,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 18.718,
+   "end": 18.878,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.1,
+   "end": 19.26,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  },
+  {
+   "time": 19.5,
+   "end": 19.66,
+   "name": "the kid claps along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.5,
+   "end": 19.66,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.5,
+   "end": 19.66,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.5,
+   "end": 19.66,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.5,
+   "end": 19.66,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.5,
+   "end": 19.66,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  },
+  {
+   "time": 19.506,
+   "end": 19.666,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.506,
+   "end": 19.666,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.506,
+   "end": 19.666,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.506,
+   "end": 19.666,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.512,
+   "end": 19.672,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.512,
+   "end": 19.672,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.512,
+   "end": 19.672,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.512,
+   "end": 19.672,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.518,
+   "end": 19.678,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.518,
+   "end": 19.678,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.518,
+   "end": 19.678,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.518,
+   "end": 19.678,
+   "name": "others clap along",
+   "layer": "foley",
+   "sync": "hands meet"
+  },
+  {
+   "time": 19.9,
+   "end": 20.0,
+   "name": "foot taps the beat",
+   "layer": "foley",
+   "sync": "sole meets the floor"
+  }
+ ]
+}
