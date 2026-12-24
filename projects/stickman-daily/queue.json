@@ -335,7 +335,7 @@
   },
   {
     "slug": "perfect-moment",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/perfect-moment/output/perfect-moment_9x16.mp4",
     "commit": "5392b58f5b56675fc0ead4a38780c9125350f005",
     "title": "Waiting for the Perfect Moment… 🌧️ #shorts",
@@ -356,6 +356,15 @@
     "pinned_comment": "What are you waiting for the \"perfect moment\" to do?",
     "tiktok_caption": "Too cold. Too hot. Too windy… 🪁 What are you waiting for the \"perfect moment\" to do? 👇 #stickman #fyp #motivation",
     "made": "2026-12-23",
-    "review": "Quality gate passed (see projects/perfect-moment/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/perfect-moment/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-24T08:14Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=ZYgRlO_7-Jc",
+    "video_id": "ZYgRlO_7-Jc",
+    "publish_at": "2026-12-24T12:00:00Z",
+    "uploaded_from_sha": "5392b58f5b56675fc0ead4a38780c9125350f005"
   }
 ]

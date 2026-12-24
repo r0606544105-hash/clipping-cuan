@@ -11,3 +11,4 @@
 | 2026-12-21 | first-step | One Push-Up a Day… 💪 #shorts | https://www.youtube.com/watch?v=o3WyEM8hhYY (scheduled 19:00 WIB) | What's your "one a day"? |
 | 2026-12-22 | unsent-letter | I'll Send It Tomorrow… ✉️ #shorts | https://www.youtube.com/watch?v=VaDEylupF5E (scheduled 19:00 WIB) | Who do you owe a "sorry" to? |
 | 2026-12-23 | reading-pile | I'll Read It This Weekend… 📚 #shorts | https://www.youtube.com/watch?v=vbOMZDzqQAM (scheduled 19:00 WIB) | Which book have you been "about to read" the longest? |
+| 2026-12-24 | perfect-moment | Waiting for the Perfect Moment… 🌧️ #shorts | https://www.youtube.com/watch?v=ZYgRlO_7-Jc (scheduled 19:00 WIB) | What are you waiting for the "perfect moment" to do? |
