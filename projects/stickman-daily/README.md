@@ -9,33 +9,42 @@ a sound of their choice and posts it to YouTube Shorts / TikTok himself.
 ## Daily flow (fires 15:10 WIB = 08:10 UTC, into the owner's Claude conversation)
 
 ### Make tomorrow's video (take your time; quality over speed)
-**Format since 2026-12-26: the "VERSUS 365" series** (owner's choice). Three glowing stickmen, three stacked lanes,
-one rep/score counter per lane, days jumping on black title cards (DAY 1 → 30 → 120 → 240 → 365), ending one line
-per lane. The base and quality bar is `projects/versus-365/` (Motivation vs Discipline vs Obsession, push-ups).
+**Format since 2026-12-27: the VERSUS "comeback" series** (owner's choice). Three glowing stickmen in three stacked
+lanes; the hero (bottom lane, cyan) is laughed at, hit by obstacle after obstacle, nearly wins, crashes, and comes
+back to win. NO day counters, NO "DAY 1/30/365", NO "X DAYS LATER" cards. The base and quality bar is
+`projects/boss-manager-employee/` (comeback cut: THEY LAUGHED → MORE WORK → 99%... → FIRED → ONE MORE TRY → LET THEM LAUGH).
 2. Pick the first idea in the **"Versus 365 series"** section of `ideas.md` whose slug is not in `log.md` or `queue.json`.
    (The older single-actor ideas in the first section are no longer used unless the owner asks.)
 3. Produce it with the `motion-kece-by-alb` skill, style **B10 Slice of Life** (read the skill's B10 workflow first):
-   9:16, 1080x1920, 60 fps, 25–35 s, no narration, short English captions (max 2 lines, Anton for DAY/labels/counters,
-   Poppins Bold for captions), procedural Foley/ambience and NO music (the owner adds his own sound). Copy `projects/versus-365/source/` to
+   9:16, 1080x1920, 60 fps, 25–35 s, no narration, short English captions (max 2 lines, Anton for chapter headers/labels/counters,
+   Poppins Bold for captions), procedural Foley/ambience and NO music (the owner adds his own sound). Copy `projects/boss-manager-employee/source/` to
    `projects/<slug>/source/` and re-author story.py (the three roles, their activity, rep schedules, counters,
    collapses/turning points, captions, cues) and adapt scene.py/make_audio.py (lane names, colours, props, effects,
    effects). Each idea needs its own activity, props and acting, and its own ending lesson; never copy another
    channel's video, title or lines. Keep the lane layout: text only in the left column (x 18–190 of 540) and the
    header, actors in the lanes, nothing important below y 1620 or in the right-hand button rail.
-   Structure: hook in the first second (lanes switch on + a question) → DAY 1 contrast → day jumps where the roles
-   split apart → a visible turning point (someone quits / burns out / breaks through) → DAY 365 result → one line per
-   lane, then a 1-line closing header.
-   **Make it as gripping as possible (owner's request):** something surprising happens in the first second (a lane
-   switches on with a fail, a crash, a counter race); the counters race against each other so the viewer keeps
-   watching to see who wins; at least one big visible turning point (a collapse, a topple, a breakthrough) with a
-   hit sound; each episode has its own activity, props, lane accents and effects so no two look alike; the ending
-   lines are short and punchy and the last frame invites a comment; keep it 26–32 s with no dead seconds.
+   Structure (comeback, 32–38 s, 6 chapters, each with a big header word on top and a fast black whoosh cut between
+   chapters, no text on the cut):
+   1. **Mocked** (0–6 s): the hero shows his dream/idea; the other two laugh at him (laugh SFX, "HAHA!").
+   2. **Obstacle 1**: life piles on (more work / no money / no time…), he keeps going anyway, usually at night.
+   3. **Near-win → crash (the tense scene, must be there):** his progress bar climbs to 97–99%, the screen pulses red
+      with a speeding heartbeat, it stalls … and it fails (crash, injury, rejection, broken thing): red flash, shake,
+      error/boom, back to 0%.
+   4. **Rock bottom**: the worst hit (fired / dumped / mocked publicly), rain or darkness, empty set, tears; the others
+      laugh again.
+   5. **One more try**: silence, he lifts his head, starts from zero; a second short stall at 97% (near silence) … then
+      100%: big win (flash, cha-ching / crowd / boom).
+   6. **Comeback**: his counter rockets while the others' fall in red; he overtakes them on screen, his label upgrades
+      (e.g. FIRED → FOUNDER → BOSS); the others react (panic, "Buy his company!"); his last line is cool and short;
+      the closing line asks the viewer a question ("Who laughed at YOUR dream?").
+   The other two lanes are dimmed during his tense scenes so the eye stays on him. Every chapter needs at least one
+   visible action and one hit sound; no dead seconds.
    **Title style:** relatable "everyone vs me" / role comparisons where the hero is the different one (see the style
    note in ideas.md). The hero lane is always the bottom lane and always cyan.
    **Title:** use the exact title from ideas.md for the episode (they are planned ahead and all different);
    otherwise every episode gets its own title built from its three roles, e.g.
    `Spender vs Saver vs Investor: 365 Days 💰 #shorts` (≤ 60 chars). Never reuse a title (check `log.md` and
-   `queue.json`); vary the hook word ("365 Days", "1 Year Later", "Who Wins?", "Day 1 vs Day 365") and the emoji.
+   `queue.json`); never use "365 Days" / "Day 1" in titles any more; vary the hook ("They Laughed", "Who Laughs Last?", "The Comeback"…) and the emoji.
    **One version only, without music:** the owner adds his own sound. `make_audio.py` builds the effects and ambience
    (counter ticks, breaths, card hits, collapses, rain…) and the deliverable is `output/<slug>_9x16.mp4` with the
    no-music mix (`audio/mix_nomusic.wav`, about −18 LUFS). Do not encode a full-mix version.
