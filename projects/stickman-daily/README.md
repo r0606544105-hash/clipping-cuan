@@ -1,10 +1,21 @@
-# The Quiet Stickman — daily production rules
+# STILLRISE (formerly The Quiet Stickman) — daily production rules
 
-Read by the scheduled daily run. Channel: **The Quiet Stickman**.
-**Since 2026-12-26 nothing is uploaded automatically**: the owner removed the YouTube connection from Windsor.ai
-(to use Windsor for another channel). Claude never uploads or posts anywhere for this channel. Each run makes
-tomorrow's video and sends the finished MP4 to the owner in the Claude conversation; the owner downloads it, adds
-a sound of their choice and posts it to YouTube Shorts / TikTok himself.
+Read by the scheduled run. Channel: **STILLRISE** (brand kit in `projects/brand/stillrise/`).
+
+**Uploading (owner's decision, 2026-12-26).** The Windsor.ai team allows **1 YouTube upload per day** (the count resets
+at midnight Pacific = 15:00 WIB). The owner's other channel (*Kota Ngawur*, Windsor account 190818) uploads every two
+days, so STILLRISE uses the free days: **STILLRISE uploads only on ODD dates, Kota Ngawur on EVEN dates** (date = the
+Pacific day, i.e. from 15:00 WIB that date until 15:00 WIB the next day). The scheduled run fires 15:10 WIB on odd dates.
+- Upload only to the STILLRISE channel. Check `get_connectors` first: use the YouTube account whose name is the
+  STILLRISE / former Quiet Stickman channel (previously id 197651). **Never upload to 190818 or any other account.**
+  If STILLRISE is not connected, upload nothing, deliver the MP4 in chat and say it needs reconnecting.
+- One upload per run at most: the oldest queue entry with `"upload": "pending"`, as `privacy_status` "private" with
+  `publish_at` 19:00 WIB (12:00Z) the same day, `made_for_kids` false, category 1, video_url
+  `https://raw.githubusercontent.com/r0606544105-hash/clipping-cuan/<commit-sha>/<path-to-mp4>`. If the daily limit
+  is already used, do not retry: leave it pending and report.
+- Record video_id, youtube_url, publish_at and the SHA in the queue entry and set `"upload": "done"`.
+- The video goes up without music (effects + ambience only); the owner can add a sound in YouTube Studio / TikTok.
+- TikTok is not connected; the owner posts there himself.
 
 ## Daily flow (fires 15:10 WIB = 08:10 UTC, into the owner's Claude conversation)
 
@@ -98,4 +109,4 @@ the previous episode's world or main action.
      a live source; describe genre/mood/keywords instead;
    - the suggested posting time (19:00 WIB) and what was checked / not checked.
    Also give the download link `https://github.com/r0606544105-hash/clipping-cuan/raw/<commit-sha>/<path-to-mp4>`.
-7. Never call any upload or posting tool for this channel.
+7. Uploading follows the rules at the top (odd dates only, STILLRISE account only, one upload per run).
