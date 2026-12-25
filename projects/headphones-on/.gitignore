@@ -1,0 +1,4 @@
+# rebuilt by make_audio.py / render.py, never committed
+audio/*.wav
+output/picture.mp4
+__pycache__/
