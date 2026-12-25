@@ -20,6 +20,9 @@ one capsule label at a time (yellow time / blue info / red danger); a THEM vs ME
 desaturated after the failure, full colour back on the cut to the comeback; 1.5-1.6 s of total silence after the
 impact; fade to dark with one small closing question. Write the `SHOTS` list before rendering.
 
+**Channel brand (owner, 2026-12-25): STILLRISE** (`projects/brand/stillrise/`). Every finished episode ends with the
+2 s logo sting: run `projects/brand/append_sting.sh episode.mp4 out.mp4` as the last step (episode 32–38 s + 2 s sting).
+
 **Since 2026-12-28 (owner's request): no more static lanes.** Every episode is ONE cinematic world built for its title
 (mountain, stadium, stage, city rooftop, race track, gym, school…) with a moving camera (whip pans, follow shots,
 falls, push-ins, a big final pull-back), full-body action (climbing, running, jumping, falling, getting up), weather

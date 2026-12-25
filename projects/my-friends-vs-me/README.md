@@ -3,7 +3,7 @@
 Original 9:16 stickman short, 36 s, 1080×1920, 60 fps. One cinematic mountain world with a moving camera
 (no lanes, no day counters). No music: the owner adds a platform sound when posting.
 
-**v2 (revision, cinematic edit):** 38 s, 24 shots (hard cuts every 1–2.5 s, every shot moving: push-ins, whip-tilt,
+**v2 (revision, cinematic edit):** 38 s + 2 s STILLRISE logo sting (40 s file), 24 shots (hard cuts every 1–2.5 s, every shot moving: push-ins, whip-tilt,
 cranes, dutch angles, pull-out), cold open on the 99% moment, karaoke captions (1–3 words, yellow active word, 65% height),
 one capsule label at a time (yellow time / blue info / red danger), left-edge altitude gauge (FRIENDS 0% vs ME %),
 warm saturated start → desaturated after the fall → full colour back on the cut to the summit, 1.6 s of total silence
