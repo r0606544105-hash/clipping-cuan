@@ -403,7 +403,7 @@
   },
   {
     "slug": "versus-365",
-    "status": "ready",
+    "status": "delivered",
     "mp4": "projects/versus-365/output/versus-365_9x16.mp4",
     "title": "Motivation vs Discipline vs Obsession: 365 Days 💪 #shorts",
     "description": "Who lasts 365 days? 💪\n\nWhich one are you on day 1… and on day 365? Tell me in the comments 👇\n\n#stickman #shorts #discipline #motivation #obsession #selfimprovement #pushups",
@@ -423,11 +423,12 @@
     "pinned_comment": "Which one are you on day 1… and on day 365?",
     "tiktok_caption": "Motivation vs Discipline vs Obsession 💪 Who lasts 365 days? 👇 #stickman #fyp #discipline #motivation",
     "made": "2026-12-25",
-    "review": "Quality gate passed (see projects/versus-365/README.md); not listened to in real time. First VERSUS 365 episode, queued ahead of headphones-on at the owner's request to switch format."
+    "review": "Quality gate passed (see projects/versus-365/README.md); not listened to in real time. First VERSUS 365 episode, queued ahead of headphones-on at the owner's request to switch format.",
+    "delivered": "2026-12-25 (sent in chat: full mix + no-music); owner posts it himself 2026-12-26 19:00 WIB"
   },
   {
     "slug": "headphones-on",
-    "status": "ready",
+    "status": "skipped",
     "mp4": "projects/headphones-on/output/headphones-on_9x16.mp4",
     "commit": "27acbdbc8476dae513237f1e4b9ff7369de40180",
     "title": "After This Song… 🎧🐶 #shorts",
@@ -448,6 +449,7 @@
     "pinned_comment": "Who has been waiting for you to look up?",
     "tiktok_caption": "\"After this song…\" 12 years later. 🎧🐶 Who has been waiting for you to look up? 👇 #stickman #fyp #dog #doglover",
     "made": "2026-12-25",
-    "review": "Quality gate passed (see projects/headphones-on/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/headphones-on/README.md); not listened to in real time.",
+    "skipped_reason": "Owner switched the channel to the VERSUS 365 format and to manual posting (2026-12-26). Old-format video kept in the repo."
   }
 ]
