@@ -116,4 +116,4 @@ the previous episode's world or main action.
      a live source; describe genre/mood/keywords instead;
    - the suggested posting time (19:00 WIB) and what was checked / not checked.
    Also give the download link `https://github.com/r0606544105-hash/clipping-cuan/raw/<commit-sha>/<path-to-mp4>`.
-7. Uploading follows the rules at the top (odd dates only, STILLRISE account only, one upload per run).
+7. Uploading follows the rules at the top (only on a day Kota Ngawur leaves free, STILLRISE account only, one upload per run).
