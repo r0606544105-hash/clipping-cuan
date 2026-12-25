@@ -1,0 +1,281 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 32.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.05,
+   "end": 1.45,
+   "name": "opening hit",
+   "layer": "foley",
+   "sync": "DAY 1"
+  },
+  {
+   "time": 0.15,
+   "end": 0.4,
+   "name": "lane light on (boss)",
+   "layer": "foley",
+   "sync": "lane switches on"
+  },
+  {
+   "time": 0.3,
+   "end": 0.335,
+   "name": "boss counter tick",
+   "layer": "foley",
+   "sync": "money +"
+  },
+  {
+   "time": 0.3,
+   "end": 0.335,
+   "name": "manager counter tick",
+   "layer": "foley",
+   "sync": "money +"
+  },
+  {
+   "time": 0.37,
+   "end": 0.62,
+   "name": "lane light on (manager)",
+   "layer": "foley",
+   "sync": "lane switches on"
+  },
+  {
+   "time": 0.5,
+   "end": 0.996,
+   "name": "manager yelling on phone",
+   "layer": "foley",
+   "sync": "\"ASAP!!\""
+  },
+  {
+   "time": 0.59,
+   "end": 0.84,
+   "name": "lane light on (employee)",
+   "layer": "foley",
+   "sync": "lane switches on"
+  },
+  {
+   "time": 0.9,
+   "end": 0.93,
+   "name": "keyboard typing",
+   "layer": "foley",
+   "sync": "employee types"
+  },
+  {
+   "time": 1.0,
+   "end": 1.035,
+   "name": "employee counter tick",
+   "layer": "foley",
+   "sync": "money +"
+  },
+  {
+   "time": 1.4,
+   "end": 2.4,
+   "name": "office phone ring",
+   "layer": "foley",
+   "sync": "manager lane"
+  },
+  {
+   "time": 7.6,
+   "end": 8.05,
+   "name": "card whoosh",
+   "layer": "foley",
+   "sync": "30 DAYS LATER"
+  },
+  {
+   "time": 8.05,
+   "end": 9.65,
+   "name": "card hit",
+   "layer": "foley",
+   "sync": "30 DAYS LATER"
+  },
+  {
+   "time": 8.85,
+   "end": 13.35,
+   "name": "pad (d30)",
+   "layer": "music",
+   "sync": "DAY 30"
+  },
+  {
+   "time": 8.9,
+   "end": 12.9,
+   "name": "night crickets (d30)",
+   "layer": "ambience",
+   "sync": "After 5 PM"
+  },
+  {
+   "time": 9.1,
+   "end": 10.1,
+   "name": "office phone ring",
+   "layer": "foley",
+   "sync": "manager lane"
+  },
+  {
+   "time": 11.2,
+   "end": 11.9,
+   "name": "desk slam",
+   "layer": "foley",
+   "sync": "manager hits the desk"
+  },
+  {
+   "time": 12.5,
+   "end": 12.95,
+   "name": "card whoosh",
+   "layer": "foley",
+   "sync": "120 DAYS LATER"
+  },
+  {
+   "time": 12.95,
+   "end": 14.55,
+   "name": "card hit",
+   "layer": "foley",
+   "sync": "120 DAYS LATER"
+  },
+  {
+   "time": 13.75,
+   "end": 18.55,
+   "name": "pad (d120)",
+   "layer": "music",
+   "sync": "DAY 120"
+  },
+  {
+   "time": 13.8,
+   "end": 18.1,
+   "name": "manager panic breaths",
+   "layer": "foley",
+   "sync": "\"Deadline!!\""
+  },
+  {
+   "time": 13.8,
+   "end": 18.1,
+   "name": "night crickets (d120)",
+   "layer": "ambience",
+   "sync": "After 5 PM"
+  },
+  {
+   "time": 15.55,
+   "end": 16.85,
+   "name": "cha-ching",
+   "layer": "foley",
+   "sync": "\"First client!\""
+  },
+  {
+   "time": 16.0,
+   "end": 17.8,
+   "name": "bills flutter",
+   "layer": "foley",
+   "sync": "\"Bonus for me.\""
+  },
+  {
+   "time": 17.7,
+   "end": 18.15,
+   "name": "card whoosh",
+   "layer": "foley",
+   "sync": "240 DAYS LATER"
+  },
+  {
+   "time": 18.15,
+   "end": 19.75,
+   "name": "card hit",
+   "layer": "foley",
+   "sync": "240 DAYS LATER"
+  },
+  {
+   "time": 18.95,
+   "end": 24.15,
+   "name": "pad (d240)",
+   "layer": "music",
+   "sync": "DAY 240"
+  },
+  {
+   "time": 19.1,
+   "end": 19.5,
+   "name": "label crossed out",
+   "layer": "foley",
+   "sync": "EMPLOYEE -> FOUNDER"
+  },
+  {
+   "time": 19.2,
+   "end": 20.2,
+   "name": "office phone ring",
+   "layer": "foley",
+   "sync": "manager lane"
+  },
+  {
+   "time": 19.5,
+   "end": 20.2,
+   "name": "monitor pushed away",
+   "layer": "foley",
+   "sync": "\"I quit.\""
+  },
+  {
+   "time": 20.3,
+   "end": 32.0,
+   "name": "coins popping",
+   "layer": "foley",
+   "sync": "coins over the laptop"
+  },
+  {
+   "time": 23.3,
+   "end": 23.75,
+   "name": "card whoosh",
+   "layer": "foley",
+   "sync": "365 DAYS LATER"
+  },
+  {
+   "time": 23.75,
+   "end": 25.35,
+   "name": "card hit",
+   "layer": "foley",
+   "sync": "365 DAYS LATER"
+  },
+  {
+   "time": 24.7,
+   "end": 26.7,
+   "name": "warm piano chords",
+   "layer": "music",
+   "sync": "DAY 365"
+  },
+  {
+   "time": 25.4,
+   "end": 25.48,
+   "name": "caption accent (boss)",
+   "layer": "foley",
+   "sync": "lane line"
+  },
+  {
+   "time": 26.9,
+   "end": 26.98,
+   "name": "caption accent (manager)",
+   "layer": "foley",
+   "sync": "lane line"
+  },
+  {
+   "time": 28.3,
+   "end": 30.3,
+   "name": "riser into the overtake",
+   "layer": "foley",
+   "sync": "counter catching up"
+  },
+  {
+   "time": 28.4,
+   "end": 28.48,
+   "name": "caption accent (employee)",
+   "layer": "foley",
+   "sync": "lane line"
+  },
+  {
+   "time": 30.3,
+   "end": 32.0,
+   "name": "overtake hit",
+   "layer": "foley",
+   "sync": "FOUNDER -> BOSS"
+  },
+  {
+   "time": 30.32,
+   "end": 31.62,
+   "name": "cha-ching (overtake)",
+   "layer": "foley",
+   "sync": "FOUNDER -> BOSS"
+  }
+ ]
+}
