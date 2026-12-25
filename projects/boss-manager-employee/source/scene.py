@@ -1,4 +1,4 @@
-"""Frame compositor for "Boss vs Manager vs Employee: 365 Days" (VERSUS 365 series).
+"""Frame compositor for "Boss vs Manager vs Employee" (comeback cut).
 
 Stage 540 x 960 (rendered at 1080 x 1920).  Three stacked lanes; in each lane
 the actor is drawn in world units (floor SOLE = 827) through its own camera.
@@ -81,10 +81,6 @@ def lane_painter(im, actor):
     y0, y1 = LANES[actor]
     floor = y1 - 13
     shake = 0.
-    if actor == 'manager':
-        dt = T[0] - S.SLAM
-        if 0 <= dt < .3 and S.seg_name(T[0]) == 'd30':
-            shake = 2.5*math.sin(dt*80)*(1 - dt/.3)
     return Painter(im, Z, (ACT_X + shake*.4, floor - S.SOLE*Z + shake))
 
 
@@ -211,12 +207,12 @@ def composite_actor(im, s, p0, halo, strength, band):
 WOOD = {'boss': ('#4a3324', '#3a281c'), 'manager': ('#30343e', '#262a33'), 'employee': ('#2e333c', '#252a31')}
 
 
-def employee_home(t):
-    return S.seg_name(t) in ('d30', 'd120')
-
-
 def own_office(t):
-    return S.seg_name(t) == 'd365' or (S.seg_name(t) == 'd240' and t >= S.QUIT + .9)
+    return S.seg_name(t) == 'b6'
+
+
+def employee_home(t):
+    return S.seg_name(t) == 'b5'
 
 
 def window(p, actor, t, lvl):
@@ -224,6 +220,8 @@ def window(p, actor, t, lvl):
     nightw = S.night(actor, t)
     if nightw:
         sky = ('#0d1630', '#1b2748')
+    elif S.rainy(actor, t):
+        sky = ('#20252e', '#3a414d')
     elif actor == 'employee' and own_office(t):
         sky = ('#2a4f7a', '#6aa6d6')
     else:
@@ -236,6 +234,12 @@ def window(p, actor, t, lvl):
         p.glow(472, 614, 22, '#f2f0dc', .35)
         for sx, sy in ((430, 612), (446, 626), (436, 650), (458, 640)):
             p.ellipse((sx - .9, sy - .9, sx + .9, sy + .9), '#e8edf7', a=.8)
+    elif S.rainy(actor, t):
+        for k in range(14):
+            ph = (t*2.4 + k*.137) % 1
+            x = x0 + 4 + (k*37) % (x1 - x0 - 8)
+            y = y0 + ph*(y1 - y0)
+            p.line([(x, y), (x - 2, y + 9)], '#aab4c4', 1.1, a=.6)
     elif actor == 'employee' and own_office(t):
         for bx, bw, bh in ((424, 9, 40), (435, 12, 62), (449, 8, 34), (459, 13, 52), (474, 10, 44)):
             p.rect((bx, y1 - bh, bx + bw, y1), '#1c2c44')
@@ -251,11 +255,10 @@ def window(p, actor, t, lvl):
 
 
 def chair(p, actor, s, t):
-    big = actor == 'boss' or (actor == 'employee' and S.seg_name(t) == 'd365')
+    big = actor == 'boss' or (actor == 'employee' and own_office(t))
     c = '#5a3a26' if actor == 'boss' else ('#1f3c4c' if big else '#2a2f38')
     sx, sy = s['shoulder']
     hx, hy = s['hip']
-    # backrest follows the back (leans with a reclining body)
     top_y = sy - (30 if big else 6)
     bx_top = sx - 22 if s['shoulder'][0] < hx else hx - 30
     bx_bot = hx - 32
@@ -329,15 +332,11 @@ def phone_at(p, xy, c='#151922', screen='#9fd6ff'):
     p.rect((x - 2, y - 7.5, x + 3, y + 4.5), screen, a=.8, radius=1)
 
 
-def papers(p, n, t):
-    jump = 0.
-    dt = t - S.SLAM
-    if S.seg_name(t) == 'd30' and 0 <= dt < .5:
-        jump = 14*math.sin(math.pi*dt/.5)
+def paper_stack(p, x, n, drop=0.):
     for i in range(n):
-        y = 738 - i*2.6 - (jump*(i/n) if i > 1 else 0)
+        y = 738 - i*2.6 - drop*(1 + i*.15)
         dx = 3*math.sin(i*1.7)
-        p.rect((344 + dx, y - 2, 384 + dx, y), '#e9eaee' if i % 2 else '#d9dce3')
+        p.rect((x + dx, y - 2, x + 40 + dx, y), '#e9eaee' if i % 2 else '#d9dce3')
 
 
 def plant(p, x):
@@ -347,44 +346,31 @@ def plant(p, x):
         p.line([(x, 800), (x + dx, 798 + dy + 4)], '#2f6b45', 1.6)
 
 
-def bills(p, t, s):
-    dt = t - S.BILLS
-    if not (0 <= dt < 2.2) or S.seg_name(t) != 'd120':
-        return
-    x0, y0 = s['hand']
-    for k in range(14):
-        ang = -math.pi/2 + (k - 6.5)*.16
-        v = 140 + 25*(k % 3)
-        x = x0 + math.cos(ang)*v*dt*.9 + 10*math.sin(dt*5 + k)
-        y = y0 + math.sin(ang)*v*dt + 90*dt*dt
-        y = min(y, S.SOLE - 3)
-        rot = math.sin(dt*6 + k)*.6
-        w, h = 9, 5
-        cs, sn = math.cos(rot), math.sin(rot)
-        pts = [(x + cs*dx - sn*dy, y + sn*dx + cs*dy) for dx, dy in ((-w, -h), (w, -h), (w, h), (-w, h))]
-        p.poly(pts, '#6fcf7f', a=.95*(1 - smooth((dt - 1.7)/.5)))
+def box(p, x):
+    p.poly([(x, 712), (x + 46, 712), (x + 42, 740), (x + 4, 740)], '#a07a4c')
+    p.rect((x - 2, 708, x + 48, 714), '#8a673f')
+    p.rect((x + 10, 700, x + 14, 712), '#4fa36a')          # small plant sticking out
+    p.ellipse((x + 6, 692, x + 18, 704), '#4fa36a')
+    p.rect((x + 26, 698, x + 38, 712), '#e9eaee')          # papers
 
 
-def coins(p, t, s):
-    """Coins pop off the employee's laptop when money comes in."""
+def coins(p, t):
     x0, y0 = 300, 700
     bursts = []
-    if S.seg_name(t) == 'd120':
-        bursts.append((S.FIRST_CLIENT, 7))
-    if S.seg_name(t) in ('d240', 'd365'):
-        start = S.QUIT + 1.0 if S.seg_name(t) == 'd240' else 24.7
-        per = .5 if S.seg_name(t) == 'd240' else .32
-        tt = start
+    if S.LAUNCH <= t < S.LAUNCH + 1:
+        bursts.append((S.LAUNCH, 16))
+    if S.seg_name(t) == 'b6':
+        tt = 29.5; per = .45
         while tt <= t:
-            bursts.append((tt, 2)); tt += per
-    if S.OVERTAKE and S.seg_name(t) == 'd365':
-        bursts.append((S.OVERTAKE, 16))
+            bursts.append((tt, 2)); tt += per; per = max(.14, per*.9)
+        if S.OVERTAKE:
+            bursts.append((S.OVERTAKE, 18))
     for b0, n in bursts:
         dt = t - b0
         if not 0 <= dt < .9:
             continue
         for k in range(n):
-            ang = -math.pi/2 + (k - (n - 1)/2)*(.22 if n > 4 else .5)
+            ang = -math.pi/2 + (k - (n - 1)/2)*(.2 if n > 4 else .5)
             v = 120 + 18*(k % 3)
             x = x0 + math.cos(ang)*v*dt
             y = y0 + math.sin(ang)*v*dt + 260*dt*dt
@@ -393,67 +379,104 @@ def coins(p, t, s):
             p.ellipse((x - 2.4, y - 2.4, x + 2.4, y + 2.4), '#e0a91c', a=a)
 
 
-def manager_sweat(p, t, s):
-    if S.seg_name(t) != 'd120':
-        return
+def sweat(p, t, s, rate=1.8):
     hx, hy = s['head']
     for k in range(3):
-        ph = (t*1.8 + k*.33) % 1
+        ph = (t*rate + k*.33) % 1
         x = hx + (-22 + 22*k)
         y = hy - 30 + ph*40
         p.ellipse((x - 2.2, y - 3.2, x + 2.2, y + 3.2), '#bfe8ff', a=.8*(1 - ph))
 
 
+def tears(p, t, s):
+    hx, hy = s['head']
+    for k in range(2):
+        ph = (t*1.1 + k*.5) % 1
+        p.ellipse((hx + 14 - 2, hy + 6 + ph*30 - 3, hx + 14 + 2, hy + 6 + ph*30 + 3), '#9fd6ff', a=.8*(1 - ph))
+
+
+def crash_screen(p, x, t):
+    """Laptop screen goes red with an X, glitching."""
+    dt = t - S.CRASH
+    on = (math.sin(t*40) > -.3) or dt > .6
+    c = '#ff3d45' if on else '#3a0d10'
+    p.poly([(x + 40, 736), (x + 42, 736), (x + 50.5, 701), (x + 48.5, 700.5)], c, a=.95)
+    p.glow(x + 30, 712, 70, '#ff3d45', .45*(1 - .5*smooth(dt/1.2)))
+
+
 def prop_hand(p, actor, s, t):
-    """Objects carried in the hands (drawn after the body)."""
-    name = S.seg_name(t)
+    n = S.seg_name(t)
     if actor == 'boss':
-        if name == 'd30':
-            phone_at(p, s['hand'])
-        else:
+        if n in ('b2', 'b3', 'b5') or (n == 'b6' and t < S.PANIC):
             hx, hy = s['hand']
             mug(p, hx + 2, hy - 4, t, steam=True, c='#f6e7c8')
-    if actor == 'manager':
+    if actor == 'manager' and n not in ('b1', 'b4') and not (n == 'b6' and t > 31.9):
         phone_at(p, s['farhand'])
-    if actor == 'employee' and name == 'd365' and t >= S.LEAN_BACK[0] + .3:
+    if actor == 'employee' and n == 'b1' and S.PITCH[0] <= t < S.PITCH[1] + .2:
         hx, hy = s['hand']
-        mug(p, hx + 2, hy - 4, t, steam=True, c='#d8f6ff')
+        p.rect((hx - 4, hy - 34, hx + 22, hy - 2), '#f4f1e6', radius=1)
+        p.line([(hx + 1, hy - 26), (hx + 17, hy - 26)], '#7fdcff', 1.6)
+        p.ellipse((hx + 4, hy - 22, hx + 14, hy - 12), '#ffd24a')
+        p.glow(hx + 9, hy - 18, 30, '#ffe7a6', .5)
 
 
 def lane_set(p, actor, t, lvl, s):
-    """Background props (behind the actor)."""
     window(p, actor, t, lvl)
-    if actor == 'employee' and own_office(t) or actor == 'boss':
+    if actor == 'boss' or (actor == 'employee' and own_office(t)):
         plant(p, 410)
     chair(p, actor, s, t)
 
 
 def lane_front(p, actor, t, lvl, s):
     desk(p, actor, t)
-    name = S.seg_name(t)
+    n = S.seg_name(t)
     if actor == 'boss':
         nameplate(p, 'CEO', 330, '#d9b24a')
-        mug(p, 372, 732, t, steam=False, c='#b8925a')
+        if n not in ('b2', 'b3', 'b5') and not (n == 'b6' and t < S.PANIC):
+            mug(p, 372, 732, t, steam=False, c='#b8925a')
     elif actor == 'manager':
         monitor(p, 318, '#c9b6ff', lvl)
-        papers(p, {'d1': 4, 'd30': 9, 'd120': 16, 'd240': 22, 'd365': 26}[name], t)
+        paper_stack(p, 344, 6, 0)
     else:
-        if name == 'd1':
+        if n == 'b1':
             monitor(p, 318, '#cfe8ff', lvl)
-        elif name in ('d30', 'd120'):
+        elif n == 'b2':
+            monitor(p, 318, '#cfe8ff', lvl)
             laptop(p, 262, '#ffe2b0', lvl)
             lamp(p, lvl)
-        elif name == 'd240':
-            q = clamp((t - S.QUIT - .15)/.6)
-            if t < S.QUIT + 1.2:
-                monitor(p, 318, '#cfe8ff', lvl, slide=70*smooth(q), alpha=1 - smooth((t - S.QUIT - .6)/.5))
-            pop = smooth((t - S.QUIT - .9)/.3)
-            if pop > 0:
-                laptop(p, 262, '#bff2ff', lvl, a=pop)
-                laptop(p, 318, '#bff2ff', lvl, a=pop)
+            dt = t - S.DUMP
+            if dt >= -.35:
+                drop = max(0., -dt)*240 if dt < 0 else 0.
+                paper_stack(p, 340, 26, drop)
+        elif n == 'b3':
+            laptop(p, 262, '#ffe2b0', lvl)
+            lamp(p, lvl)
+            paper_stack(p, 340, 26)
+            if t >= S.CRASH:
+                crash_screen(p, 262, t)
+        elif n == 'b4':
+            box(p, 300)
+        elif n == 'b5':
+            g = '#ffe2b0' if t < S.LAUNCH else '#bff2ff'
+            if t >= S.RESTART - .3:
+                laptop(p, 262, g, lvl, a=smooth((t - S.RESTART + .3)/.3))
+            lamp(p, lvl)
         else:
             laptop(p, 262, '#bff2ff', lvl)
-            nameplate(p, 'CEO', 330, '#7fdcff')
+            laptop(p, 318, '#bff2ff', lvl)
+            nameplate(p, 'CEO', 370, '#7fdcff')
+
+
+def rain_lane(im, actor, t):
+    y0, y1 = LANES[actor]
+    p = Painter(im)
+    p.rect((11, y0 + 1, 529, y1 - 14), '#0a0d14', a=.35, radius=9)
+    rng = np.random.default_rng(7)
+    xs = rng.uniform(14, 526, 70); ph0 = rng.uniform(0, 1, 70); sp = rng.uniform(1.6, 2.4, 70)
+    for x, a0, v in zip(xs, ph0, sp):
+        q = (t*v + a0) % 1
+        y = y0 + 4 + q*(y1 - y0 - 18)
+        p.line([(x, y), (x - 3, y + 12)], '#9aa7ba', 1.0, a=.45)
 
 
 # ------------------------------------------------------------------ text
@@ -476,15 +499,11 @@ def pop_of(actor, t):
     return math.exp(-(t - best)/.07)
 
 
-LABEL_SWAPS = [(S.QUIT + .35, 'EMPLOYEE', 'FOUNDER')] + ([(S.OVERTAKE, 'FOUNDER', 'BOSS')] if S.OVERTAKE else [])
-
-
 def draw_label(im, actor, t, y0, a, acc):
     k = im.width/540
-    text, _ = S.label(actor, t)
-    for tc, old, new in LABEL_SWAPS:
+    text = S.label(actor, t)
+    for tc, old, new in S.LABEL_SWAPS:
         if actor == 'employee' and tc - .55 <= t < tc:
-            # the old label gets crossed out, then swaps
             spr = sprite(old, round(19*k), acc, acc, track=round(1.2*k))
             put(im, spr, 22, y0 + 30, 'lm', a)
             w = spr.width/k*smooth((t - tc + .55)/.4)
@@ -492,103 +511,187 @@ def draw_label(im, actor, t, y0, a, acc):
             return
         if actor == 'employee' and tc <= t < tc + .5:
             q = smooth((t - tc)/.25)
-            put(im, sprite(text, round(19*k), '#ffffff', acc, track=round(1.2*k)), 22, y0 + 30, 'lm', a,
-                1 + .35*(1 - q))
+            c = '#ff5a5a' if new == 'FIRED' else '#ffffff'
+            put(im, sprite(text, round(19*k), c, acc, track=round(1.2*k)), 22, y0 + 30, 'lm', a, 1 + .35*(1 - q))
             return
-    put(im, sprite(text, round(19*k), acc, acc, track=round(1.2*k)), 22, y0 + 30, 'lm', a)
+    c = '#ff5a5a' if text == 'FIRED' else acc
+    put(im, sprite(text, round(19*k), c, c, track=round(1.2*k)), 22, y0 + 30, 'lm', a)
 
 
 def lane_text(im, actor, t, lvl):
     y0, y1 = LANES[actor]
     k = im.width/540
     acc = ACCENT[actor]
-    if actor == 'employee' and S.label(actor, t)[0] == 'BOSS':
+    if actor == 'employee' and S.label(actor, t) == 'BOSS':
         acc = color(acc, '#ffe7a6', .35)
     a = .35 + .65*lvl
     draw_label(im, actor, t, y0, a, acc)
-    n = S.count(actor, t)
     pop = pop_of(actor, t)
-    big = 1.0
-    if actor == 'employee' and S.OVERTAKE and S.OVERTAKE <= t < S.OVERTAKE + .6:
-        big = 1 + .35*math.exp(-(t - S.OVERTAKE)/.18)
-    size = 46 if n < 1_000_000 else 34
-    put(im, sprite(fmt(n), round(size*k), '#ffffff', acc), 22, y0 + 78, 'lm', a, (1 + .08*pop)*big)
+    n = S.seg_name(t)
+    if actor == 'employee' and n != 'b6':
+        v = S.progress(t)
+        crashed = (n == 'b3' and t >= S.CRASH) or n == 'b4' or (n == 'b5' and t < S.RESTART)
+        fill = '#ff5a5a' if crashed else '#ffffff'
+        jit = 0.
+        if n == 'b3' and S.CRASH <= t < S.CRASH + .5:
+            jit = 4*math.sin(t*90)
+        stall = n == 'b3' and S.STALL <= t < S.CRASH or n == 'b5' and S.STALL2[0] <= t < S.LAUNCH
+        beat = 1 + (.06*abs(math.sin(t*9)) if stall else 0)
+        put(im, sprite(f'{v}%', round(46*k), fill, '#ff3d45' if crashed else acc), 22 + jit, y0 + 78, 'lm', a,
+            (1 + .06*pop)*beat)
+        # progress bar
+        p = Painter(im)
+        p.rect((22, y0 + 104, 192, y0 + 112), '#262a33', radius=3)
+        w = 170*v/100
+        bc = '#ff3d45' if crashed or stall else acc
+        if w > 0:
+            p.rect((22, y0 + 104, 22 + w, y0 + 112), bc, radius=3)
+        if v == 100:
+            p.glow(22 + w, y0 + 108, 30, acc, .6)
+        cy = y0 + 136
+    else:
+        num = S.count(actor, t)
+        fall = S.falling(actor, t)
+        fill = '#ff6b6b' if fall else '#ffffff'
+        big = 1.0
+        if actor == 'employee' and S.OVERTAKE and S.OVERTAKE <= t < S.OVERTAKE + .6:
+            big = 1 + .35*math.exp(-(t - S.OVERTAKE)/.18)
+        size = 46 if num < 1_000_000 else 36
+        spr = sprite(fmt(num), round(size*k), fill, '#ff3d45' if fall else acc)
+        put(im, spr, 22, y0 + 78, 'lm', a, (1 + .08*pop)*big)
+        if fall:
+            x = 22 + spr.width/k + 8
+            Painter(im).poly([(x, y0 + 70), (x + 14, y0 + 70), (x + 7, y0 + 84)], '#ff5a5a', a=a)
+        if actor == 'employee':
+            x = 22 + spr.width/k + 8
+            Painter(im).poly([(x, y0 + 86), (x + 14, y0 + 86), (x + 7, y0 + 72)], '#7dffb0', a=a)
+        cy = y0 + 122
     for c0, c1, who, text, ck in S.CAPTIONS:
         if who != actor or not (c0 <= t < c1 + .2):
             continue
         q = smooth((t - c0)/.22)
         out = 1 - smooth((t - c1)/.2)
         lines = wrap(text, 20)
-        fill = acc if ck == 'accent' else '#f2f3f5'
+        fill = {'accent': acc, 'red': '#ff5a5a'}.get(ck, '#f2f3f5')
         for i, line in enumerate(lines):
-            put(im, sprite(line, round(17*k), fill, fill if ck == 'accent' else None,
-                           face='Poppins-Bold.ttf'), 22, y0 + 122 + 23*i + 6*(1 - q), 'lm', q*out*(.4 + .6*lvl))
+            put(im, sprite(line, round(17*k), fill, fill if ck != 'white' else None,
+                           face='Poppins-Bold.ttf'), 22, cy + 23*i + 6*(1 - q), 'lm', q*out*(.4 + .6*lvl))
 
 
 def wrap(text, n):
-    words = text.split(' ')
-    lines, cur = [], ''
+    words, lines, cur = text.split(), [], ''
     for w in words:
         if cur and len(cur) + 1 + len(w) > n:
             lines.append(cur); cur = w
         else:
             cur = (cur + ' ' + w).strip()
-    lines.append(cur)
-    return lines[:2]
+    if cur:
+        lines.append(cur)
+    return lines
 
 
 def header(im, t):
     k = im.width/540
-    s0, s1, name, day = S.segment(t)
-    q = smooth((t - s0)/.25) if name != 'd1' else smooth((t - .05)/.3)
-    put(im, sprite(f'DAY {day}', round(62*k), '#f4f5f7', '#9aa3b5', track=round(3*k)), 270, 110 + 8*(1 - q), 'mm', q)
+    s0, s1, name, word = S.segment(t)
+    q = smooth((t - s0)/.22) if name != 'b1' else smooth((t - .05)/.3)
+    red = name in ('b3', 'b4')
+    size = 56 if len(word) <= 10 else 46
+    c = '#ff6b6b' if red else '#f4f5f7'
+    g = '#ff3d45' if red else '#9aa3b5'
+    shake = 0.
+    if name == 'b3' and S.CRASH <= t < S.CRASH + .4:
+        shake = 5*math.sin(t*95)
+    put(im, sprite(word, round(size*k), c, g, track=round(2*k)), 270 + shake, 110 + 8*(1 - q), 'mm', q,
+        1 + .25*(1 - q))
     h0, h1, text = S.HOOK
     if h0 <= t < h1 + .3:
         a = smooth((t - h0)/.3)*(1 - smooth((t - h1)/.3))
-        put(im, sprite(text, round(24*k), '#d9dde4', None, face='Poppins-Bold.ttf'), 270, 166, 'mm', a)
+        put(im, sprite(text, round(22*k), '#d9dde4', None, face='Poppins-Bold.ttf'), 270, 162, 'mm', a)
     e0, etext = S.ENDING
     if t > e0:
         a = smooth((t - e0)/.35)
-        put(im, sprite(etext, round(26*k), '#d8f6ff', '#7fdcff', face='Poppins-Bold.ttf'), 270, 166, 'mm', a)
+        put(im, sprite(etext, round(24*k), '#d8f6ff', '#7fdcff', face='Poppins-Bold.ttf'), 270, 162, 'mm', a)
 
 
 def title_card(im, t):
     c = S.card(t)
     if not c:
         return
-    c0, c1, day = c
-    k = im.width/540
-    fade_in = smooth((t - c0)/.16)
-    fade_out = 1 - smooth((t - (c1 - .14))/.14)
-    a = fade_in*fade_out
+    c0, c1, _ = c
+    d = c1 - c0
+    q = (t - c0)/d
+    a = math.sin(math.pi*clamp(q))**.6
     im.paste(Image.new('RGB', im.size, BG), (0, 0), Image.new('L', im.size, round(255*a)))
-    tq = smooth((t - c0 - .10)/.25)*fade_out
-    put(im, sprite(f'{day} DAYS LATER', round(44*k), '#f4f5f7', '#8f98aa', track=round(4*k)), 270, 470, 'mm', tq,
-        1 + .04*(t - c0))
     p = Painter(im)
-    w = 70*smooth((t - c0 - .2)/.35)
-    p.rect((270 - w, 500, 270 + w, 501.4), '#9aa3b5', a=.7*tq)
+    x = -60 + 660*smooth(q)
+    p.rect((x - 120, 478, x + 120, 480), '#e8ecf2', a=.8*a)
+
+
+def tension_fx(im, t):
+    v = S.tension(t)
+    if v <= 0:
+        return
+    k = im.width/540
+    beat = .55 + .45*abs(math.sin(t*math.pi*(2.0 if S.seg_name(t) == 'b3' else 2.6)))
+    w, h = im.size
+    yy, xx = np.mgrid[:h:4, :w:4]
+    r = np.clip(((xx/w - .5)**2*2.2 + (yy/h - .5)**2*1.4)*1.8, 0, 1)
+    m = (r**1.6*255*.55*v*beat).astype('uint8')
+    mask = Image.fromarray(m).resize(im.size, Image.BILINEAR)
+    im.paste(Image.new('RGB', im.size, (120, 8, 14)), (0, 0), mask)
+
+
+def flash(im, t, t0, d, c='#ffffff', amt=.5):
+    dt = t - t0
+    if 0 <= dt < d:
+        im.paste(Image.new('RGB', im.size, c), (0, 0), Image.new('L', im.size, round(255*amt*(1 - dt/d))))
 
 
 # ------------------------------------------------------------------ frame
+def lane_shake(actor, t):
+    if actor == 'employee':
+        for t0, d, amp in ((S.CRASH, .45, 5.), (S.DUMP, .3, 3.), (S.LAUNCH, .3, 3.)):
+            dt = t - t0
+            if 0 <= dt < d:
+                return amp*math.sin(dt*85)*(1 - dt/d)
+    if actor == 'manager':
+        dt = t - S.DUMP
+        if 0 <= dt < .3:
+            return 2.5*math.sin(dt*80)*(1 - dt/.3)
+    if actor == 'boss':
+        dt = t - S.FIRED_T
+        if 0 <= dt < .3:
+            return 2.5*math.sin(dt*80)*(1 - dt/.3)
+    return 0.
+
+
 def frame(t, width=1080):
     T[0] = t
     h = round(width*16/9)
     im = backdrop(width, h).copy()
-    name = S.seg_name(t)
+    n = S.seg_name(t)
     for actor in S.ACTORS:
         lvl = S.lane_level(actor, t)
         y0, y1 = LANES[actor]
         if S.night(actor, t):
             Painter(im).rect((11, y0 + 1, 529, y1 - 14), '#050816', a=.55, radius=9)
+        if S.rainy(actor, t):
+            Painter(im).rect((11, y0 + 1, 529, y1 - 14), '#0b0f18', a=.5, radius=9)
         lane_light(im, actor, lvl, t)
         p = lane_painter(im, actor)
+        sh = lane_shake(actor, t)
+        if sh:
+            p = Painter(im, Z, (ACT_X + sh*.6, y1 - 13 - S.SOLE*Z + sh*.4))
         s = S.body(actor, t)
         LABELS.clear()
         lane_set(p, actor, t, lvl, s)
         acc = ACCENT[actor]
         halo = acc
         strength = .55 + .45*lvl
+        if actor == 'employee' and (n == 'b4' or (n == 'b5' and t < S.LIFT[0])):
+            halo = '#7d8796'; strength *= .7
+        if actor == 'employee' and n == 'b3' and t >= S.CRASH:
+            halo = color(acc, '#ff3d45', .7)
         if actor == 'employee' and S.OVERTAKE and t >= S.OVERTAKE:
             q = smooth((t - S.OVERTAKE)/.5)
             halo = color(acc, '#ffe7a6', .4*q)
@@ -596,30 +699,40 @@ def frame(t, width=1080):
         composite_actor(im, s, p, halo, strength, acc)
         lane_front(p, actor, t, lvl, s)
         prop_hand(p, actor, s, t)
-        if actor == 'boss':
-            bills(p, t, s)
-        if actor == 'manager':
-            manager_sweat(p, t, s)
         if actor == 'employee':
-            coins(p, t, s)
+            coins(p, t)
+            if (n == 'b3' and t > 13.8) or (n == 'b5' and S.STALL2[0] - .5 < t < S.LAUNCH):
+                sweat(p, t, s, 2.2)
+            if n == 'b4' and t > 20.2:
+                tears(p, t, s)
+        if actor == 'manager' and n == 'b6' and t > 31.6:
+            sweat(p, t, s)
+        if actor == 'boss' and n == 'b6' and t > S.PANIC:
+            sweat(p, t, s, 2.4)
         for pp, text, cx, cy in LABELS:
             sx, sy = pp.p((cx, cy))
             k = im.width/540
             put(im, sprite(text, round(9*k), '#1b1a14', None), sx/k, sy/k, 'mm', 1.)
-        if actor == 'employee' and S.OVERTAKE and 0 <= t - S.OVERTAKE < .4:
-            Painter(im).rect((10, y0, 530, y1), '#ffffff', a=.22*(1 - (t - S.OVERTAKE)/.4), radius=10)
+        if S.rainy(actor, t):
+            rain_lane(im, actor, t)
+        if actor == 'employee':
+            for t0, d, c, amt in ((S.CRASH, .5, '#ff3d45', .45), (S.LAUNCH, .5, '#ffffff', .45),
+                                  (S.OVERTAKE or 99, .4, '#ffffff', .25)):
+                dt = t - t0
+                if 0 <= dt < d:
+                    Painter(im).rect((10, y0, 530, y1), c, a=amt*(1 - dt/d), radius=10)
         if lvl < 1:
             Painter(im).rect((10, y0, 530, y1), BG, a=(1 - lvl)*.62, radius=10)
         lane_text(im, actor, t, lvl)
+    tension_fx(im, t)
     header(im, t)
     title_card(im, t)
     out = im
-    if t > 29.4:                                  # slow push towards the employee's lane
-        z = 1 + .10*smooth((t - 29.4)/2.0)
+    if t > 33.4:                                  # slow push towards the employee's lane
+        z = 1 + .10*smooth((t - 33.4)/2.4)
         cx, cy = 270*width/540, 640*width/540
         w2, h2 = width/z, h/z
         cy = min(max(cy, h2/2), h - h2/2)
-        box = (cx - w2/2, cy - h2/2, cx + w2/2, cy + h2/2)
-        out = out.resize((width, h), Image.LANCZOS, box=box)
+        box_ = (cx - w2/2, cy - h2/2, cx + w2/2, cy + h2/2)
+        out = out.resize((width, h), Image.LANCZOS, box=box_)
     return out
-

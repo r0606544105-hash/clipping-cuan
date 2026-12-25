@@ -1,16 +1,17 @@
-# Boss vs Manager vs Employee: 365 Days 💼 (VERSUS 365, episode 2)
+# Boss vs Manager vs Employee (comeback cut, VERSUS series)
 
-Original 9:16 stickman short, 32 s, 1080×1920, 60 fps. No music: the owner adds a platform sound when posting.
+Original 9:16 stickman short, 36 s, 1080×1920, 60 fps. No day counters. No music: the owner adds a platform sound when posting.
 
-| Time | Beat |
-|---|---|
-| 0–8 s · DAY 1 | Boss: feet on desk, coffee. Manager: on the phone, "ASAP!!". Employee: types 9 to 5 for $15 bursts. |
-| 8.9–12.9 · DAY 30 | Employee's lane turns to night: "After 5 PM: learning." Boss golfs; manager slams the desk. |
-| 13.8–18.1 · DAY 120 | Manager panics ("Deadline!!"); boss throws his bonus in the air; employee lands his first client (cha-ching). |
-| 19.0–23.7 · DAY 240 | "I quit." EMPLOYEE is crossed out and becomes FOUNDER; coins start flowing. |
-| 24.6–32 · DAY 365 | Founder's counter grows fast and overtakes the boss at 30.3 s: the label flips to BOSS, he leans back with his feet on his own desk. "Build yours." |
+| Time | Chapter | Beat |
+|---|---|---|
+| 0–6 s | THEY LAUGHED. | Employee: "I have an idea!" Boss: "You? HAHA!" Manager: "Back to work." |
+| 6.4–11.6 | MORE WORK. | Manager slams a pile on his desk; he works it AND his own project at night (0→48%). |
+| 12–17.6 | 99%... | Red pulse + heartbeat; 99% stalls … CRASHED, back to 0%. |
+| 18–23 | FIRED. | "You're fired." Thunder, rain, an empty desk and a box; they laugh. |
+| 23.4–28.8 | ONE MORE TRY. | He lifts his head, from zero again; 97% stall (silence) … 100% LAUNCHED. |
+| 29.2–36 | LET THEM LAUGH. | His money rockets, the boss's value falls red; overtake at 33 s, label FIRED→FOUNDER→BOSS. "Not for sale." / "Who laughed at YOUR dream?" |
 
-Checks: 0 rig violations over every frame; h264 1080×1920 60/1, 1920 frames, 32.0 s, AAC; −17.4 LUFS / −2.6 dBTP;
+Checks: 0 rig violations over every frame; h264 1080×1920 60/1, 2160 frames, 36.0 s, AAC; −18.1 LUFS / −2.5 dBTP;
 4 fps contact sheet reviewed (`review/final_sheet.jpg`). Not done: real-time playback with sound.
 
 Rebuild: `cd source && python3 make_audio.py && python3 render.py ../output/picture.mp4`, then mux with `audio/mix_nomusic.wav`.

@@ -1,4 +1,4 @@
-"""Original procedural score, Foley and ambience for "Boss vs Manager vs Employee: 365 Days".
+"""Original procedural score, Foley and ambience for "Boss vs Manager vs Employee" (comeback cut).
 
 No narration.  Every cue is placed from story.py, the timeline that drives the
 picture: money counters, typing, phone rings, the desk slam, coins, the overtake.
@@ -251,30 +251,54 @@ def crickets(d):
     return np.sin(2*np.pi*4300*t)*chirp*.05 + np.sin(2*np.pi*4700*t + 1)*np.roll(chirp, 7000)*.035
 
 
+def laugh(d=1.2, f0=210):
+    """Mocking 'ha-ha-ha': short pitched vowel bursts."""
+    out = np.zeros(int(d*SR))
+    t = 0.
+    k = 0
+    while t < d - .15:
+        g = grumble(.11, f0*(1.06 - .03*k))*(1 - .06*k)
+        i = int(t*SR); out[i:i+len(g)] += g[:len(out)-i]
+        t += .16; k += 1
+    return out*1.5
+
+
+def heartbeat():
+    d = .5; t = tt(d)
+    def thump(t0, g):
+        x = np.sin(2*np.pi*(48 + 30*np.exp(-30*np.maximum(0, t - t0)))*(t - t0))*np.exp(-16*np.maximum(0, t - t0))
+        return x*(t >= t0)*g
+    return lowpass(thump(0, 1.) + thump(.17, .7), 300)
+
+
+def glitch(d=.6):
+    t = tt(d)
+    x = signal.square(2*np.pi*90*t)*.3 + noise(d, 2000, 9000)*.4
+    gate = (np.sin(2*np.pi*23*t) + np.sin(2*np.pi*37*t + 1) > .2).astype(float)
+    return x*gate*np.exp(-2.5*t)
+
+
+def error_buzz(d=.7):
+    t = tt(d)
+    x = signal.square(2*np.pi*220*t)*.25 + signal.square(2*np.pi*233*t)*.2
+    x *= ((t < .28) | (t > .38))
+    return lowpass(x, 3000)*env(len(t), .005, .05)
+
+
+def thunder(d=2.6):
+    t = tt(d)
+    x = lowpass(noise(d, 20, 1200, 1), 400)*np.exp(-1.4*t)*1.6
+    x += noise(d, 500, 4000)*np.exp(-12*t)*.5
+    return x
+
+
 def build_music():
     m = bus()
-    # light office groove bed: muted pluck bass + soft pad, gets warmer at the end
-    beds = {'d1': ([45, 52, 57], 800, .05), 'd30': ([41, 48, 57], 900, .055),
-            'd120': ([43, 50, 55, 59], 1000, .06), 'd240': ([45, 52, 57, 60], 1200, .065)}
-    for s0, s1, name, day in S.SEGMENTS:
-        if name in beds:
-            ms, br, g = beds[name]
-            add(m, pad(ms, s1 - s0 + .5, g, br), s0 - .05, 1., 0, f'pad ({name})', 'music', f'DAY {day}')
-            bass = ms[0] - 12
-            t = s0 + .1
-            while t < s1:
-                add(m, karplus(midi(bass), .5, .98)*.35, t, 1., 0)
-                add(m, karplus(midi(bass + 7), .4, .98)*.2, t + .45, 1., 0)
-                t += .9
-    chords = [(24.70, [57, 60, 64]), (26.20, [53, 57, 60]), (27.70, [48, 55, 60, 64]),
-              (29.10, [55, 59, 62]), (S.OVERTAKE or 30.3, [48, 55, 60, 64, 67])]
-    for k, (t0, ch) in enumerate(chords):
-        for j, n in enumerate(ch):
-            add(m, piano(n, 2.6 if k == 4 else 2.0, .28), t0 + j*.035, 1., (j - 1)/4,
-                'warm piano chords' if k == 0 and j == 0 else None, 'music', 'DAY 365')
+    for s0, s1, name, _ in S.SEGMENTS:
+        ms = {'b1': [45, 52, 57], 'b2': [41, 48, 57], 'b3': [44, 51, 56], 'b4': [40, 47, 52],
+              'b5': [43, 50, 55], 'b6': [48, 55, 60, 64]}[name]
+        add(m, pad(ms, s1 - s0 + .4, .06, 900), s0, 1., 0, f'pad ({name})', 'music', name)
     m = reverb(m, 2.0, .2)
-    t = np.arange(N)/SR
-    m *= np.clip((DUR - t)/.5, 0, 1)[:, None]
     return m
 
 
@@ -282,100 +306,99 @@ def build_effects():
     e = bus()
     for k, a in enumerate(S.ACTORS):
         add(e, click_on(), .15 + .22*k, .55, PAN[a], f'lane light on ({a})', 'foley', 'lane switches on')
-    add(e, boom(1.4), 0.05, .4, 0, 'opening hit', 'foley', 'DAY 1')
-    for c0, c1, day in S.CARDS:
-        add(e, whoosh(.45), c0 - .40, .45, 0, 'card whoosh', 'foley', f'{day} DAYS LATER')
-        add(e, boom(), c0 + .05, .7, 0, 'card hit', 'foley', f'{day} DAYS LATER')
-        for k in range(10):
-            add(e, tick(2400 + 60*k, .02), c0 + .15 + k*.06, .16, 0)
-    # money counters
-    for a, (f, g) in {'boss': (1500, .16), 'manager': (900, .18), 'employee': (1200, .30)}.items():
-        first = True
-        for t0, v in S.count_events(a):
-            add(e, tick(f), t0, g, PAN[a], f'{a} counter tick' if first else None, 'foley', 'money +')
-            first = False
-    # employee typing (whenever he types), a little faster each day
+    add(e, boom(1.4), 0.05, .4, 0, 'opening hit', 'foley', 'THEY LAUGHED.')
+    # chapter cuts: whoosh + hit
+    for c0, c1, _ in S.CARDS:
+        add(e, whoosh(.4), c0 - .25, .5, 0, 'cut whoosh', 'foley', 'chapter cut')
+        add(e, boom(1.2), c1, .55, 0, 'chapter hit', 'foley', 'chapter header')
+    # ----- THEY LAUGHED
+    add(e, coin()*.6, S.PITCH[0] + .1, .4, PAN['employee'], 'idea ding', 'foley', '"I have an idea!"')
+    add(e, laugh(1.6, 190), 1.75, .7, PAN['boss'], 'boss laughs', 'foley', '"You? HAHA!"')
+    add(e, laugh(1.3, 240), 2.75, .6, PAN['manager'], 'manager laughs', 'foley', 'manager laughs')
+    # ----- MORE WORK
+    add(e, whoosh(.35, 800, 6000), S.DUMP - .35, .5, PAN['employee'], 'pile falls', 'foley', 'pile drops')
+    add(e, slam(), S.DUMP, .8, PAN['employee'], 'pile lands', 'foley', 'pile lands on desk')
+    for t0 in (6.7, 8.2, 9.9):
+        add(e, grumble(.6, 160), t0, .5, PAN['manager'], 'manager yelling' if t0 == 6.7 else None, 'foley',
+            '"Finish ALL this."')
+    add(e, ring(), 8.6, .3, PAN['boss'], 'phone ring', 'foley', 'boss lane')
+    # typing whenever the employee types
     t = .9; first = True
     while t < DUR:
-        name = S.seg_name(t)
-        typing = S.card(t) is None and not (name == 'd365' and t >= S.LEAN_BACK[0]) and \
-            not (name == 'd120' and S.FIRST_CLIENT <= t < S.FIRST_CLIENT + 1.4) and \
-            not (name == 'd240' and S.QUIT <= t < S.QUIT + .9)
-        if typing:
+        n = S.seg_name(t)
+        busy = S.card(t) is None and (
+            (n == 'b1' and not (S.PITCH[0] - .1 <= t < 5.4)) or n == 'b2' or (n == 'b3' and t < S.STALL) or
+            (n == 'b5' and S.RESTART <= t < S.STALL2[0]) or (n == 'b6' and (not S.OVERTAKE or t < S.OVERTAKE + .3)))
+        if busy:
             add(e, key_click(), t, RNG.uniform(.18, .3), PAN['employee'] + RNG.uniform(-.05, .05),
                 'keyboard typing' if first else None, 'foley', 'employee types')
             first = False
-        t += RNG.uniform(.07, .14)/(1.3 if name in ('d240', 'd365') else 1)
-    # manager on the phone: muffled yelling bursts
-    for s0, s1, name, day in S.SEGMENTS:
-        if name == 'd120':
-            continue
-        t = s0 + .5
-        while t < s1 - .4:
-            add(e, grumble(RNG.uniform(.35, .6), RNG.uniform(140, 190)), t, .5, PAN['manager'],
-                'manager yelling on phone' if t == S.SEGMENTS[0][0] + .5 else None, 'foley', '"ASAP!!"')
-            t += RNG.uniform(.8, 1.3)
-    add(e, slam(), S.SLAM, .75, PAN['manager'], 'desk slam', 'foley', 'manager hits the desk')
-    # manager panics on day 120: fast breathing
-    s = [x for x in S.SEGMENTS if x[2] == 'd120'][0]
-    t = s[0] + .2
-    while t < s[1]:
-        add(e, breath(.22), t, .3, PAN['manager']); t += .36
-    CUES.append(dict(time=s[0], end=s[1], name='manager panic breaths', layer='foley', sync='"Deadline!!"'))
-    for t0 in S.PHONE_RINGS:
-        add(e, ring(), t0, .35, PAN['manager'], 'office phone ring', 'foley', 'manager lane')
-    # boss: sips, a laugh on day 30, bills fluttering on day 120
-    t = 2.0
-    while t < DUR:
-        if S.card(t) is None and S.seg_name(t) != 'd30':
-            add(e, sip(), t, .35, PAN['boss'])
-        t += 3.45
-    add(e, flutter(), S.BILLS, .6, PAN['boss'], 'bills flutter', 'foley', '"Bonus for me."')
-    add(e, whoosh(.3, 1500, 7000), S.BILLS - .1, .35, PAN['boss'])
-    # employee wins
-    add(e, chaching(), S.FIRST_CLIENT, .7, PAN['employee'], 'cha-ching', 'foley', '"First client!"')
-    for k in range(7):
-        add(e, coin(), S.FIRST_CLIENT + .2 + .06*k, .45, PAN['employee'])
-    add(e, scribble(), S.QUIT - .2, .5, PAN['employee'], 'label crossed out', 'foley', 'EMPLOYEE -> FOUNDER')
-    add(e, slam()*.5, S.QUIT + .2, .45, PAN['employee'], 'monitor pushed away', 'foley', '"I quit."')
-    t = S.QUIT + 1.0
-    while t < 23.6:
-        add(e, coin(), t, .3, PAN['employee']); t += .5
-    t = 24.7
+        fast = n in ('b3', 'b5')
+        t += RNG.uniform(.06, .12)/(1.5 if fast else 1)
+    # progress ticks
+    for t0, v in S.count_events('employee'):
+        if t0 < 29.1 and v > 0:
+            add(e, tick(900 + 9*v, .03), t0, .2, PAN['employee'])
+    CUES.append(dict(time=6.4, end=28.2, name='progress ticks (pitch rises with %)', layer='foley', sync='%'))
+    # ----- 99%... heartbeat speeds up, stall, crash
+    t = 12.6; per = .85
+    while t < S.CRASH - .05:
+        add(e, heartbeat(), t, .9, 0, 'heartbeat' if t == 12.6 else None, 'foley', 'tension')
+        t += per; per = max(.42, per*.93)
+    add(e, riser(S.CRASH - S.STALL), S.STALL, .35, 0, 'stall riser', 'foley', '99% stall')
+    add(e, glitch(.8), S.CRASH, .8, PAN['employee'], 'crash glitch', 'foley', 'CRASHED.')
+    add(e, error_buzz(), S.CRASH + .05, .55, PAN['employee'], 'error buzz', 'foley', 'red screen')
+    add(e, boom(2.0), S.CRASH, .9, 0, 'crash hit', 'foley', 'CRASHED.')
+    add(e, tinnitus(1.6), S.CRASH + .1, .9, 0, 'ear ring', 'foley', 'shock')
+    # ----- FIRED.
+    add(e, slam()*.7, S.FIRED_T, .6, PAN['boss'], 'boss slams desk', 'foley', '"You\'re fired."')
+    add(e, thunder(), 18.05, .6, PAN['employee'], 'thunder', 'ambience', 'FIRED.')
+    add(e, rain_bed(5.1), 17.95, .45, PAN['employee'], 'rain', 'ambience', 'FIRED.')
+    add(e, laugh(1.3, 240), 19.45, .55, PAN['manager'], 'manager laughs', 'foley', '"Told you. HAHA!"')
+    add(e, laugh(1.2, 190), 21.3, .5, PAN['boss'], 'boss laughs', 'foley', 'boss laughs')
+    # ----- ONE MORE TRY
+    add(e, breath(.9)*1.4, S.LIFT[0] - .1, .5, PAN['employee'], 'deep breath', 'foley', 'he lifts his head')
+    add(e, click_on(), S.RESTART - .3, .5, PAN['employee'], 'laptop on', 'foley', 'laptop opens')
+    add(e, riser(S.STALL2[0] - S.RESTART), S.RESTART, .35, 0, 'build riser', 'foley', 'From zero. Again.')
+    t = S.STALL2[0] - .2; per = .5
+    while t < S.LAUNCH - .05:
+        add(e, heartbeat(), t, .9, 0, 'heartbeat (97%)' if per == .5 else None, 'foley', 'Please...')
+        t += per; per = max(.3, per*.85)
+    add(e, chaching(), S.LAUNCH, .8, PAN['employee'], 'LAUNCHED cha-ching', 'foley', 'LAUNCHED!')
+    add(e, boom(1.8), S.LAUNCH, .7, 0, 'launch hit', 'foley', '100%')
+    for k in range(16):
+        add(e, coin(), S.LAUNCH + .05 + .04*k, .35, PAN['employee'] + RNG.uniform(-.2, .2))
+    # ----- LET THEM LAUGH
+    t = 29.5; per = .45
     while t < DUR - .3:
-        add(e, coin(), t, .25, PAN['employee']); t += .32
-    CUES.append(dict(time=S.QUIT + 1.0, end=DUR, name='coins popping', layer='foley', sync='coins over the laptop'))
+        add(e, coin(), t, .25, PAN['employee']); t += per; per = max(.14, per*.9)
+    CUES.append(dict(time=29.5, end=DUR, name='coins popping', layer='foley', sync='coins over the laptops'))
+    t = 30.0
+    while t < DUR - .3:
+        add(e, tick(500 - 4*(t - 30)*10, .05), t, .14, PAN['boss']); t += .18
+    CUES.append(dict(time=30.0, end=DUR, name='falling ticks (boss value)', layer='foley', sync='red counter'))
+    add(e, ring(), 29.4, .35, PAN['manager'], 'phone ring', 'foley', '"Sir... his app is #1."')
+    add(e, grumble(.8, 210), S.PANIC + .1, .55, PAN['boss'], 'boss shouts', 'foley', '"Buy his company!"')
     if S.OVERTAKE:
-        add(e, riser(2.0), S.OVERTAKE - 2.0, .45, 0, 'riser into the overtake', 'foley', 'counter catching up')
-        add(e, boom(1.8), S.OVERTAKE, .7, 0, 'overtake hit', 'foley', 'FOUNDER -> BOSS')
-        add(e, chaching(), S.OVERTAKE + .02, .8, PAN['employee'], 'cha-ching (overtake)', 'foley', 'FOUNDER -> BOSS')
+        add(e, riser(2.0), S.OVERTAKE - 2.0, .45, 0, 'riser into the overtake', 'foley', 'catching up')
+        add(e, boom(1.8), S.OVERTAKE, .8, 0, 'overtake hit', 'foley', 'FOUNDER -> BOSS')
+        add(e, chaching(), S.OVERTAKE + .02, .8, PAN['employee'], 'cha-ching (overtake)', 'foley', 'BOSS')
         add(e, scribble(.35), S.OVERTAKE - .5, .45, PAN['employee'])
-        for k in range(16):
-            add(e, coin(), S.OVERTAKE + .05 + .04*k, .35, PAN['employee'] + RNG.uniform(-.2, .2))
-    for t0, a in ((25.40, 'boss'), (26.90, 'manager'), (28.40, 'employee')):
-        add(e, tick(700, .08)*.8 + tick(1400, .08)*.4, t0, .35, PAN[a], f'caption accent ({a})', 'foley', 'lane line')
+    for tc, old, new in S.LABEL_SWAPS:
+        add(e, scribble(.35), tc - .5, .4, PAN['employee'], f'label {old} -> {new}', 'foley', new)
     return e
 
 
 def build_ambience():
     a = bus()
-    t = np.arange(N)/SR
     hvac = noise(DUR, 40, 260, 1)*.06 + noise(DUR, 260, 1800, 1)*.012
-    a[:, 0] += hvac; a[:, 1] += np.roll(hvac, 777)
-    # distant office chatter during the day segments
-    chat = np.zeros(N)
-    tc = .5
-    while tc < DUR - 1:
-        g = grumble(RNG.uniform(.4, .9), RNG.uniform(170, 260))
-        i = int(tc*SR); chat[i:i+len(g)] += g[:N-i]*RNG.uniform(.15, .3)
-        tc += RNG.uniform(.3, .8)
-    chat = lowpass(chat, 1200)
-    a[:, 0] += chat*.5; a[:, 1] += chat*.4
-    # night crickets in the employee lane (days 30 and 120)
-    for s0, s1, name, day in S.SEGMENTS:
-        if name in ('d30', 'd120'):
-            add(a, crickets(s1 - s0)*env(int((s1 - s0)*SR), .3, .3), s0, 1., PAN['employee'],
-                f'night crickets ({name})', 'ambience', 'After 5 PM')
+    t = np.arange(N)/SR
+    gate = 1 - .75*((t > S.STALL2[0]) & (t < S.LAUNCH)) - .6*((t > S.STALL) & (t < S.CRASH))
+    a[:, 0] += hvac*gate; a[:, 1] += np.roll(hvac, 777)*gate
+    for s0, s1, name, _ in S.SEGMENTS:
+        if name in ('b2', 'b3', 'b5'):
+            add(a, crickets(s1 - s0)*env(int((s1 - s0)*SR), .3, .3), s0, .8, PAN['employee'],
+                f'night crickets ({name})', 'ambience', 'night')
     return a
 
 
