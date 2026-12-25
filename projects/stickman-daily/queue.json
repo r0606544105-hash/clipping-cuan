@@ -402,6 +402,30 @@
     "uploaded_from_sha": "4b303b01791bf02d4584b188d36080f889dfa963"
   },
   {
+    "slug": "versus-365",
+    "status": "ready",
+    "mp4": "projects/versus-365/output/versus-365_9x16.mp4",
+    "title": "Motivation vs Discipline vs Obsession: 365 Days 💪 #shorts",
+    "description": "Who lasts 365 days? 💪\n\nWhich one are you on day 1… and on day 365? Tell me in the comments 👇\n\n#stickman #shorts #discipline #motivation #obsession #selfimprovement #pushups",
+    "tags": [
+      "stickman",
+      "motivation vs discipline",
+      "discipline",
+      "motivation",
+      "obsession",
+      "365 days",
+      "push ups",
+      "consistency",
+      "self improvement",
+      "burnout",
+      "animated short"
+    ],
+    "pinned_comment": "Which one are you on day 1… and on day 365?",
+    "tiktok_caption": "Motivation vs Discipline vs Obsession 💪 Who lasts 365 days? 👇 #stickman #fyp #discipline #motivation",
+    "made": "2026-12-25",
+    "review": "Quality gate passed (see projects/versus-365/README.md); not listened to in real time. First VERSUS 365 episode, queued ahead of headphones-on at the owner's request to switch format."
+  },
+  {
     "slug": "headphones-on",
     "status": "ready",
     "mp4": "projects/headphones-on/output/headphones-on_9x16.mp4",
