@@ -38,6 +38,11 @@ The ending header reads “Show up anyway.” and the camera pushes slowly in on
   - phone pings, rain on day 120, collapse drops.
 - **Cue list:** `audio/cue-manifest.json`.
 
+## Files
+
+- `output/versus-365_9x16.mp4`: full mix (the one uploaded to YouTube).
+- `output/versus-365_9x16_nomusic.mp4`: effects and ambience only, −18.2 LUFS, for adding a TikTok or Shorts sound when posting manually.
+
 ## Publishing copy
 
 - **Title:** Motivation vs Discipline vs Obsession: 365 Days 💪 #shorts

@@ -313,6 +313,13 @@ def main():
                     'alimiter=limit=0.80:attack=3:release=60:level=disabled', '-c:a', 'pcm_f32le',
                     str(OUT/'mix.wav')], check=True)
     tmp.unlink()
+    # 'no music' version: effects + ambience only, for pairing with a platform sound (TikTok / Shorts)
+    nm = stems[1] + stems[2]
+    wavfile.write(tmp, SR, nm.astype(np.float32))
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(tmp), '-af',
+                    'loudnorm=I=-18:TP=-2:LRA=11,alimiter=limit=0.72:level=disabled', '-ar', str(SR),
+                    '-c:a', 'pcm_f32le', str(OUT/'mix_nomusic.wav')], check=True)
+    tmp.unlink()
     meas = lufs(OUT/'mix.wav')
     (OUT/'cue-manifest.json').write_text(json.dumps(dict(
         timeline='source/story.py', sample_rate=SR, duration=DUR, voice_over=False,

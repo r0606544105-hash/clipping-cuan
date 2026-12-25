@@ -28,6 +28,12 @@ per lane. The base and quality bar is `projects/versus-365/` (Motivation vs Disc
    Structure: hook in the first second (lanes switch on + a question) → DAY 1 contrast → day jumps where the roles
    split apart → a visible turning point (someone quits / burns out / breaks through) → DAY 365 result → one line per
    lane, then a 1-line closing header.
+   **Title:** every episode gets its own title built from its three roles, e.g.
+   `Spender vs Saver vs Investor: 365 Days 💰 #shorts` (≤ 60 chars). Never reuse a title (check `log.md` and
+   `queue.json`); vary the hook word ("365 Days", "1 Year Later", "Who Wins?", "Day 1 vs Day 365") and the emoji.
+   **Two audio versions:** `make_audio.py` also writes `audio/mix_nomusic.wav` (effects + ambience only). Encode both
+   `output/<slug>_9x16.mp4` (full mix, the one uploaded) and `output/<slug>_9x16_nomusic.mp4` (for the owner to add a
+   TikTok/Shorts sound when posting manually). Commit both.
 4. Run the **quality gate** (below), fix everything it finds, and re-run it on the repaired range. Then write
    `projects/<slug>/README.md` (cue table, publishing copy, honest review status), commit and push the project with
    the final MP4, and add a queue entry with `"status": "ready"` plus title/description/tags/pinned_comment.
@@ -67,4 +73,16 @@ per lane. The base and quality bar is `projects/versus-365/` (Motivation vs Disc
    `https://github.com/r0606544105-hash/clipping-cuan/raw/<commit-sha>/<path-to-mp4>` and a ready-to-paste TikTok
    caption (hook line + comment question + 3-5 hashtags incl. #stickman #fyp, max 150 chars), suggesting the owner posts
    it at 19:00 WIB together with YouTube.
+6b. **Owner heads-up and sound picks (every run, in the report):** the owner wants to know before each video goes
+   public and to choose a matching sound. So the report must say, at the top:
+   - the video uploaded today, that it is PRIVATE until 19:00 WIB, and that the owner can stop or change it before
+     then by setting it to Private in YouTube Studio or by telling Claude;
+   - **3 sound recommendations** that fit the episode's mood (e.g. tense build → dark cinematic / phonk; warm ending →
+     emotional piano / uplifting), each with mood, tempo and 2–3 search keywords for the TikTok sound picker and
+     YouTube's "Add sound"/Audio Library. Do not invent song titles or claim something is trending unless you checked
+     a live source in this run; describe genre/mood/keywords instead;
+   - both MP4 download links (full mix and `_nomusic` for use with a platform sound);
+   - the same info (title, short summary, 3 sound picks) for TOMORROW's video made in Part B, so the owner can
+     prepare a day ahead.
+   Claude cannot attach YouTube/TikTok library sounds itself: the upload API only accepts a finished video file.
 7. If the upload fails (e.g. quota used), keep the entry `ready`, record `last_attempt` with the error, and report why.
