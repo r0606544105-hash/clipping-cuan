@@ -321,7 +321,7 @@ def crumble(d=1.2):
     t = tt(d)
     x = lowpass(noise(d, 80, 2500), 1500)*np.exp(-2.5*t)
     for k in range(14):
-        i = int(RNG.uniform(0, .9)*SR)
+        i = int(RNG.uniform(0, max(.01, d - .1))*SR)
         g = noise(.06, 800, 5000)*np.exp(-np.arange(int(.06*SR))/400)
         x[i:i+len(g)] += g*RNG.uniform(.3, .8)
     return x
@@ -351,106 +351,114 @@ def build_music():
     return reverb(m, 2.0, .2)
 
 
+CLIMB_WINDOWS = [(7.60, 9.90, 1.), (11.10, 12.60, .35), (12.60, 14.40, 1.), (25.20, 26.50, 1.), (26.50, 27.70, .35)]
+
+
 def climb_events():
-    """Each time a limb lets go of a hold and grabs the next one."""
+    """Each time a limb lets go of a hold and grabs the next one (only while the climb is on screen)."""
     ev = []
-    last = {}
-    for i in range(int(DUR*600)):
-        t = i/600
-        n = S.seg_name(t)
-        if S.card(t) or n not in ('c2', 'c3', 'c5') or (n == 'c2' and S.CUT_FRIENDS[0] <= t < S.CUT_FRIENDS[1]):
-            last = {}; continue
-        if n == 'c3' and t >= S.STALL or n == 'c5' and (t < 24.9 or t >= S.STALL2[0]):
-            last = {}; continue
-        Y = -S.STAND - S.climb_h(t)
-        for key, ideal, ph in (('hand', -170., 0.), ('far', -170., .5), ('foot', 105., .75), ('farfoot', 105., .25)):
-            k = math.floor((Y + ideal - ph*S.S_HOLD)/S.S_HOLD)
-            if key in last and k != last[key]:
-                ev.append((t, key))
-            last[key] = k
+    for w0, w1, g in CLIMB_WINDOWS:
+        last = {}
+        for i in range(int((w1 - w0)*600)):
+            t = w0 + i/600
+            Y = -S.STAND - S.climb_h(t)
+            for key, ideal, ph in (('hand', -170., 0.), ('far', -170., .5), ('foot', 105., .75), ('farfoot', 105., .25)):
+                k = math.floor((Y + ideal - ph*S.S_HOLD)/S.S_HOLD)
+                if key in last and k != last[key]:
+                    ev.append((t, key, g))
+                last[key] = k
     return ev
+
+
+def heartbeats(e, t0, t1, per, accel, floor, label):
+    t = t0; first = True
+    while t < t1 - .05:
+        add(e, heartbeat(), t, .9, 0, label if first else None, 'foley', 'tension')
+        t += per; per = max(floor, per*accel); first = False
 
 
 def build_effects():
     e = bus()
-    add(e, boom(1.4), 0.05, .4, 0, 'opening hit', 'foley', 'THEY LAUGHED.')
-    add(e, whoosh(.6, 300, 6000)*1.4, S.WHIP[0], .7, 0, 'whip pan down', 'foley', 'summit -> camp')
-    add(e, boom(1.0), S.WHIP[1] - .02, .45, 0, 'whip landing', 'foley', 'camp')
-    for c0, c1, _ in S.CARDS:
-        add(e, whoosh(.4), c0 - .25, .5, 0, 'cut whoosh', 'foley', 'chapter cut')
-        add(e, boom(1.2), c1, .55, 0, 'chapter hit', 'foley', 'chapter header')
+    # cold open (replays the 99% moment)
+    heartbeats(e, 0.0, 1.70, .55, .92, .38, 'heartbeat (cold open)')
+    add(e, grunt(.45, 150), .30, .45, 0, 'straining reach', 'foley', 'Come on')
+    add(e, crumble(.5), 1.62, .7, .1, 'rock gives way', 'foley', 'hook cliffhanger')
+    add(e, whoosh(.25, 800, 9000)*1.2, 1.66, .55, 0, 'time-jump whoosh', 'foley', '3 HOURS EARLIER (cream flash)')
+    add(e, boom(1.0), S.HOOK_END, .45, 0, 'cut hit', 'foley', 'camp')
     # camp
-    add(e, laugh(1.6, 210), 2.80, .65, -.3, 'friend laughs', 'foley', '"You? HAHA!"')
-    add(e, laugh(1.4, 250), 3.70, .55, -.2, 'friend laughs', 'foley', '"You\'ll quit in 5 minutes."')
-    add(e, laugh(1.3, 230), 9.95, .6, -.2, 'friends laugh at phone', 'foley', '"HAHAHA!"')
+    add(e, whoosh(.45, 300, 6000)*1.4, 3.52, .7, 0, 'whip-tilt up the cliff', 'foley', 'whip_up')
+    add(e, boom(1.4)*.8, 3.85, .45, 0, 'summit reveal', 'foley', 'SUMMIT 3,600 m')
+    add(e, laugh(1.6, 210), 4.85, .7, -.3, 'friend laughs', 'foley', 'You? HAHA!')
+    add(e, laugh(1.2, 250), 5.55, .6, -.2, 'friend laughs', 'foley', "You'll quit")
+    add(e, laugh(1.3, 230), 10.0, .6, -.2, 'friends laugh at phone', 'foley', "He's still going? lol")
+    add(e, notif()*.6, 9.92, .35, -.2, 'phone tap', 'foley', 'friends_phone')
+    add(e, breath(.5), 6.9, .4, 0, 'breath in', 'foley', 'Watch me')
+    for t0 in S.CARD_HITS:
+        add(e, boom(1.1), t0, .5, 0, 'chapter hit', 'foley', 'chapter header')
     # climbing
     first = True
-    for t0, key in climb_events():
-        g = .45 if key in ('hand', 'far') else .3
-        add(e, grab(), t0, g, .1 if key in ('hand', 'farfoot') else -.1, 'hand/foot grabs' if first else None,
-            'foley', 'each hold')
+    for t0, key, g in climb_events():
+        add(e, grab()*g, t0, .45 if key in ('hand', 'far') else .3, .1 if key in ('hand', 'farfoot') else -.1,
+            'hand/foot grabs' if first else None, 'foley', 'each hold'); first = False
         if key in ('hand', 'far') and RNG.uniform() < .35:
-            add(e, scrape(), t0 - .05, .25, 0)
-        first = False
-    for t0 in np.arange(6.6, 9.3, 1.1):
+            add(e, scrape()*g, t0 - .05, .25, 0)
+    for t0 in np.arange(7.9, 9.8, 1.0):
         add(e, breath(.45), t0, .4, 0)
-    for t0 in np.arange(12.2, 15.0, .8):
+    for t0 in np.arange(12.8, 14.3, .7):
         add(e, breath(.35)*1.2, t0, .45, 0)
-    for t0 in np.arange(25.0, 27.5, .55):
+    for t0 in np.arange(25.3, 26.4, .5):
         add(e, breath(.3)*1.2, t0, .45, 0)
-    CUES.append(dict(time=6.4, end=27.5, name='climbing breaths', layer='foley', sync='climb'))
-    # 99% tension and the fall
-    t = 12.8; per = .85
-    while t < S.CRASH - .05:
-        add(e, heartbeat(), t, .9, 0, 'heartbeat' if t == 12.8 else None, 'foley', 'tension')
-        t += per; per = max(.42, per*.93)
-    add(e, grunt(.5, 150), S.STALL + .2, .5, 0, 'straining reach', 'foley', '"Come on..."')
-    add(e, crumble(), S.CRASH - .02, .9, .1, 'hold crumbles', 'foley', 'rock breaks')
-    add(e, grunt(.35, 230), S.CRASH + .05, .7, 0, 'shout', 'foley', '"NO!!"')
-    add(e, fall_whoosh(S.FALL_D), S.CRASH + .05, .8, 0, 'falling whoosh', 'foley', 'fall')
-    add(e, slam(), S.LAND, 1.0, 0, 'body hits the ledge', 'foley', 'impact')
-    add(e, boom(2.0), S.LAND, .9, 0, 'impact hit', 'foley', 'impact')
-    add(e, tinnitus(1.8), S.LAND + .05, .9, 0, 'ear ring', 'foley', 'shock')
+    # 99% and the fall
+    heartbeats(e, 13.6, S.CRASH, .8, .93, .40, 'heartbeat')
+    add(e, grunt(.5, 150), 14.6, .5, 0, 'straining reach', 'foley', 'Come on')
+    add(e, crumble(), S.CRASH - .02, .9, .1, 'hold crumbles', 'foley', 'flash shots')
+    add(e, grunt(.35, 230), 16.22, .7, 0, 'shout', 'foley', 'NO!!')
+    add(e, fall_whoosh(S.FALL_D - .05), S.CRASH + .05, .8, 0, 'falling whoosh', 'foley', 'fall')
+    add(e, slam(), S.LAND - .01, 1.0, 0, 'body hits the ledge', 'foley', 'impact (white flash)')
+    add(e, boom(.9), S.LAND - .01, .9, 0, 'impact hit', 'foley', 'impact')
     for t0 in S.LIGHTNING:
         add(e, thunder(), t0 + .05, .7, RNG.uniform(-.3, .3), 'thunder', 'ambience', 'lightning')
     for t0 in S.PINGS:
         add(e, notif(), t0, .55, .2, 'chat notification', 'foley', 'FRIENDS GROUP')
     # one more try
-    add(e, breath(1.0)*1.5, 23.45, .5, 0, 'deep breath', 'foley', 'he gets up')
-    add(e, grunt(.4, 130), 23.95, .45, 0, 'stands up', 'foley', '...no.')
-    add(e, riser(S.STALL2[0] - 24.9), 24.9, .35, 0, 'build riser', 'foley', 'One more try.')
-    add(e, whoosh(.35, 500, 7000), S.JUMP2 - .3, .5, 0, 'jump cut whoosh', 'foley', 'higher')
-    for t0 in S.CUT_FRIENDS:
-        add(e, whoosh(.3, 500, 7000), t0 - .25, .45, 0, 'cut whoosh', 'foley', 'cut to the camp')
-    t = S.STALL2[0] - .2; per = .5
-    while t < S.MANTLE[0] - .05:
-        add(e, heartbeat(), t, .9, 0, 'heartbeat (99%)' if per == .5 else None, 'foley', 'Please...')
-        t += per; per = max(.3, per*.85)
-    add(e, grunt(.5, 150), S.MANTLE[0], .6, 0, 'pull-up grunt', 'foley', 'pulls over the edge')
-    add(e, boom(2.2), S.MANTLE[0] + .3, .85, 0, 'summit hit', 'foley', '100%')
-    # summit
+    add(e, breath(1.0)*1.5, 23.65, .5, 0, 'deep breath', 'foley', 'he gets up')
+    add(e, grunt(.4, 130), 24.15, .45, 0, 'stands up', 'foley', 'One more try')
+    add(e, riser(S.STALL2[0] - 25.2), 25.2, .35, 0, 'build riser', 'foley', 'second climb')
+    heartbeats(e, S.STALL2[0] - .1, S.MANTLE[0], .5, .85, .30, 'heartbeat (99% again)')
+    add(e, grunt(.5, 150), S.MANTLE[0], .6, 0, 'pull-up grunt', 'foley', 'grabs the top (white flash)')
+    add(e, boom(2.2), S.MANTLE[0], .85, 0, 'summit hit', 'foley', '100%')
     add(e, slam()*.6, S.FLAG, .5, .15, 'flag planted', 'foley', 'flag')
     add(e, flag_flap(4.0), S.FLAG + .1, .4, .15, 'flag flapping', 'foley', 'flag')
     add(e, grunt(.6, 200), S.CHEER, .5, 0, 'victory shout', 'foley', 'arms up')
-    add(e, whoosh(1.4, 200, 3000), S.PULL[0], .5, 0, 'pull-back whoosh', 'foley', 'camera pulls back')
-    add(e, boom(1.6), S.ENDING[0], .45, 0, 'question hit', 'foley', S.ENDING[1])
+    add(e, whoosh(1.4, 200, 3000), S.PULL[0], .5, 0, 'pull-out whoosh', 'foley', 'pull_out')
     return e
 
 
 def build_ambience():
     a = bus()
     t = np.arange(N)/SR
-    st = np.array([S.storm(x) for x in t[::480]])
-    st = np.interp(t, t[::480], st)
+    act = np.array([S.act(x) for x in t[::480]])
+    st = np.interp(t, t[::480], np.array([S.storm(x) for x in act]))
     w = wind_bed(DUR, 1.)
     g = .35 + 1.2*st
     a[:, 0] += w*g; a[:, 1] += np.roll(w, 1999)*g
-    # campfire when the camp is on screen
-    for t0, t1 in ((1.5, 6.0), (S.CUT_FRIENDS[0], S.CUT_FRIENDS[1]), (6.35, 8.6)):
-        add(a, crackle(t1 - t0)*env(int((t1 - t0)*SR), .2, .3), t0, .5, -.2, 'campfire', 'ambience', 'camp')
+    for t0, t1 in ((S.HOOK_END, 3.55), (4.80, 7.60), (9.90, 11.10), (32.60, 34.30)):
+        add(a, crackle(t1 - t0)*env(int((t1 - t0)*SR), .02, .05), t0, .5, -.2, 'campfire', 'ambience', 'camp shots')
     gate = 1 - .7*((t > S.STALL2[0]) & (t < S.MANTLE[0])) - .5*((t > S.STALL) & (t < S.CRASH))
     a *= gate[:, None]
     return a
+
+
+def finish(x):
+    """Total silence after the impact, and a 2 s fade at the end."""
+    t = np.arange(len(x))/SR
+    s0, s1 = S.SILENCE
+    x[(t >= s0 + .05) & (t < s1)] = 0
+    tail = (t >= s0) & (t < s0 + .05)
+    x[tail] *= np.linspace(1, 0, tail.sum())[:, None]
+    f0 = DUR - 2.2
+    x *= np.clip(1 - (t - f0)/2.0, 0, 1)[:, None]
+    return x
 
 
 def lufs(path):
@@ -482,10 +490,10 @@ def main():
                     str(OUT/'mix.wav')], check=True)
     tmp.unlink()
     # 'no music' version: effects + ambience only, for pairing with a platform sound (TikTok / Shorts)
-    nm = stems[1] + stems[2]
+    nm = finish(stems[1] + stems[2])
     wavfile.write(tmp, SR, nm.astype(np.float32))
     subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(tmp), '-af',
-                    'loudnorm=I=-18:TP=-2:LRA=11,alimiter=limit=0.72:level=disabled', '-ar', str(SR),
+                    'loudnorm=I=-17:TP=-2:LRA=11,alimiter=limit=0.72:level=disabled,volume=enable=\'between(t,%.3f,%.3f)\':volume=0' % (S.SILENCE[0] + .05, S.SILENCE[1]), '-ar', str(SR),
                     '-c:a', 'pcm_f32le', str(OUT/'mix_nomusic.wav')], check=True)
     tmp.unlink()
     meas = lufs(OUT/'mix.wav')

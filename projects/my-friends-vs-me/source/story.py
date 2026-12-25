@@ -1,63 +1,64 @@
 """Authored timeline for "My Friends vs Me: They Laughed First" (VERSUS comeback series, 9:16, 60 fps).
 
-One cinematic world: a campfire at the foot of a tall cliff, the summit far above.
-The camera travels: whip-tilts from the summit to the camp, climbs with the hero,
-falls with him, and finally pulls back from the summit to the tiny campfire.
+v2, cinematic edit: a cold open on the 99% moment, then hard cuts every 1-2.5 s that change
+shot size and angle (wide -> close-up reaction -> extreme angle), every shot moving.
 
-  THEY LAUGHED.   the hero points at the summit; his two friends at the fire laugh.
-  THE CLIMB.      he climbs hand over hand into the night; cut to the friends on their phones laughing.
-  99%...          storm; the edge is one reach away (99%) ... the hold breaks; he falls onto a ledge.
-  ROCK BOTTOM.    lightning; he lies on the ledge; his phone: "lol come back down".
-  ONE MORE TRY.   he gets up, climbs again through the clearing storm; a last trembling reach ... pulls up.
-  I LAUGHED LAST. sunrise on the summit; he plants a flag; the camera pulls back to the friends looking up.
+Two clocks.  Edit time t is the film.  Action time a = act(t) is the story world: it equals t
+except in the cold open, which replays the 99% moment of the first attempt.
+
+  hook            CU: the hand on the summit edge, 99% ... the rock gives way.  "3 HOURS EARLIER"
+  THEY LAUGHED.   camp wide; "I'm climbing that."; whip-tilt up the cliff; friends laugh; "Watch me."
+  THE CLIMB.      low follow; cut to the friends laughing at their phones while his gauge rises; crane wide
+  99%...          storm; CU hand at the edge; the hold breaks (two 6-frame flash shots); fall; impact;
+                  1.6 s of total silence pushing in on him
+  ROCK BOTTOM.    desaturated; phone lights up "lol come back down"; extreme wide in the rain; "...no."
+  ONE MORE TRY.   gets up (low angle); climbs; dawn crane; CU hand at the edge again: "Please..."
+  I LAUGHED LAST. colour returns on the cut: sunrise summit, flag, cheer; friends look up; pull-out; fade.
 """
 import math
 
 from drawing import clamp, mix
-from rig import A, R, skeleton, smooth, ANKLE, SOLE, DEFAULTS
+from rig import A, R, H, skeleton, smooth, ANKLE, SOLE, DEFAULTS
 
-FPS, DURATION = 60, 36.0
+FPS, DURATION = 60, 38.0
 ACTORS = ('friend1', 'friend2', 'me')
 
-SEGMENTS = [  # (start, end, name, header)
-    (0.00, 6.00, 'c1', 'THEY LAUGHED.'),
-    (6.35, 11.60, 'c2', 'THE CLIMB.'),
-    (11.95, 17.60, 'c3', '99%...'),
-    (17.95, 23.00, 'c4', 'ROCK BOTTOM.'),
-    (23.35, 28.80, 'c5', 'ONE MORE TRY.'),
-    (29.15, DURATION, 'c6', 'I LAUGHED LAST.'),
+HOOK_END = 1.80
+HOOK_A0 = 14.30          # cold open: a = HOOK_A0 + t
+
+
+def act(t):
+    return HOOK_A0 + t if t < HOOK_END else t
+
+
+SEGMENTS = [  # action time (start, end, name, header)
+    (HOOK_END, 7.60, 'c1', 'THEY LAUGHED.'),
+    (7.60, 12.60, 'c2', 'THE CLIMB.'),
+    (12.60, 18.60, 'c3', '99%...'),
+    (18.60, 23.60, 'c4', 'ROCK BOTTOM.'),
+    (23.60, 28.90, 'c5', 'ONE MORE TRY.'),
+    (28.90, DURATION, 'c6', 'I LAUGHED LAST.'),
 ]
-CARDS = [(s1, n0, None) for (_, s1, _, _), (n0, _, _, _) in zip(SEGMENTS, SEGMENTS[1:])]
+CARDS = []
 
 
-def segment(t):
+def segment(a):
     for s in SEGMENTS:
-        if s[0] <= t < s[1]:
+        if s[0] <= a < s[1]:
             return s
-    for c0, c1, _ in CARDS:
-        if c0 <= t < c1:
-            if t >= c1 - .10:
-                return [s for s in SEGMENTS if s[0] >= c1 - 1e-6][0]
-            return [s for s in SEGMENTS if s[1] <= c0 + 1e-6][-1]
-    return SEGMENTS[-1]
+    return SEGMENTS[0] if a < HOOK_END else SEGMENTS[-1]
 
 
 def card(t):
-    for c in CARDS:
-        if c[0] <= t < c[1]:
-            return c
     return None
 
 
-def seg_name(t):
-    return segment(t)[2]
+def seg_name(a):
+    return segment(a)[2]
 
 
-def ct(t):
-    """Clamp t into its segment (time freezes under a cut)."""
-    s0, s1, _, _ = segment(t)
-    return clamp(t, s0, s1 - 1e-4)
-
+def ct(a):
+    return a
 
 # --------------------------------------------------------- world
 WALL = 300.0
@@ -84,69 +85,77 @@ def ledge_x1():
     return wall_x(LEDGE_Y) + 330
 
 
-# --------------------------------------------------------- key moments
-WHIP = (1.00, 1.60)
-POINT = (1.90, 4.60)
-CUT_FRIENDS = (9.40, 10.90)
-STALL = 15.00
+
+# --------------------------------------------------------- key moments (action time)
+POINT = (2.05, 3.45)
+LAUGH = {'friend1': 4.85, 'friend2': 5.55}
+TURN = 7.00
+CLIMB0 = 7.60
+FRIENDS2 = (9.90, 11.10)
+STALL = 14.40
 CRASH = 16.00
-FALL_D = .90
+FALL_D = 1.00
 LAND = CRASH + FALL_D
-LIGHTNING = [13.10, CRASH + .05, 19.00, 21.40]
-PINGS = [19.50, 20.50]
-GETUP = (23.35, 24.60)
-STALL2 = (27.55, 28.20)
-JUMP2 = 26.25
-MANTLE = (28.20, 28.80)
-FLAG = 29.70
-CHEER = 30.40
-PULL = (31.40, 34.00)
+SILENCE = (LAND, 18.60)
+LIGHTNING = [13.30, 20.20, 22.70]
+PINGS = [19.00, 19.90]
+GETUP = (23.60, 24.70)
+CLIMB2 = 25.20
+JUMP2 = 26.50
+STALL2 = (27.70, 28.90)
+MANTLE = (28.90, 29.40)
+STANDUP = (29.40, 29.90)
+FLAG = 30.40
+CHEER = 31.10
+LOOKUP = {'friend1': 32.75, 'friend2': 33.20}
+STANDF = 33.50
+PULL = (34.30, 36.40)
+FADE = (36.00, 36.50)
+ENDING = (36.45, 'Who laughed at YOUR dream?')
 
 H_STALL = round(.992*H_TOP, 1)
+H_LEDGE = -(LEDGE_Y - STAND) - STAND
 
 
-def climb_h(t):
-    n = seg_name(t); t = ct(t)
+def climb_h(a):
+    n = seg_name(a)
     if n == 'c2':
-        if t < CUT_FRIENDS[0]:
-            return 160*(t - 6.35)
-        return 1250 + 150*(t - CUT_FRIENDS[1])
+        if a < FRIENDS2[0]:
+            return 160*(a - CLIMB0)
+        if a < FRIENDS2[1]:
+            q = (a - FRIENDS2[0])/(FRIENDS2[1] - FRIENDS2[0])
+            return 368 + (1500 - 368)*smooth(q)
+        return 1500 + 220*(a - FRIENDS2[1])
     if n == 'c3':
-        if t < STALL:
-            q = (t - 11.95)/(STALL - 11.95)
+        if a < STALL:
+            q = (a - 12.60)/(STALL - 12.60)
             return 3150 + (H_STALL - 3150)*(1 - (1 - q)**2)
         return H_STALL
     if n == 'c5':
-        h0 = -(LEDGE_Y - STAND) - STAND
-        if t < 24.9:
-            return h0
-        if t < JUMP2:
-            return h0 + 210*(t - 24.9)
-        if t < STALL2[0]:
-            q = (t - JUMP2)/(STALL2[0] - JUMP2)
-            return 3130 + (H_STALL - 3130)*(1 - (1 - q)**1.6)
-        if t < MANTLE[0]:
-            return H_STALL
-        return H_STALL + 140*smooth((t - MANTLE[0])/.45)
+        if a < CLIMB2:
+            return H_LEDGE
+        if a < JUMP2:
+            return H_LEDGE + 230*(a - CLIMB2)
+        if a < STALL2[0]:
+            q = (a - JUMP2)/(STALL2[0] - JUMP2)
+            return 3050 + (H_STALL - 3050)*(1 - (1 - q)**1.6)
+        return H_STALL
+    if n == 'c6' and a < STANDUP[0]:
+        return H_STALL + 140*smooth((a - MANTLE[0])/.45)
     return 0.
 
 
-def percent(t):
-    n = seg_name(t)
+def percent(a):
+    n = seg_name(a)
     if n == 'c1':
         return 0
-    if n == 'c3' and t >= CRASH:
-        q = smooth((t - CRASH)/FALL_D)
-        return round(mix(99, 74, q))
-    if n == 'c4':
-        return 74
-    if n == 'c5' and t < 24.9:
+    if n == 'c3' and a >= CRASH:
+        return round(mix(99, 74, smooth((a - CRASH)/FALL_D)))
+    if n == 'c4' or (n == 'c5' and a < CLIMB2):
         return 74
     if n == 'c6':
         return 100
-    if n == 'c5' and t >= MANTLE[0] + .25:
-        return 100
-    return min(99, round(climb_h(t)/H_TOP*100))
+    return min(99, round(climb_h(a)/H_TOP*100))
 
 
 # --------------------------------------------------------- poses
@@ -307,209 +316,338 @@ def summit_stand(t, f=1):
     return p
 
 
-def me_pose(t):
-    n = seg_name(t); t = ct(t)
+
+
+def hop(p, a, t0, d=.42, hgt=34.):
+    q = clamp((a - t0)/d)
+    if not 0 < q < 1:
+        return p
+    dy = -hgt*math.sin(math.pi*q)
+    p['hip'] = (p['hip'][0], p['hip'][1] + dy)
+    p['foot'] = (p['foot'][0], p['foot'][1] + dy)
+    p['farfoot'] = (p['farfoot'][0], p['farfoot'][1] + dy)
+    return p
+
+
+def relative_hands(p):
+    """Same pose with both hands re-expressed relative to their shoulders (reach-safe to blend)."""
+    s = skeleton(p, 0.)
+    f = p['facing']
+    p = dict(p)
+    p['hand'] = R((s['hand'][0] - s['shoulder'][0])*f, s['hand'][1] - s['shoulder'][1])
+    p['far'] = R((s['farhand'][0] - s['farshoulder'][0])*f, s['farhand'][1] - s['farshoulder'][1])
+    return p
+
+
+def me_pose(a):
+    n = seg_name(a)
     if n == 'c1':
-        f = -1 if t < 5.2 else 1
-        p = stand_at(ME_BASE_X, 0, f, t)
-        if POINT[0] <= t < POINT[1] + .3:
-            q = smooth((t - POINT[0])/.25)*(1 - smooth((t - POINT[1])/.3))
+        f = -1 if a < TURN else 1
+        p = stand_at(ME_BASE_X, 0, f, a)
+        if POINT[0] <= a < POINT[1] + .3:
+            q = smooth((a - POINT[0])/.25)*(1 - smooth((a - POINT[1])/.3))
             p['hand'] = (R(8, 100), R(30, -100), q)
             p['head'] = 4 - 34*q
-        if t >= 5.2:
-            p['head'] = -28
+        elif LAUGH['friend1'] <= a < TURN:
+            p['head'] = 4 + 20*smooth((a - LAUGH['friend1'])/.5)       # the laugh lands; head drops
+            q = smooth((a - 6.2)/.3)
+            p['hand'] = (R(8, 100), R(14, 92), q)                         # fist
+        if a >= TURN:
+            p['head'] = -30*smooth((a - TURN)/.3)
         return p
     if n == 'c2':
-        return climb(climb_h(t), t)
+        return climb(climb_h(a), a)
     if n == 'c3':
-        if t < STALL:
-            return climb(climb_h(t), t)
-        if t < CRASH:
-            return climb(H_STALL, t, tremble=1., reach_top=True)
+        if a < STALL:
+            return climb(climb_h(a), a)
+        if a < CRASH:
+            return climb(H_STALL, a, tremble=1., reach_top=True)
         start = climb(H_STALL, CRASH, reach_top=True)
-        if t < LAND:
-            return falling(t, start)
-        return lying(t)
+        if a < LAND:
+            return falling(a, start)
+        return lying(a)
     if n == 'c4':
-        return lying(t, lift=smooth((t - 21.5)/.5)*(1 - smooth((t - 22.6)/.4)))
+        return lying(a, lift=smooth((a - 22.9)/.5))
     if n == 'c5':
-        if t < 23.9:
-            return blend(kneel(t), kneel(t), 0) if t < 23.6 else kneel(t)
-        if t < 24.5:
-            st = stand_at(climb_x(LEDGE_Y - STAND), LEDGE_Y, 1, t); st['head'] = -10
-            return blend(kneel(t), st, smooth((t - 23.9)/.6))
-        if t < 24.9:
-            st = stand_at(climb_x(LEDGE_Y - STAND), LEDGE_Y, 1, t); st['head'] = -10
-            return blend(st, climb(climb_h(t), t), smooth((t - 24.5)/.4))
-        if t < STALL2[0]:
-            return climb(climb_h(t), t)
-        if t < MANTLE[0]:
-            return climb(H_STALL, t, tremble=1.3, reach_top=True)
-        return climb(climb_h(t), t)
+        st = stand_at(climb_x(LEDGE_Y - STAND), LEDGE_Y, 1, a)
+        st['head'] = -30
+        if a < 24.05:
+            return blend(lying(a, lift=1), kneel(a), smooth((a - GETUP[0])/.4))
+        if a < GETUP[1]:
+            return blend(kneel(a), st, smooth((a - 24.05)/.6))
+        if a < CLIMB2:
+            return st
+        if a < STALL2[0]:
+            return climb(climb_h(a), a)
+        return climb(H_STALL, a, tremble=1.4, reach_top=True)
     # c6
-    p = summit_stand(t)
-    if t < FLAG + .4:
-        q = smooth((t - (FLAG - .5))/.35)
+    if a < STANDUP[0]:
+        return climb(climb_h(a), a, reach_top=a < MANTLE[0] + .1)
+    if a < STANDUP[1]:
+        return blend(relative_hands(climb(climb_h(STANDUP[0] - 1e-3), STANDUP[0])), summit_stand(a),
+                     smooth((a - STANDUP[0])/.5))
+    p = summit_stand(a)
+    if a < FLAG + .4:
+        q = smooth((a - (FLAG - .5))/.35)
         p['hand'] = (R(8, 100), R(50, 20), q)
         p['head'] = 4 + 14*q
-    elif t < CHEER:
+    elif a < CHEER:
         p['hand'] = R(50, 20)
     else:
-        q = smooth((t - CHEER)/.25)
-        w = math.sin(t*6)
+        q = smooth((a - CHEER)/.25)
+        w = math.sin(a*6)
         p['hand'] = (R(50, 20), R(22, -100 + 3*w), q)
         p['far'] = (R(-6, 100), R(-14, -100 - 3*w), q)
         p['head'] = -26*q
         p['torso'] = -90 - 4*q
+        hop(p, a, CHEER + .1)
     return p
 
 
-def friend_pose(actor, t):
-    n = seg_name(t); t = ct(t)
+def friend_pose(actor, a):
+    n = seg_name(a)
     x = FRIEND_X[actor]
     if n == 'c1':
+        look = .7*smooth((a - 2.3)/.3)*(1 - smooth((a - 3.6)/.3))
         if actor == 'friend1':
-            return seated(x, t, laugh=t > 2.75, point=t > 2.75)
-        return seated(x, t, laugh=t > 3.65)
+            return seated(x, a, laugh=a > LAUGH[actor], point=a > LAUGH[actor], look_up=look)
+        return seated(x, a, laugh=a > LAUGH[actor], look_up=look)
     if n == 'c2':
-        ph = (actor == 'friend1' and t > 9.45) or (actor == 'friend2' and t < 9.85)
-        return seated(x, t, phone=ph, laugh=not ph)
+        return seated(x, a, phone=True, laugh=a > FRIENDS2[0] + (.25 if actor == 'friend2' else 0))
     if n == 'c6':
-        look = smooth((t - 32.6 - (actor == 'friend2')*.5)/.5)
-        return seated(x, t, phone=look < .5, look_up=look)
-    return seated(x, t, phone=True)
+        look = smooth((a - LOOKUP[actor])/.4)
+        p = seated(x, a, phone=look < .5, look_up=look)
+        if actor == 'friend2' and a > STANDF:
+            st = stand_at(x + 20, 0, 1, a)
+            st['head'] = -46
+            st['hand'] = H(18, -30); st['far'] = H(-16, -30)
+            p = blend(p, st, smooth((a - STANDF)/.45))
+        return p
+    return seated(x, a, phone=True)
 
 
-def pose(actor, t):
-    return me_pose(t) if actor == 'me' else friend_pose(actor, t)
+def has_phone(actor, a):
+    n = seg_name(a)
+    if n in ('c2', 'c3', 'c4', 'c5'):
+        return True
+    if n == 'c6':
+        return a < LOOKUP[actor] + .2
+    return False
 
 
-def body(actor, t):
-    return skeleton(pose(actor, t), t)
+def pose(actor, a):
+    return me_pose(a) if actor == 'me' else friend_pose(actor, a)
 
 
-# --------------------------------------------------------- camera: world point shown at stage (270, 520), zoom
+def body(actor, a):
+    return skeleton(pose(actor, a), a)
+
+
+# --------------------------------------------------------- camera (edit time)
+# camera(t) -> (cx, cy, z, roll): world point (cx, cy) lands on stage (270, 520) at zoom z, frame rolled
+SHOTS = [  # (start, end, name, size)
+    (0.00, 1.80, 'hook_edge', 'CU'),
+    (1.80, 3.55, 'camp_wide', 'wide'),
+    (3.55, 4.80, 'whip_up', 'whip'),
+    (4.80, 6.60, 'friends_laugh', 'MCU'),
+    (6.60, 7.60, 'hero_cu', 'CU low'),
+    (7.60, 9.90, 'climb_follow', 'medium low'),
+    (9.90, 11.10, 'friends_phone', 'CU'),
+    (11.10, 12.60, 'crane_wide', 'extreme wide'),
+    (12.60, 14.40, 'storm_low', 'medium low, dutch'),
+    (14.40, 16.00, 'edge_cu', 'CU push'),
+    (16.00, 16.10, 'flash_hold', 'ECU flash'),
+    (16.10, 16.20, 'flash_face', 'ECU flash'),
+    (16.20, 17.00, 'fall', 'wide follow'),
+    (17.00, 18.60, 'silence_cu', 'CU push (silence)'),
+    (18.60, 21.00, 'phone_side', 'medium'),
+    (21.00, 23.60, 'ledge_wide', 'extreme wide'),
+    (23.60, 25.20, 'getup_low', 'CU low'),
+    (25.20, 26.50, 'climb2_follow', 'medium'),
+    (26.50, 27.70, 'dawn_crane', 'extreme wide'),
+    (27.70, 28.90, 'edge_cu2', 'CU push'),
+    (28.90, 31.00, 'summit_wide', 'wide'),
+    (31.00, 32.60, 'cheer_low', 'CU low'),
+    (32.60, 34.30, 'friends_up', 'MCU'),
+    (34.30, DURATION, 'pull_out', 'pull-out'),
+]
+
+
+def shot(t):
+    for i, s in enumerate(SHOTS):
+        if s[0] <= t < s[1]:
+            return i, s
+    return len(SHOTS) - 1, SHOTS[-1]
+
+
+def eo(q):
+    q = clamp(q)
+    return 1 - (1 - q)**2
+
+
 def lerp_cam(a, b, q):
     return tuple(mix(x, y, q) for x, y in zip(a, b))
 
 
-BASE_CAM = (20.0, -190.0, .58)
-SUMMIT_CAM = (wall_x(TOP_Y) + 40, TOP_Y - 120, .52)
 WIDE_CAM = (150.0, -1778.0, .135)
+Y_STALL = -STAND - H_STALL
+EDGE = (climb_x(Y_STALL) + 10, TOP_Y + 40)
 
 
-def follow(h, t, zoom=.62, dy=-30):
-    Y = -STAND - h
-    return (climb_x(Y) - 30, Y + dy, zoom)
+def hero_y(a):
+    return -STAND - climb_h(a)
 
 
 def camera(t):
-    n = seg_name(t); t = ct(t)
-    if n == 'c1':
-        if t < WHIP[0]:
-            c = SUMMIT_CAM
-            return (c[0], c[1] + 30*t, c[2])
-        if t < WHIP[1]:
-            q = (t - WHIP[0])/(WHIP[1] - WHIP[0])
-            q = q*q*(3 - 2*q)
-            return lerp_cam((SUMMIT_CAM[0], SUMMIT_CAM[1] + 30, SUMMIT_CAM[2]), BASE_CAM, q)
-        q = smooth((t - WHIP[1])/4.4)
-        return lerp_cam(BASE_CAM, (60.0, -200.0, .64), q)
-    if n == 'c2':
-        if CUT_FRIENDS[0] <= t < CUT_FRIENDS[1]:
-            q = (t - CUT_FRIENDS[0])/1.5
-            return (-110 + 20*q, -150, .95 + .06*q)
-        return follow(climb_h(t), t, .60 + .02*math.sin(t*.7))
-    if n == 'c3':
-        if t < CRASH:
-            q = smooth((t - 11.95)/3.0)
-            return follow(climb_h(t), t, mix(.6, .74, q), -60)
-        # fall: lagging follow
-        lie = lying(t)['hip']
-        st = follow(H_STALL, t, .74, -60)
-        q = smooth(clamp((t - CRASH - .08)/(FALL_D + .15)))
-        end = (lie[0] + 40, lie[1] - 90, .66)
-        return lerp_cam(st, end, q)
-    if n == 'c4':
-        lie = lying(t)['hip']
-        q = smooth((t - 17.95)/5.0)
-        return (lie[0] + 40, lie[1] - 90 + 20*q, .66 + .1*q)
-    if n == 'c5':
-        lie = lying(t)['hip']
-        led = (lie[0] + 60, lie[1] - 120, .70)
-        if t < 24.5:
-            return led
-        f = follow(climb_h(t), t, .62, -40)
-        if t < 25.2:
-            return lerp_cam(led, f, smooth((t - 24.5)/.7))
-        if t >= STALL2[0]:
-            q = smooth((t - STALL2[0])/.6)
-            return (f[0] + 20*q, f[1] - 30*q, mix(.62, .80, q))
-        return f
-    # c6
-    hero = (wall_x(TOP_Y) + 110, TOP_Y - 150, .66)
-    if t < PULL[0]:
-        q = smooth((t - 29.15)/2.2)
-        return (hero[0], hero[1] + 10*q, hero[2] - .06*q)
-    q = smooth((t - PULL[0])/(PULL[1] - PULL[0]))
-    z = 1/mix(1/.60, 1/WIDE_CAM[2], q)
-    return (mix(hero[0], WIDE_CAM[0], q), mix(hero[1], WIDE_CAM[1], q), z)
+    i, (t0, t1, name, _) = shot(t)
+    q = (t - t0)/(t1 - t0)
+    a = act(t)
+    if name == 'hook_edge':
+        return (EDGE[0], EDGE[1], 2.0 + .45*eo(q), -3.)
+    if name == 'camp_wide':
+        return (mix(30, 60, q), -215, mix(.60, .67, eo(q)), 0.)
+    if name == 'whip_up':
+        w = smooth(clamp((t - t0)/.30))
+        top = (wall_x(TOP_Y) + 70, TOP_Y - 60 - 40*max(0, t - t0 - .3), .44 + .03*max(0, t - t0 - .3))
+        z = 1/mix(1/.67, 1/top[2], w)
+        return (mix(60, top[0], w), mix(-215, top[1], w), z, 0.)
+    if name == 'friends_laugh':
+        return (mix(-140, -115, q), -150, mix(1.15, 1.30, eo(q)), 2.5)
+    if name == 'hero_cu':
+        hx, hy = body('me', a)['head']
+        return (hx - 15, hy + 75, mix(1.75, 1.95, eo(q)), -3.)
+    if name == 'climb_follow':
+        Y = hero_y(a)
+        return (climb_x(Y) - 10, Y + 40, mix(.95, 1.05, eo(q)), 1.5)
+    if name == 'friends_phone':
+        return (mix(-95, -110, q), -105, mix(1.60, 1.75, eo(q)), -2.5)
+    if name == 'crane_wide':
+        return (210, -1830 - 160*eo(q), mix(.24, .26, q), 0.)
+    if name == 'storm_low':
+        Y = hero_y(a)
+        return (climb_x(Y) - 20, Y + 120, mix(.80, .92, eo(q)), -3.5)
+    if name in ('edge_cu', 'edge_cu2'):
+        return (EDGE[0], EDGE[1], mix(1.75, 2.6, eo(q)), 3. if name == 'edge_cu' else -3.)
+    if name == 'flash_hold':
+        return (EDGE[0] + 20, TOP_Y + 15, 3.4, 4.)
+    if name == 'flash_face':
+        hx, hy = body('me', a)['head']
+        return (hx, hy + 20, 3.0, -4.)
+    if name == 'fall':
+        lie = lying(a)['hip']
+        st = (climb_x(Y_STALL) - 30, Y_STALL + 20, .55)
+        end = (lie[0] + 40, lie[1] - 90, .62)
+        return (*lerp_cam(st, end, smooth(clamp((t - t0 + .05)/(t1 - t0 + .1)))), mix(-3, 0, q))
+    if name == 'silence_cu':
+        hx, hy = body('me', a)['head']
+        return (hx - 30, hy + 30, mix(1.15, 1.75, eo(q)), 0.)
+    if name == 'phone_side':
+        return (LIE_X + mix(0, 40, q), LEDGE_Y - 70, mix(.85, .92, eo(q)), 0.)
+    if name == 'ledge_wide':
+        return (mix(330, 350, q), mix(-2700, -2680, q), mix(.30, .36, eo(q)), 0.)
+    if name == 'getup_low':
+        return (LIE_X + 50, LEDGE_Y - 70, mix(1.10, 1.25, eo(q)), 3.)
+    if name == 'climb2_follow':
+        Y = hero_y(a)
+        return (climb_x(Y) - 10, Y + 30, mix(.78, .86, eo(q)), -2.)
+    if name == 'dawn_crane':
+        Y = hero_y(a)
+        return (230, Y + 260 - 120*eo(q), mix(.32, .34, q), 0.)
+    hero = (wall_x(TOP_Y) + 110, TOP_Y - 150)
+    if name == 'summit_wide':
+        return (hero[0], hero[1] + 10, mix(.60, .68, eo(q)), 0.)
+    if name == 'cheer_low':
+        hx, hy = body('me', min(a, CHEER - .01))['head']
+        return (hx - 25, hy + 115, mix(1.20, 1.38, eo(q)), 3.)
+    if name == 'friends_up':
+        return (mix(-120, -105, q), -150, mix(1.00, 1.16, eo(q)), -2.)
+    # pull_out
+    qq = smooth((t - PULL[0])/(PULL[1] - PULL[0]))
+    z = 1/mix(1/.62, 1/WIDE_CAM[2], qq)
+    return (mix(hero[0], WIDE_CAM[0], qq), mix(hero[1], WIDE_CAM[1], qq), z, 0.)
 
 
 def whip_speed(t):
-    """Camera speed in stage px per frame, for speed lines."""
-    a = camera(t); b = camera(t + 1/60)
+    """Camera speed in stage px per frame inside one shot (0 across a cut), for speed lines and blur."""
+    dt = 1/60
+    if shot(t)[0] != shot(t + dt)[0]:
+        return 0.
+    a = camera(t); b = camera(t + dt)
     return math.hypot((b[0] - a[0])*b[2], (b[1] - a[1])*b[2])
 
 
-# --------------------------------------------------------- moods
-def storm(t):
-    n = seg_name(t)
+# --------------------------------------------------------- moods (action time) and grade (edit time)
+def storm(a):
+    n = seg_name(a)
     if n == 'c3':
-        return smooth((ct(t) - 11.95)/2.0)
+        return smooth((a - 12.60)/1.2)
     if n == 'c4':
         return 1.
     if n == 'c5':
-        return 1 - smooth((ct(t) - 24.6)/3.2)
+        return 1 - smooth((a - CLIMB2)/2.5)
     return 0.
 
 
-def dawn(t):
-    n = seg_name(t)
+def dawn(a):
+    n = seg_name(a)
     if n == 'c5':
-        return .55*smooth((ct(t) - 25.0)/3.5)
+        return .5*smooth((a - 25.6)/2.4)
     if n == 'c6':
-        return .55 + .45*smooth((ct(t) - 29.15)/1.5)
+        return 1.
     return 0.
 
 
-def tension(t):
-    n = seg_name(t); t = ct(t)
+def tension(a):
+    n = seg_name(a)
     if n == 'c3':
-        return smooth((t - 13.8)/1.0)*(1 - smooth((t - CRASH - .3)/.4))
+        return smooth((a - 14.0)/.5)*(1 - smooth((a - CRASH - .3)/.4))
     if n == 'c5':
-        return smooth((t - STALL2[0] + .3)/.3)*(1 - smooth((t - MANTLE[0])/.2))
+        return smooth((a - STALL2[0] + .2)/.3)
     return 0.
 
 
-SPEECH = [  # (start, end, speaker, text, colour key)
-    (1.90, 5.85, 'me', "I'm climbing that.", 'me'),
-    (2.80, 5.85, 'friend1', 'You? HAHA!', 'friend1'),
-    (3.70, 5.85, 'friend2', "You'll quit in 5 minutes.", 'friend2'),
-    (7.00, 9.30, 'me', 'Step by step.', 'me'),
-    (9.55, 10.85, 'friend1', "He's still going? lol", 'friend1'),
-    (9.95, 10.85, 'friend2', 'HAHAHA!', 'friend2'),
-    (12.40, STALL, 'me', 'Almost there...', 'me'),
-    (STALL + .1, CRASH, 'me', 'Come on...', 'me'),
-    (CRASH + .05, 17.50, 'me', 'NO!!', 'red'),
-    (21.60, 22.90, 'me', "Maybe they're right...", 'grey'),
-    (23.60, 24.55, 'me', '...no.', 'me'),
-    (24.70, 27.40, 'me', 'One more try.', 'me'),
-    (STALL2[0] + .05, MANTLE[0], 'me', 'Please...', 'me'),
-    (30.50, 33.30, 'me', 'I made it.', 'me'),
-    (33.00, DURATION, 'friend1', '...wait.', 'friend1'),
-    (33.60, DURATION, 'friend2', 'He did it?!', 'friend2'),
+def grade(t):
+    """(saturation, brightness) of the picture under the text."""
+    if t < HOOK_END:
+        return .80, .86
+    if t < 12.60:
+        return 1.12, 1.0
+    if t < LAND:
+        q = smooth((t - 12.60)/.8)
+        return mix(1.12, .78, q), mix(1.0, .82, q)
+    if t < 28.90:
+        q = smooth((t - CLIMB2)/2.8)
+        return mix(.42, .62, q), mix(.64, .76, q)
+    b = 1 - smooth((t - FADE[0])/(FADE[1] - FADE[0]))
+    return 1.12, b
+
+
+# --------------------------------------------------------- text (edit time)
+CAPTIONS = [  # (start, end, text): '|' forces a new 1-3 word group
+    (0.25, 1.55, 'Come on'),
+    (2.05, 3.30, "I'm climbing|that"),
+    (4.85, 5.50, 'You? HAHA!'),
+    (5.55, 6.55, "You'll quit|in 5 minutes"),
+    (6.85, 7.50, 'Watch me'),
+    (7.85, 9.40, 'Step by step'),
+    (10.00, 11.00, "He's still|going? lol"),
+    (12.85, 14.10, 'Almost there'),
+    (14.60, 15.90, 'Come on'),
+    (16.22, 16.95, 'NO!!'),
+    (21.20, 22.45, "Maybe|they're right"),
+    (23.00, 23.55, 'No'),
+    (24.30, 25.10, 'One more try'),
+    (27.85, 28.80, 'Please'),
+    (31.30, 32.50, 'I made it'),
+    (32.75, 33.35, 'Wait'),
+    (33.45, 34.20, 'He did it?!'),
 ]
-CHATS = [(19.50, 'lol come back down'), (20.50, 'told you. HAHA')]
-HOOK = (0.30, 3.20, 'My Friends vs Me')
-ENDING = (34.30, 'Who laughed at YOUR dream?')
+LABELS = [  # (start, end, text, kind) one at a time; kind: yellow = time, blue = information, red = danger
+    (0.15, 1.65, '99%', 'red'),
+    (1.84, 3.30, '3 HOURS EARLIER', 'yellow'),
+    (3.90, 4.75, 'SUMMIT  3,600 m', 'blue'),
+    (14.50, 15.95, '99%', 'red'),
+    (27.75, 28.85, '99%', 'red'),
+]
+CARD_HITS = [s[0] for s in SEGMENTS]
+CHATS = [(PINGS[0], 'lol come back down'), (PINGS[1], 'told you. HAHA')]

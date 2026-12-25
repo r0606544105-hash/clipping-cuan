@@ -1,393 +1,365 @@
 {
  "timeline": "source/story.py",
  "sample_rate": 48000,
- "duration": 36.0,
+ "duration": 38.0,
  "voice_over": false,
  "cues": [
   {
    "time": 0.0,
-   "end": 6.4,
+   "end": 0.5,
+   "name": "heartbeat (cold open)",
+   "layer": "foley",
+   "sync": "tension"
+  },
+  {
+   "time": 0.3,
+   "end": 0.75,
+   "name": "straining reach",
+   "layer": "foley",
+   "sync": "Come on"
+  },
+  {
+   "time": 1.62,
+   "end": 2.12,
+   "name": "rock gives way",
+   "layer": "foley",
+   "sync": "hook cliffhanger"
+  },
+  {
+   "time": 1.66,
+   "end": 1.91,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "3 HOURS EARLIER (cream flash)"
+  },
+  {
+   "time": 1.8,
+   "end": 8.0,
    "name": "pad (c1)",
    "layer": "music",
    "sync": "c1"
   },
   {
-   "time": 0.05,
-   "end": 1.45,
-   "name": "opening hit",
+   "time": 1.8,
+   "end": 2.8,
+   "name": "cut hit",
    "layer": "foley",
-   "sync": "THEY LAUGHED."
+   "sync": "camp"
   },
   {
-   "time": 1.0,
-   "end": 1.6,
-   "name": "whip pan down",
+   "time": 1.8,
+   "end": 2.9,
+   "name": "chapter hit",
    "layer": "foley",
-   "sync": "summit -> camp"
+   "sync": "chapter header"
   },
   {
-   "time": 1.5,
-   "end": 6.0,
+   "time": 1.8,
+   "end": 3.55,
    "name": "campfire",
    "layer": "ambience",
-   "sync": "camp"
+   "sync": "camp shots"
   },
   {
-   "time": 1.58,
-   "end": 2.58,
-   "name": "whip landing",
+   "time": 3.52,
+   "end": 3.97,
+   "name": "whip-tilt up the cliff",
    "layer": "foley",
-   "sync": "camp"
+   "sync": "whip_up"
   },
   {
-   "time": 2.8,
-   "end": 4.4,
+   "time": 3.85,
+   "end": 5.25,
+   "name": "summit reveal",
+   "layer": "foley",
+   "sync": "SUMMIT 3,600 m"
+  },
+  {
+   "time": 4.8,
+   "end": 7.6,
+   "name": "campfire",
+   "layer": "ambience",
+   "sync": "camp shots"
+  },
+  {
+   "time": 4.85,
+   "end": 6.45,
    "name": "friend laughs",
    "layer": "foley",
-   "sync": "\"You? HAHA!\""
+   "sync": "You? HAHA!"
   },
   {
-   "time": 3.7,
-   "end": 5.1,
+   "time": 5.55,
+   "end": 6.75,
    "name": "friend laughs",
    "layer": "foley",
-   "sync": "\"You'll quit in 5 minutes.\""
+   "sync": "You'll quit"
   },
   {
-   "time": 5.75,
-   "end": 6.15,
-   "name": "cut whoosh",
+   "time": 6.9,
+   "end": 7.4,
+   "name": "breath in",
    "layer": "foley",
-   "sync": "chapter cut"
+   "sync": "Watch me"
   },
   {
-   "time": 6.35,
-   "end": 12.0,
+   "time": 7.6,
+   "end": 13.0,
    "name": "pad (c2)",
    "layer": "music",
    "sync": "c2"
   },
   {
-   "time": 6.35,
-   "end": 7.55,
+   "time": 7.6,
+   "end": 8.7,
    "name": "chapter hit",
    "layer": "foley",
    "sync": "chapter header"
   },
   {
-   "time": 6.35,
-   "end": 8.6,
-   "name": "campfire",
-   "layer": "ambience",
-   "sync": "camp"
-  },
-  {
-   "time": 6.4,
-   "end": 27.5,
-   "name": "climbing breaths",
-   "layer": "foley",
-   "sync": "climb"
-  },
-  {
-   "time": 6.427,
-   "end": 6.567,
+   "time": 7.677,
+   "end": 7.817,
    "name": "hand/foot grabs",
    "layer": "foley",
    "sync": "each hold"
   },
   {
-   "time": 9.15,
-   "end": 9.45,
-   "name": "cut whoosh",
-   "layer": "foley",
-   "sync": "cut to the camp"
-  },
-  {
-   "time": 9.4,
-   "end": 10.9,
+   "time": 9.9,
+   "end": 11.1,
    "name": "campfire",
    "layer": "ambience",
-   "sync": "camp"
+   "sync": "camp shots"
   },
   {
-   "time": 9.95,
-   "end": 11.25,
+   "time": 9.92,
+   "end": 10.37,
+   "name": "phone tap",
+   "layer": "foley",
+   "sync": "friends_phone"
+  },
+  {
+   "time": 10.0,
+   "end": 11.3,
    "name": "friends laugh at phone",
    "layer": "foley",
-   "sync": "\"HAHAHA!\""
+   "sync": "He's still going? lol"
   },
   {
-   "time": 10.65,
-   "end": 10.95,
-   "name": "cut whoosh",
-   "layer": "foley",
-   "sync": "cut to the camp"
-  },
-  {
-   "time": 11.35,
-   "end": 11.75,
-   "name": "cut whoosh",
-   "layer": "foley",
-   "sync": "chapter cut"
-  },
-  {
-   "time": 11.95,
-   "end": 18.0,
+   "time": 12.6,
+   "end": 19.0,
    "name": "pad (c3)",
    "layer": "music",
    "sync": "c3"
   },
   {
-   "time": 11.95,
-   "end": 13.15,
+   "time": 12.6,
+   "end": 13.7,
    "name": "chapter hit",
    "layer": "foley",
    "sync": "chapter header"
   },
   {
-   "time": 12.8,
-   "end": 13.3,
-   "name": "heartbeat",
-   "layer": "foley",
-   "sync": "tension"
-  },
-  {
-   "time": 13.15,
-   "end": 15.75,
+   "time": 13.35,
+   "end": 15.95,
    "name": "thunder",
    "layer": "ambience",
    "sync": "lightning"
   },
   {
-   "time": 15.2,
-   "end": 15.7,
+   "time": 13.6,
+   "end": 14.1,
+   "name": "heartbeat",
+   "layer": "foley",
+   "sync": "tension"
+  },
+  {
+   "time": 14.6,
+   "end": 15.1,
    "name": "straining reach",
    "layer": "foley",
-   "sync": "\"Come on...\""
+   "sync": "Come on"
   },
   {
    "time": 15.98,
    "end": 17.18,
    "name": "hold crumbles",
    "layer": "foley",
-   "sync": "rock breaks"
+   "sync": "flash shots"
   },
   {
    "time": 16.05,
-   "end": 16.4,
-   "name": "shout",
-   "layer": "foley",
-   "sync": "\"NO!!\""
-  },
-  {
-   "time": 16.05,
-   "end": 16.95,
+   "end": 17.0,
    "name": "falling whoosh",
    "layer": "foley",
    "sync": "fall"
   },
   {
-   "time": 16.1,
-   "end": 18.7,
-   "name": "thunder",
-   "layer": "ambience",
-   "sync": "lightning"
+   "time": 16.22,
+   "end": 16.57,
+   "name": "shout",
+   "layer": "foley",
+   "sync": "NO!!"
   },
   {
-   "time": 16.9,
-   "end": 17.6,
+   "time": 16.99,
+   "end": 17.69,
    "name": "body hits the ledge",
    "layer": "foley",
-   "sync": "impact"
+   "sync": "impact (white flash)"
   },
   {
-   "time": 16.9,
-   "end": 18.9,
+   "time": 16.99,
+   "end": 17.89,
    "name": "impact hit",
    "layer": "foley",
    "sync": "impact"
   },
   {
-   "time": 16.95,
-   "end": 18.75,
-   "name": "ear ring",
-   "layer": "foley",
-   "sync": "shock"
-  },
-  {
-   "time": 17.35,
-   "end": 17.75,
-   "name": "cut whoosh",
-   "layer": "foley",
-   "sync": "chapter cut"
-  },
-  {
-   "time": 17.95,
-   "end": 23.4,
+   "time": 18.6,
+   "end": 24.0,
    "name": "pad (c4)",
    "layer": "music",
    "sync": "c4"
   },
   {
-   "time": 17.95,
-   "end": 19.15,
+   "time": 18.6,
+   "end": 19.7,
    "name": "chapter hit",
    "layer": "foley",
    "sync": "chapter header"
   },
   {
-   "time": 19.05,
-   "end": 21.65,
-   "name": "thunder",
-   "layer": "ambience",
-   "sync": "lightning"
-  },
-  {
-   "time": 19.5,
-   "end": 19.95,
+   "time": 19.0,
+   "end": 19.45,
    "name": "chat notification",
    "layer": "foley",
    "sync": "FRIENDS GROUP"
   },
   {
-   "time": 20.5,
-   "end": 20.95,
+   "time": 19.9,
+   "end": 20.35,
    "name": "chat notification",
    "layer": "foley",
    "sync": "FRIENDS GROUP"
   },
   {
-   "time": 21.45,
-   "end": 24.05,
+   "time": 20.25,
+   "end": 22.85,
    "name": "thunder",
    "layer": "ambience",
    "sync": "lightning"
   },
   {
    "time": 22.75,
-   "end": 23.15,
-   "name": "cut whoosh",
-   "layer": "foley",
-   "sync": "chapter cut"
+   "end": 25.35,
+   "name": "thunder",
+   "layer": "ambience",
+   "sync": "lightning"
   },
   {
-   "time": 23.35,
-   "end": 29.2,
+   "time": 23.6,
+   "end": 29.3,
    "name": "pad (c5)",
    "layer": "music",
    "sync": "c5"
   },
   {
-   "time": 23.35,
-   "end": 24.55,
+   "time": 23.6,
+   "end": 24.7,
    "name": "chapter hit",
    "layer": "foley",
    "sync": "chapter header"
   },
   {
-   "time": 23.45,
-   "end": 24.45,
+   "time": 23.65,
+   "end": 24.65,
    "name": "deep breath",
    "layer": "foley",
    "sync": "he gets up"
   },
   {
-   "time": 23.95,
-   "end": 24.35,
+   "time": 24.15,
+   "end": 24.55,
    "name": "stands up",
    "layer": "foley",
-   "sync": "...no."
+   "sync": "One more try"
   },
   {
-   "time": 24.9,
-   "end": 27.55,
+   "time": 25.2,
+   "end": 27.7,
    "name": "build riser",
    "layer": "foley",
-   "sync": "One more try."
+   "sync": "second climb"
   },
   {
-   "time": 25.95,
-   "end": 26.3,
-   "name": "jump cut whoosh",
+   "time": 27.6,
+   "end": 28.1,
+   "name": "heartbeat (99% again)",
    "layer": "foley",
-   "sync": "higher"
+   "sync": "tension"
   },
   {
-   "time": 27.35,
-   "end": 27.85,
-   "name": "heartbeat (99%)",
-   "layer": "foley",
-   "sync": "Please..."
-  },
-  {
-   "time": 28.2,
-   "end": 28.7,
-   "name": "pull-up grunt",
-   "layer": "foley",
-   "sync": "pulls over the edge"
-  },
-  {
-   "time": 28.5,
-   "end": 30.7,
-   "name": "summit hit",
-   "layer": "foley",
-   "sync": "100%"
-  },
-  {
-   "time": 28.55,
-   "end": 28.95,
-   "name": "cut whoosh",
-   "layer": "foley",
-   "sync": "chapter cut"
-  },
-  {
-   "time": 29.15,
-   "end": 36.0,
+   "time": 28.9,
+   "end": 38.0,
    "name": "pad (c6)",
    "layer": "music",
    "sync": "c6"
   },
   {
-   "time": 29.15,
-   "end": 30.35,
+   "time": 28.9,
+   "end": 30.0,
    "name": "chapter hit",
    "layer": "foley",
    "sync": "chapter header"
   },
   {
-   "time": 29.7,
-   "end": 30.4,
+   "time": 28.9,
+   "end": 29.4,
+   "name": "pull-up grunt",
+   "layer": "foley",
+   "sync": "grabs the top (white flash)"
+  },
+  {
+   "time": 28.9,
+   "end": 31.1,
+   "name": "summit hit",
+   "layer": "foley",
+   "sync": "100%"
+  },
+  {
+   "time": 30.4,
+   "end": 31.1,
    "name": "flag planted",
    "layer": "foley",
    "sync": "flag"
   },
   {
-   "time": 29.8,
-   "end": 33.8,
+   "time": 30.5,
+   "end": 34.5,
    "name": "flag flapping",
    "layer": "foley",
    "sync": "flag"
   },
   {
-   "time": 30.4,
-   "end": 31.0,
+   "time": 31.1,
+   "end": 31.7,
    "name": "victory shout",
    "layer": "foley",
    "sync": "arms up"
   },
   {
-   "time": 31.4,
-   "end": 32.8,
-   "name": "pull-back whoosh",
-   "layer": "foley",
-   "sync": "camera pulls back"
+   "time": 32.6,
+   "end": 34.3,
+   "name": "campfire",
+   "layer": "ambience",
+   "sync": "camp shots"
   },
   {
    "time": 34.3,
-   "end": 35.9,
-   "name": "question hit",
+   "end": 35.7,
+   "name": "pull-out whoosh",
    "layer": "foley",
-   "sync": "Who laughed at YOUR dream?"
+   "sync": "pull_out"
   }
  ]
 }

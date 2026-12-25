@@ -41,24 +41,29 @@ SPECKS = [(RNG.uniform(0, 1), -RNG.uniform(0, -S.TOP_Y)) for _ in range(900)]
 
 
 # ------------------------------------------------------------------ camera
-def shake(t):
+def shake(a):
     sx = sy = 0.
-    for t0, d, amp in ((S.LAND, .45, 9.), (S.CRASH, .25, 4.), (S.MANTLE[0] + .3, .3, 4.),
-                       (S.FLAG, .25, 3.)):
-        dt = t - t0
+    for t0, d, amp in ((S.LAND, .45, 9.), (S.CRASH, .25, 4.), (S.MANTLE[0], .3, 5.), (S.FLAG, .25, 3.)):
+        dt = a - t0
         if 0 <= dt < d:
             k = (1 - dt/d)**2
             sx += amp*k*math.sin(dt*70); sy += amp*k*math.cos(dt*83)
-    st = S.storm(t)
+    st = S.storm(a)
     if st:
-        sx += .8*st*math.sin(t*13); sy += .6*st*math.sin(t*17 + 1)
+        sx += .8*st*math.sin(a*13); sy += .6*st*math.sin(a*17 + 1)
     return sx, sy
 
 
+def roll_scale(roll):
+    r = math.radians(abs(roll))
+    return math.cos(r) + 960/540*math.sin(r)
+
+
 def world_painter(im, t):
-    cx, cy, z = S.camera(t)
-    sx, sy = shake(t)
-    return Painter(im, z, (270 - cx*z + sx, 520 - cy*z + sy)), (cx, cy, z)
+    cx, cy, z, roll = S.camera(t)
+    z /= roll_scale(roll)
+    sx, sy = shake(S.act(t))
+    return Painter(im, z, (270 - cx*z + sx, 520 - cy*z + sy)), (cx, cy, z, roll)
 
 
 # ------------------------------------------------------------------ sky
@@ -314,13 +319,51 @@ def tension_fx(im, t):
 
 
 def flash(im, t):
-    for t0, d, c, amt in ((S.CRASH, .3, '#ff3d45', .35), (S.LAND, .25, '#ffffff', .25),
-                          (S.MANTLE[0] + .3, .45, '#ffffff', .55), (S.FLAG, .3, '#fff1c8', .3),
-                          (S.JUMP2, .2, '#000000', .8), (S.CUT_FRIENDS[0], .15, '#000000', .7),
-                          (S.CUT_FRIENDS[1], .15, '#000000', .7)):
+    """Edit-time flashes, each with one meaning: cream = time jump, white = impact, red = the hold breaks."""
+    for t0, d, c, amt in ((S.HOOK_END, .15, '#fff3dc', .9), (S.HOOK_END - .10, .10, '#ff3d45', .30),
+                          (S.CRASH, .20, '#ff3d45', .35), (S.LAND, .15, '#ffffff', .90),
+                          (S.MANTLE[0], .15, '#ffffff', .80)):
         dt = t - t0
         if 0 <= dt < d:
-            im.paste(Image.new('RGB', im.size, c), (0, 0), Image.new('L', im.size, round(255*amt*(1 - dt/d))))
+            k = 1 if dt < 1/60 else (1 - dt/d)**1.5
+            im.paste(Image.new('RGB', im.size, c), (0, 0), Image.new('L', im.size, round(255*amt*k)))
+
+
+def apply_roll(im, roll):
+    if not roll:
+        return im
+    sc = roll_scale(roll)
+    w, h = im.size
+    r = im.rotate(roll, resample=Image.BICUBIC, center=(w/2, h/2))
+    cw, ch = w/sc, h/sc
+    return r.crop((round((w - cw)/2), round((h - ch)/2), round((w + cw)/2), round((h + ch)/2))).resize((w, h), Image.BICUBIC)
+
+
+def motion_blur(im, t):
+    v = S.whip_speed(t)
+    if v < 10:
+        return im
+    arr = np.asarray(im).astype(np.float32)
+    k = im.width/540
+    n = 7
+    span = min(160, v*1.2)*k
+    acc = np.zeros_like(arr)
+    for i in range(n):
+        acc += np.roll(arr, round((i/(n - 1) - .5)*span), axis=0)
+    return Image.fromarray((acc/n).astype('uint8'))
+
+
+def grade(im, t):
+    sat, br = S.grade(t)
+    arr = np.asarray(im).astype(np.float32)
+    lum = (arr @ np.array([.299, .587, .114], np.float32))[..., None]
+    arr = lum + (arr - lum)*sat
+    if sat < .7:
+        arr[..., 2] += (1 - lum[..., 0]/255)*10*(1 - sat)
+    elif sat > 1:
+        arr[..., 0] *= 1.03; arr[..., 2] *= .97
+    arr *= br
+    return Image.fromarray(np.clip(arr, 0, 255).astype('uint8'))
 
 
 def vignette(im):
@@ -331,58 +374,16 @@ def vignette(im):
     im.paste(Image.new('RGB', im.size, BGK), (0, 0), Image.fromarray(m).resize(im.size, Image.BILINEAR))
 
 
-# ------------------------------------------------------------------ text
-def wrap(text, n):
-    words, lines, cur = text.split(), [], ''
-    for w in words:
-        if cur and len(cur) + 1 + len(w) > n:
-            lines.append(cur); cur = w
-        else:
-            cur = (cur + ' ' + w).strip()
-    if cur:
-        lines.append(cur)
-    return lines
-
-
-def bubble(im, t, x, y, text, ck, c0, c1):
-    q = smooth((t - c0)/.18)
-    out = 1 - smooth((t - c1)/.18)
-    a = q*out
-    if a <= 0.01:
-        return
-    k = im.width/540
-    lines = wrap(text, 22)
-    col = COLKEY[ck]
-    sprs = [sprite(l, round(17*k), '#ffffff' if ck not in ('red',) else col, None, face='Poppins-Bold.ttf')
-            for l in lines]
-    bw = max(s.width for s in sprs)/k + 24
-    bh = sum(s.height for s in sprs)/k + 14 + 4*(len(sprs) - 1)
-    x = min(max(x, 18 + bw/2), 522 - bw/2)
-    y = min(max(y, 240 + bh), 800)
-    sc = .7 + .3*q
-    p = Painter(im)
-    x0, y0, x1, y1 = x - bw/2*sc, y - bh*sc - 14, x + bw/2*sc, y - 14
-    p.rect((x0 - 2, y0 - 2, x1 + 2, y1 + 2), col, a=a, radius=11)
-    p.rect((x0, y0, x1, y1), '#0c0f16', a=.96*a, radius=10)
-    p.poly([(x - 8, y1 - 1), (x + 8, y1 - 1), (x, y1 + 11)], '#0c0f16', a=.88*a)
-    p.line([(x - 8, y1), (x, y1 + 11), (x + 8, y1)], col, 2, a=a)
-    yy = y0 + 7*sc
-    for s in sprs:
-        put(im, s, x, yy + s.height/k*sc/2, 'mm', a, sc)
-        yy += (s.height/k + 4)*sc
-
-
 def chat_cards(im, t):
-    if S.seg_name(t) != 'c4':
+    if not (S.PINGS[0] <= t < 21.0):
         return
     k = im.width/540
     for i, (t0, text) in enumerate(S.CHATS):
         if t < t0:
             continue
         q = smooth((t - t0)/.25)
-        out = 1 - smooth((t - 22.8)/.2)
-        a = q*out
-        y = 268 + i*74 - 30*(1 - q)
+        a = q*(1 - smooth((t - 20.8)/.2))
+        y = 250 + i*74 - 30*(1 - q)
         p = Painter(im)
         p.rect((70, y, 470, y + 62), '#f4f6fa', a=.96*a, radius=14)
         p.ellipse((84, y + 14, 118, y + 48), '#ffc23d', a=a)
@@ -391,119 +392,231 @@ def chat_cards(im, t):
         put(im, sprite(text, round(17*k), '#111318', None, face='Poppins-Bold.ttf'), 130, y + 42, 'lm', a)
 
 
+# ------------------------------------------------------------------ props drawn over actors
+def phones(im, p0, t, bodies):
+    a = S.act(t)
+    for actor in ('friend1', 'friend2'):
+        if not S.has_phone(actor, a):
+            continue
+        hx, hy = bodies[actor]['hand']
+        p0.glow(hx, hy - 30, 60, '#9fd8ff', .30)
+        p0.rect((hx - 6, hy - 12, hx + 7, hy + 9), '#10141c', radius=2)
+        p0.rect((hx - 4.5, hy - 10, hx + 5.5, hy + 7), '#cfeaff', radius=1.5)
+    n = S.seg_name(a)
+    if (n == 'c3' and a >= S.LAND) or n == 'c4' or (n == 'c5' and a < S.CLIMB2):
+        x, y = S.LIE_X + 150, S.LEDGE_Y - 4
+        lit = max([math.exp(-max(0, a - t0)/1.2) for t0 in S.PINGS if a >= t0 - .02] + [0])
+        lit = max(lit, .25 if S.PINGS[0] <= a < 21.0 else 0)
+        p0.rect((x - 12, y - 4, x + 12, y + 2), '#0c0f15', radius=2)
+        if lit > .02:
+            p0.glow(x, y - 10, 80, '#bfe0ff', .55*lit)
+            p0.rect((x - 10, y - 3.5, x + 10, y + .5), '#d9ecff', a=lit, radius=1.5)
+
+
+# ------------------------------------------------------------------ text (edit time, stage coords)
+from PIL import ImageFont
+CAP_FONT = '/usr/share/fonts/opentype/inter/Inter-Black.otf'
+YELLOW, WHITE = '#FFD93B', '#FFFFFF'
+
+
+@lru_cache(maxsize=None)
+def capfont(px):
+    return ImageFont.truetype(CAP_FONT, px)
+
+
+@lru_cache(maxsize=None)
+def caption_groups(text, t0, t1):
+    out = []
+    for part in text.split('|'):
+        cur = []
+        for w in part.split():
+            if cur and (len(cur) == 3 or len(' '.join(cur + [w])) > 17):
+                out.append(cur); cur = []
+            cur.append(w)
+        if cur:
+            out.append(cur)
+    words = [w for g in out for w in g]
+    wts = [len(w) + 2 for w in words]
+    tot = sum(wts); acc = t0; times = []
+    for w in wts:
+        d = (t1 - t0)*w/tot
+        times.append((acc, acc + d)); acc += d
+    res = []; k = 0
+    for g in out:
+        res.append(tuple((w, *times[k + i]) for i, w in enumerate(g))); k += len(g)
+    return tuple(res)
+
+
+@lru_cache(maxsize=256)
+def caption_sprite(words, active, px):
+    f = capfont(px)
+    sw = max(2, round(px*.10))
+    space = f.getlength(' ')
+    ws = [f.getlength(w) for w in words]
+    W = math.ceil(sum(ws) + space*(len(words) - 1)) + 4*sw
+    asc, desc = f.getmetrics()
+    Hh = asc + desc + 4*sw
+    ink = Image.new('RGBA', (W, Hh)); sh = Image.new('RGBA', (W, Hh))
+    di, ds = ImageDraw.Draw(ink), ImageDraw.Draw(sh)
+    x = 2*sw
+    for i, (w, wl) in enumerate(zip(words, ws)):
+        ds.text((x + px*.03, 2*sw + px*.06), w, font=f, fill=(0, 0, 0, 170), stroke_width=sw, stroke_fill=(0, 0, 0, 170))
+        di.text((x, 2*sw), w, font=f, fill=YELLOW if i == active else WHITE, stroke_width=sw, stroke_fill='#000000')
+        x += wl + space
+    sh = sh.filter(ImageFilter.GaussianBlur(px*.08))
+    return Image.alpha_composite(sh, ink)
+
+
+def captions(im, t):
+    k = im.width/540
+    for c0, c1, text in S.CAPTIONS:
+        if not (c0 <= t < c1 + .12):
+            continue
+        gs = caption_groups(text, c0, c1)
+        for gi, g in enumerate(gs):
+            g0 = g[0][1]
+            g1 = gs[gi + 1][0][1] if gi + 1 < len(gs) else c1 + .12
+            if not g0 <= t < g1:
+                continue
+            words = tuple(w for w, _, _ in g)
+            active = max([i for i, (_, w0, _) in enumerate(g) if t >= w0] + [0])
+            px = round(40*k)
+            spr = caption_sprite(words, active, px)
+            if spr.width > im.width*.8:
+                spr = caption_sprite(words, active, round(px*im.width*.8/spr.width))
+            pop = .85 + .15*smooth((t - g0)/(8/60))
+            put(im, spr, 270, 624, 'mm', 1., pop)
+
+
+LABEL_COL = {'yellow': ('#FFC400', '#111111'), 'blue': ('#3F83DC', '#FFFFFF'), 'red': ('#DE1F26', '#FFFFFF')}
+
+
+def labels(im, t):
+    k = im.width/540
+    for l0, l1, text, kind in S.LABELS:
+        if not (l0 <= t < l1):
+            continue
+        bg, fg = LABEL_COL[kind]
+        q = smooth((t - l0)/.12)*(1 - smooth((t - l1 + .12)/.12))
+        spr = sprite(text, round(17*k), fg, None, face='Poppins-Bold.ttf', track=round(1.5*k))
+        w, h = spr.width/k + 34, 34
+        cap = Image.new('RGBA', (round(w*k), round(h*k)))
+        ImageDraw.Draw(cap).rounded_rectangle((0, 0, cap.width - 1, cap.height - 1), radius=cap.height//2, fill=bg)
+        cap.paste(spr, ((cap.width - spr.width)//2, (cap.height - spr.height)//2 + round(k)), spr)
+        beat = 1 + (.05*abs(math.sin(t*math.pi*2.4)) if kind == 'red' else 0)
+        put(im, cap, 270, 184, 'mm', q, (.8 + .2*q)*beat)
+
+
 LAST_PCT = [None, 0.]
 
 
-def hud(im, t):
-    k = im.width/540
-    if t < .3:
+def gauge(im, t):
+    """Altitude gauge on the left edge: the friends stay at the bottom, the hero's dot climbs."""
+    a = S.act(t)
+    n = S.seg_name(a)
+    if t < S.CLIMB0 or S.SILENCE[0] <= t < S.SILENCE[1] or t >= 31.0 + .4:
         return
-    a = smooth((t - .3)/.3)
-    if S.seg_name(t) == 'c6' and t > S.PULL[0]:
-        a *= 1 - .0*smooth((t - S.PULL[0])/.5)
-    v = S.percent(t)
+    al = smooth((t - S.CLIMB0)/.3)*(1 - smooth((t - 31.0)/.4))
+    k = im.width/540
+    v = S.percent(a)
     if LAST_PCT[0] != v:
         LAST_PCT[0] = v; LAST_PCT[1] = t
-    pop = math.exp(-(t - LAST_PCT[1])/.08)
+    danger = S.tension(a) > .2 or (n == 'c3' and a >= S.CRASH) or n == 'c4'
+    c = '#ff5a5a' if danger else '#7fdcff'
     p = Painter(im)
-    rows = (('FRIENDS', 0, '#ffc23d', 'still at the bottom'), ('ME', v, '#7fdcff', None))
-    for i, (lab, val, c, note) in enumerate(rows):
-        y = 150 + i*32
-        danger = lab == 'ME' and (S.tension(t) > .2 or (S.seg_name(t) == 'c3' and t >= S.CRASH) or
-                                  S.seg_name(t) == 'c4')
-        cc = '#ff5a5a' if danger else c
-        put(im, sprite(lab, round(17*k), cc, cc, track=round(1*k)), 30, y, 'lm', a)
-        p.rect((116, y - 5, 416, y + 5), '#22262f', a=.9*a, radius=5)
-        if val > 0:
-            p.rect((116, y - 5, 116 + 300*val/100, y + 5), cc, a=a, radius=5)
-            p.glow(116 + 300*val/100, y, 22, cc, .5*a)
-        beat = 1 + (.08*abs(math.sin(t*9)) if S.tension(t) > .2 and lab == 'ME' else 0)
-        put(im, sprite(f'{val}%', round(22*k), '#ffffff', cc), 430, y, 'lm', a,
-            (1 + .12*pop*(lab == 'ME'))*beat)
+    x, y0, y1 = 30, 700, 300
+    p.rect((x - 2, y1, x + 2, y0), '#ffffff', a=.18*al, radius=2)
+    yv = mix(y0, y1, v/100)
+    p.rect((x - 2, yv, x + 2, y0), c, a=.9*al, radius=2)
+    p.line([(x - 7, y1), (x + 7, y1)], '#ffffff', 2, a=.6*al)
+    put(im, sprite('TOP', round(12*k), '#ffffff', None, face='Poppins-Bold.ttf'), x, y1 - 12, 'mm', .7*al)
+    p.glow(x, y0, 22, '#ffb14d', .5*al)
+    p.ellipse((x - 5, y0 - 5, x + 5, y0 + 5), '#ffc23d', a=al)
+    put(im, sprite('FRIENDS 0%', round(13*k), '#ffc23d', None, face='Poppins-Bold.ttf'), x - 12, y0 + 18, 'lm', al)
+    p.glow(x, yv, 26, c, .6*al)
+    p.ellipse((x - 7, yv - 7, x + 7, yv + 7), c, a=al)
+    pop = math.exp(-(t - LAST_PCT[1])/.08)
+    beat = 1 + (.08*abs(math.sin(t*math.pi*2.4)) if danger else 0)
+    put(im, sprite(f'ME {v}%', round(21*k), '#ffffff', c), x + 14, yv, 'lm', al, (1 + .1*pop)*beat)
 
 
 def header(im, t):
+    if t < S.HOOK_END:
+        return
     k = im.width/540
     s0, s1, name, word = S.segment(t)
-    q = smooth((t - s0)/.22) if name != 'c1' else smooth((t - .05)/.3)
+    d = t - s0
+    if d > 1.75:
+        return
+    q = smooth(d/.2)*(1 - smooth((d - 1.45)/.3))
     red = name in ('c3', 'c4')
     gold = name == 'c6'
-    size = 52 if len(word) <= 12 else 44
+    size = 52 if len(word) <= 12 else 46
     c = '#ff6b6b' if red else ('#ffe7a6' if gold else '#f4f5f7')
     g = '#ff3d45' if red else ('#ffb14d' if gold else '#9aa3b5')
-    sh = 0.
-    if name == 'c3' and S.CRASH <= t < S.CRASH + .4:
-        sh = 5*math.sin(t*95)
-    put(im, sprite(word, round(size*k), c, g, track=round(2*k)), 270 + sh, 100 + 8*(1 - q), 'mm', q,
-        1 + .25*(1 - q))
-    h0, h1, text = S.HOOK
-    if h0 <= t < h1 + .3:
-        aa = smooth((t - h0)/.3)*(1 - smooth((t - h1)/.3))
-        put(im, sprite(text, round(19*k), '#d9dde4', None, face='Poppins-Bold.ttf'), 270, 214, 'mm', aa)
-    e0, etext = S.ENDING
-    if t > e0:
-        aa = smooth((t - e0)/.4)
-        put(im, sprite(etext, round(27*k), '#ffffff', '#7fdcff', face='Poppins-Bold.ttf'), 270, 560 + 10*(1 - aa),
-            'mm', aa)
+    put(im, sprite(word, round(size*k), c, g, track=round(2*k)), 270, 100 + 8*(1 - q), 'mm', q, 1 + .2*(1 - smooth(d/.2)))
 
 
-def title_card(im, t):
-    c = S.card(t)
-    if not c:
+def ending(im, t):
+    e0, text = S.ENDING
+    if t < e0:
         return
-    c0, c1, _ = c
-    q = (t - c0)/(c1 - c0)
-    a = math.sin(math.pi*clamp(q))**.6
-    im.paste(Image.new('RGB', im.size, BGK), (0, 0), Image.new('L', im.size, round(255*a)))
-    x = -60 + 660*smooth(q)
-    Painter(im).rect((x - 120, 478, x + 120, 480), '#e8ecf2', a=.8*a)
+    k = im.width/540
+    q = smooth((t - e0)/.4)
+    put(im, sprite(text, round(23*k), '#ffffff', None, face='Poppins-Bold.ttf'), 270, 480 + 6*(1 - q), 'mm', q)
 
 
 # ------------------------------------------------------------------ frame
 def frame(t, width=1080):
-    T[0] = t
+    a = S.act(t)
+    T[0] = a
     h = round(width*16/9)
     im = Image.new('RGB', (width, h), BGK)
+    if t >= S.FADE[1]:
+        ending(im, t)
+        return im
     p0, cam = world_painter(im, t)
-    sky(im, t, cam)
-    cx, cy, z = cam
+    cx, cy, z, roll = cam
+    sky(im, a, cam)
     off_y = p0.offset[1]
     vis = ((-80 - off_y)/z, (1040 - off_y)/z)
-    mountain(p0, t, cam, vis)
+    mountain(p0, a, cam, vis)
     if vis[1] > -700:
-        camp(p0, t)
-    flag(p0, t)
-    heads = {}
-    n = S.seg_name(t)
+        camp(p0, a)
+    flag(p0, a)
+    n = S.seg_name(a)
+    bodies = {}
     for actor in S.ACTORS:
-        s = S.body(actor, t)
+        s = S.body(actor, a)
+        bodies[actor] = s
         hy = s['head'][1]*z + off_y
-        if -200 < hy < 1200:
+        if -400 < hy < 1400:
             halo = ACCENT[actor]
             strength = 1.0
             if actor != 'me':
                 halo = color(halo, '#ff9a3c', .45)
-            if actor == 'me' and (n == 'c4' or (n == 'c5' and t < 23.9)):
-                halo = '#8b95a6'; strength = .7
             if actor == 'me' and n == 'c6':
-                strength = 1.2 + .4*math.exp(-max(0, t - S.CHEER)/.4)
+                strength = 1.2 + .4*math.exp(-max(0, a - S.CHEER)/.4)
             composite_actor(im, s, p0, halo, strength, ACCENT[actor])
-        heads[actor] = p0.p((s['head'][0], s['head'][1] - 40))
-    debris(p0, t)
-    snow(im, t, cam)
-    lightning(im, t)
+    phones(im, p0, t, bodies)
+    debris(p0, a)
+    snow(im, a, cam)
+    lightning(im, a)
+    im = apply_roll(im, roll)
+    im = motion_blur(im, t)
     speed_lines(im, t)
+    im = grade(im, t)
     vignette(im)
-    tension_fx(im, t)
+    tension_fx(im, a)
     flash(im, t)
-    k = im.width/540
-    for c0, c1, who, text, ck in S.SPEECH:
-        if c0 - .05 <= t < c1 + .2:
-            hx, hy = heads[who]
-            hy -= {'friend1': 70, 'friend2': 0, 'me': 0}[who]*k
-            bubble(im, t, hx/k, hy/k, text, ck, c0, c1)
-    chat_cards(im, t)
-    hud(im, t)
-    header(im, t)
-    title_card(im, t)
+    if not (S.SILENCE[0] <= t < S.SILENCE[1]):
+        chat_cards(im, t)
+        gauge(im, t)
+        header(im, t)
+        labels(im, t)
+        captions(im, t)
+    if t >= S.FADE[0]:
+        q = smooth((t - S.FADE[0])/(S.FADE[1] - S.FADE[0]))
+        im.paste(Image.new('RGB', im.size, BGK), (0, 0), Image.new('L', im.size, round(255*q)))
+        ending(im, t)
     return im
