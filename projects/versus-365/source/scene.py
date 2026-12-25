@@ -409,6 +409,7 @@ def frame(t, width=1080):
         z = 1 + .10*smooth((t - 29.4)/2.0)
         cx, cy = 270*width/540, 470*width/540
         w2, h2 = width/z, h/z
+        cy = min(max(cy, h2/2), h - h2/2)
         box = (cx - w2/2, cy - h2/2, cx + w2/2, cy + h2/2)
         out = out.resize((width, h), Image.LANCZOS, box=box)
     return out
