@@ -400,5 +400,30 @@
     "video_id": "YMpZBHKXB-M",
     "publish_at": "2026-12-25T12:00:00Z",
     "uploaded_from_sha": "4b303b01791bf02d4584b188d36080f889dfa963"
+  },
+  {
+    "slug": "headphones-on",
+    "status": "ready",
+    "mp4": "projects/headphones-on/output/headphones-on_9x16.mp4",
+    "commit": "27acbdbc8476dae513237f1e4b9ff7369de40180",
+    "title": "After This Song… 🎧🐶 #shorts",
+    "description": "\"After this song…\" Twelve years later, the battery died. 🎧🐶\n\nWho has been waiting for you to look up? Tell me in the comments 👇\n\n#stickman #shorts #dog #doglover #motivation #lifelesson",
+    "tags": [
+      "stickman",
+      "dog",
+      "puppy",
+      "old dog",
+      "headphones",
+      "after this song",
+      "they won't wait forever",
+      "time flies",
+      "life lesson",
+      "animated short",
+      "emotional"
+    ],
+    "pinned_comment": "Who has been waiting for you to look up?",
+    "tiktok_caption": "\"After this song…\" 12 years later. 🎧🐶 Who has been waiting for you to look up? 👇 #stickman #fyp #dog #doglover",
+    "made": "2026-12-25",
+    "review": "Quality gate passed (see projects/headphones-on/README.md); not listened to in real time."
   }
 ]
