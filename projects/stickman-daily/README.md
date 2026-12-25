@@ -12,6 +12,14 @@ a sound of their choice and posts it to YouTube Shorts / TikTok himself.
 **Format since 2026-12-27: the VERSUS "comeback" series** (owner's choice). Three glowing stickmen in three stacked
 lanes; the hero (bottom lane, cyan) is laughed at, hit by obstacle after obstacle, nearly wins, crashes, and comes
 back to win. NO day counters, NO "DAY 1/30/365", NO "X DAYS LATER" cards.
+**Approved editing standard (owner, 2026-12-25): `my-friends-vs-me` v2.** Apply the `editing-animasi-sinematik`
+skill on every episode: cold open on the tensest moment, then a yellow time label; ~20-25 moving shots (hard cuts every
+1-2.5 s, change size and angle on every cut, close-ups of hands and faces, dutch angles, whip-tilt with motion blur,
+cranes, final pull-out); karaoke captions 1-3 words (yellow active word, 65% height) instead of speech bubbles;
+one capsule label at a time (yellow time / blue info / red danger); a THEM vs ME gauge; warm colour at the start,
+desaturated after the failure, full colour back on the cut to the comeback; 1.5-1.6 s of total silence after the
+impact; fade to dark with one small closing question. Write the `SHOTS` list before rendering.
+
 **Since 2026-12-28 (owner's request): no more static lanes.** Every episode is ONE cinematic world built for its title
 (mountain, stadium, stage, city rooftop, race track, gym, school…) with a moving camera (whip pans, follow shots,
 falls, push-ins, a big final pull-back), full-body action (climbing, running, jumping, falling, getting up), weather
