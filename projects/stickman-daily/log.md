@@ -12,3 +12,4 @@
 | 2026-12-22 | unsent-letter | I'll Send It Tomorrow… ✉️ #shorts | https://www.youtube.com/watch?v=VaDEylupF5E (scheduled 19:00 WIB) | Who do you owe a "sorry" to? |
 | 2026-12-23 | reading-pile | I'll Read It This Weekend… 📚 #shorts | https://www.youtube.com/watch?v=vbOMZDzqQAM (scheduled 19:00 WIB) | Which book have you been "about to read" the longest? |
 | 2026-12-24 | perfect-moment | Waiting for the Perfect Moment… 🌧️ #shorts | https://www.youtube.com/watch?v=ZYgRlO_7-Jc (scheduled 19:00 WIB) | What are you waiting for the "perfect moment" to do? |
+| 2026-12-25 | fear-of-failing | What If I Fail? 🎤 #shorts | https://www.youtube.com/watch?v=YMpZBHKXB-M (scheduled 19:00 WIB) | What would you try if you weren't afraid to fail? |

@@ -369,7 +369,7 @@
   },
   {
     "slug": "fear-of-failing",
-    "status": "ready",
+    "status": "posted",
     "mp4": "projects/fear-of-failing/output/fear-of-failing_9x16.mp4",
     "commit": "4b303b01791bf02d4584b188d36080f889dfa963",
     "title": "What If I Fail? 🎤 #shorts",
@@ -390,6 +390,15 @@
     "pinned_comment": "What would you try if you weren't afraid to fail?",
     "tiktok_caption": "100 nights too scared to sing. 🎤 What would you try if you weren't afraid to fail? 👇 #stickman #fyp #motivation",
     "made": "2026-12-24",
-    "review": "Quality gate passed (see projects/fear-of-failing/README.md); not listened to in real time."
+    "review": "Quality gate passed (see projects/fear-of-failing/README.md); not listened to in real time.",
+    "last_attempt": {
+      "at": "2026-12-25T08:13Z",
+      "result": "success",
+      "reason": "uploaded private, scheduled 12:00Z"
+    },
+    "youtube_url": "https://www.youtube.com/watch?v=YMpZBHKXB-M",
+    "video_id": "YMpZBHKXB-M",
+    "publish_at": "2026-12-25T12:00:00Z",
+    "uploaded_from_sha": "4b303b01791bf02d4584b188d36080f889dfa963"
   }
 ]
