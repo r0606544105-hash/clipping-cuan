@@ -30,6 +30,8 @@ per lane. The base and quality bar is `projects/versus-365/` (Motivation vs Disc
    watching to see who wins; at least one big visible turning point (a collapse, a topple, a breakthrough) with a
    hit sound; each episode has its own activity, props, lane accents and effects so no two look alike; the ending
    lines are short and punchy and the last frame invites a comment; keep it 26–32 s with no dead seconds.
+   **Title style:** relatable "everyone vs me" / role comparisons where the hero is the different one (see the style
+   note in ideas.md). The hero lane is always the bottom lane and always cyan.
    **Title:** use the exact title from ideas.md for the episode (they are planned ahead and all different);
    otherwise every episode gets its own title built from its three roles, e.g.
    `Spender vs Saver vs Investor: 365 Days 💰 #shorts` (≤ 60 chars). Never reuse a title (check `log.md` and
