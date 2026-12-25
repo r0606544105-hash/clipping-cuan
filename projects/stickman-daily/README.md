@@ -25,7 +25,13 @@ per lane. The base and quality bar is `projects/versus-365/` (Motivation vs Disc
    Structure: hook in the first second (lanes switch on + a question) → DAY 1 contrast → day jumps where the roles
    split apart → a visible turning point (someone quits / burns out / breaks through) → DAY 365 result → one line per
    lane, then a 1-line closing header.
-   **Title:** every episode gets its own title built from its three roles, e.g.
+   **Make it as gripping as possible (owner's request):** something surprising happens in the first second (a lane
+   switches on with a fail, a crash, a counter race); the counters race against each other so the viewer keeps
+   watching to see who wins; at least one big visible turning point (a collapse, a topple, a breakthrough) with a
+   hit sound; each episode has its own activity, props, lane accents and effects so no two look alike; the ending
+   lines are short and punchy and the last frame invites a comment; keep it 26–32 s with no dead seconds.
+   **Title:** use the exact title from ideas.md for the episode (they are planned ahead and all different);
+   otherwise every episode gets its own title built from its three roles, e.g.
    `Spender vs Saver vs Investor: 365 Days 💰 #shorts` (≤ 60 chars). Never reuse a title (check `log.md` and
    `queue.json`); vary the hook word ("365 Days", "1 Year Later", "Who Wins?", "Day 1 vs Day 365") and the emoji.
    **One version only, without music:** the owner adds his own sound. `make_audio.py` builds the effects and ambience
