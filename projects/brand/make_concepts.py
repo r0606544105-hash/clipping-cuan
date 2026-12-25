@@ -148,4 +148,5 @@ def board():
     out.save(OUT/'concept_board.jpg', quality=92)
 
 
-board()
+if __name__ == "__main__":
+    board()
