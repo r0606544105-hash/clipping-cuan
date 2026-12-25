@@ -11,13 +11,18 @@ a sound of their choice and posts it to YouTube Shorts / TikTok himself.
 ### Make tomorrow's video (take your time; quality over speed)
 **Format since 2026-12-27: the VERSUS "comeback" series** (owner's choice). Three glowing stickmen in three stacked
 lanes; the hero (bottom lane, cyan) is laughed at, hit by obstacle after obstacle, nearly wins, crashes, and comes
-back to win. NO day counters, NO "DAY 1/30/365", NO "X DAYS LATER" cards. The base and quality bar is
-`projects/boss-manager-employee/` (comeback cut: THEY LAUGHED → MORE WORK → 99%... → FIRED → ONE MORE TRY → LET THEM LAUGH).
+back to win. NO day counters, NO "DAY 1/30/365", NO "X DAYS LATER" cards.
+**Since 2026-12-28 (owner's request): no more static lanes.** Every episode is ONE cinematic world built for its title
+(mountain, stadium, stage, city rooftop, race track, gym, school…) with a moving camera (whip pans, follow shots,
+falls, push-ins, a big final pull-back), full-body action (climbing, running, jumping, falling, getting up), weather
+and light that change with the story (night → storm → sunrise), speech bubbles above heads, chat/phone cards and a
+small HUD (THEM % vs ME %). The base and quality bar is `projects/my-friends-vs-me/` (mountain climb). Never repeat
+the previous episode's world or main action.
 2. Pick the first idea in the **"Versus 365 series"** section of `ideas.md` whose slug is not in `log.md` or `queue.json`.
    (The older single-actor ideas in the first section are no longer used unless the owner asks.)
 3. Produce it with the `motion-kece-by-alb` skill, style **B10 Slice of Life** (read the skill's B10 workflow first):
    9:16, 1080x1920, 60 fps, 25–35 s, no narration, short English captions (max 2 lines, Anton for chapter headers/labels/counters,
-   Poppins Bold for captions), procedural Foley/ambience and NO music (the owner adds his own sound). Copy `projects/boss-manager-employee/source/` to
+   Poppins Bold for captions), procedural Foley/ambience and NO music (the owner adds his own sound). Copy `projects/my-friends-vs-me/source/` (rig.py, fx.py, common/, board/render/make_audio) to
    `projects/<slug>/source/` and re-author story.py (the three roles, their activity, rep schedules, counters,
    collapses/turning points, captions, cues) and adapt scene.py/make_audio.py (lane names, colours, props, effects,
    effects). Each idea needs its own activity, props and acting, and its own ending lesson; never copy another
