@@ -1,0 +1,14 @@
+reach violations: 0 of 1200 frames
+his ankles move outside kneel / stand up / the brushing foot: []
+lowest sole point below the floor: max 0.00
+grounded paws that slide > 0.6 per frame, by 0.1 s: {7.8: (8, ('f2', -2.5)), 15.2: (2, ('f2', 1.6)), 15.3: (1, ('f2', 2.4))}
+lowest paw below the floor: 0.00
+stroking hand to crown: max 6.3
+his other hand to crown while he kneels: max 4.2
+front paw to his thigh line (final): x 340 y 726; hip (320, 690) knee (361, 735)
+largest joint moves per frame: [(51.6, 16.167, 'hand'), (42.3, 17.017, 'farhand'), (35.8, 16.167, 'farhand'), (35.4, 16.3, 'hand'), (34.0, 16.167, 'farelbow'), (33.9, 16.183, 'hand'), (31.1, 17.033, 'farelbow'), (29.8, 17.033, 'farhand')]
+largest ball moves per frame: [(55.0, 16.167), (36.7, 16.183), (30.4, 16.15), (26.6, 16.7), (25.7, 17.517)]
+largest dog head moves per frame: [(23.3, 16.3), (16.0, 17.517), (14.3, 17.5), (14.2, 17.533), (14.2, 16.333)]
+closest to a frame edge (px): [(12, 17.35, 'head'), (12, 17.37, 'head'), (12, 17.38, 'head')] {'head': (12, 17.35, 'head'), 'dog nose': (33, 17.35, 'dog nose'), 'ball': (30, 17.35, 'ball')}
+caption ink x 98-983 y 274-522; frames outside the safe area: 0 []
+min gap caption -> head px: [(31, 0.17), (87, 5.05), (24, 6.75), (109, 8.5), (49, 19.93)]

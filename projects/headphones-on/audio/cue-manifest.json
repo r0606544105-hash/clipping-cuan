@@ -1,0 +1,764 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 20.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 3.8,
+   "name": "spring birds, muffled",
+   "layer": "ambience",
+   "sync": "y1"
+  },
+  {
+   "time": 0.05,
+   "end": 1.35,
+   "name": "puppy pants",
+   "layer": "foley",
+   "sync": "mouth open"
+  },
+  {
+   "time": 0.22,
+   "end": 0.31,
+   "name": "puppy bounces against his leg",
+   "layer": "foley",
+   "sync": "paws land"
+  },
+  {
+   "time": 0.5,
+   "end": 0.59,
+   "name": "puppy bounces against his leg",
+   "layer": "foley",
+   "sync": "paws land"
+  },
+  {
+   "time": 0.78,
+   "end": 0.87,
+   "name": "puppy bounces against his leg",
+   "layer": "foley",
+   "sync": "paws land"
+  },
+  {
+   "time": 0.96,
+   "end": 1.01,
+   "name": "hops down",
+   "layer": "foley",
+   "sync": "front paws land"
+  },
+  {
+   "time": 1.14,
+   "end": 1.32,
+   "name": "ball squeaks",
+   "layer": "foley",
+   "sync": "ball meets the ground"
+  },
+  {
+   "time": 1.3,
+   "end": 1.449,
+   "name": "puppy barks",
+   "layer": "foley",
+   "sync": "mouth opens"
+  },
+  {
+   "time": 1.52,
+   "end": 1.669,
+   "name": "puppy barks",
+   "layer": "foley",
+   "sync": "mouth opens"
+  },
+  {
+   "time": 1.62,
+   "end": 1.82,
+   "name": "hand goes up",
+   "layer": "foley",
+   "sync": "one moment"
+  },
+  {
+   "time": 2.16,
+   "end": 2.21,
+   "name": "sits down",
+   "layer": "foley",
+   "sync": "rump meets the ground"
+  },
+  {
+   "time": 2.46,
+   "end": 2.66,
+   "name": "hand goes down",
+   "layer": "foley",
+   "sync": "back to the phone"
+  },
+  {
+   "time": 2.62,
+   "end": 3.04,
+   "name": "small whine",
+   "layer": "foley",
+   "sync": "head tilts"
+  },
+  {
+   "time": 3.19,
+   "end": 3.28,
+   "name": "nose bumps the ball",
+   "layer": "foley",
+   "sync": "nose meets the ball"
+  },
+  {
+   "time": 3.72,
+   "end": 3.92,
+   "name": "a year goes by",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 3.8,
+   "end": 5.4,
+   "name": "summer crickets, muffled",
+   "layer": "ambience",
+   "sync": "y2"
+  },
+  {
+   "time": 3.9,
+   "end": 3.99,
+   "name": "nose rolls the ball",
+   "layer": "foley",
+   "sync": "ball rolls"
+  },
+  {
+   "time": 3.926,
+   "end": 3.976,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "walks the ball over"
+  },
+  {
+   "time": 4.0,
+   "end": 4.3,
+   "name": "bird on his head",
+   "layer": "foley",
+   "sync": "bird bobs"
+  },
+  {
+   "time": 4.015,
+   "end": 4.065,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "walks the ball over"
+  },
+  {
+   "time": 4.105,
+   "end": 4.155,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "walks the ball over"
+  },
+  {
+   "time": 4.194,
+   "end": 4.244,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "walks the ball over"
+  },
+  {
+   "time": 4.22,
+   "end": 4.31,
+   "name": "ball bumps his shoe",
+   "layer": "foley",
+   "sync": "ball stops"
+  },
+  {
+   "time": 4.36,
+   "end": 4.66,
+   "name": "bird on his head",
+   "layer": "foley",
+   "sync": "bird bobs"
+  },
+  {
+   "time": 4.42,
+   "end": 4.586,
+   "name": "young dog barks",
+   "layer": "foley",
+   "sync": "mouth opens"
+  },
+  {
+   "time": 4.62,
+   "end": 4.786,
+   "name": "young dog barks",
+   "layer": "foley",
+   "sync": "mouth opens"
+  },
+  {
+   "time": 4.72,
+   "end": 5.02,
+   "name": "bird on his head",
+   "layer": "foley",
+   "sync": "bird bobs"
+  },
+  {
+   "time": 4.8,
+   "end": 4.96,
+   "name": "foot brushes the ball away",
+   "layer": "foley",
+   "sync": "shoe meets the ball"
+  },
+  {
+   "time": 5.08,
+   "end": 5.38,
+   "name": "bird on his head",
+   "layer": "foley",
+   "sync": "bird bobs"
+  },
+  {
+   "time": 5.32,
+   "end": 5.52,
+   "name": "years go by",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 5.4,
+   "end": 7.0,
+   "name": "autumn leaves, muffled",
+   "layer": "ambience",
+   "sync": "y3"
+  },
+  {
+   "time": 5.66,
+   "end": 5.75,
+   "name": "paws on his lap",
+   "layer": "foley",
+   "sync": "paws land"
+  },
+  {
+   "time": 5.82,
+   "end": 5.98,
+   "name": "dog shakes him",
+   "layer": "foley",
+   "sync": "he wobbles"
+  },
+  {
+   "time": 5.82,
+   "end": 6.22,
+   "name": "leaves come down",
+   "layer": "foley",
+   "sync": "branches shake"
+  },
+  {
+   "time": 6.0,
+   "end": 6.16,
+   "name": "dog shakes him",
+   "layer": "foley",
+   "sync": "he wobbles"
+  },
+  {
+   "time": 6.26,
+   "end": 6.29,
+   "name": "volume up",
+   "layer": "foley",
+   "sync": "finger meets the ear cup"
+  },
+  {
+   "time": 6.38,
+   "end": 6.41,
+   "name": "volume up",
+   "layer": "foley",
+   "sync": "finger on the ear cup"
+  },
+  {
+   "time": 6.63,
+   "end": 7.03,
+   "name": "low whine",
+   "layer": "foley",
+   "sync": "ears drop"
+  },
+  {
+   "time": 6.82,
+   "end": 6.87,
+   "name": "drops back down",
+   "layer": "foley",
+   "sync": "front paws land"
+  },
+  {
+   "time": 6.92,
+   "end": 7.12,
+   "name": "years go by",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 7.0,
+   "end": 8.7,
+   "name": "winter wind, muffled",
+   "layer": "ambience",
+   "sync": "y4"
+  },
+  {
+   "time": 7.54,
+   "end": 7.72,
+   "name": "ball squeaks, hoarse",
+   "layer": "foley",
+   "sync": "ball meets the ground"
+  },
+  {
+   "time": 8.02,
+   "end": 8.32,
+   "name": "old dog lies down",
+   "layer": "foley",
+   "sync": "body meets the ground"
+  },
+  {
+   "time": 8.17,
+   "end": 8.77,
+   "name": "dog sighs",
+   "layer": "foley",
+   "sync": "breath cloud"
+  },
+  {
+   "time": 8.62,
+   "end": 8.82,
+   "name": "years go by",
+   "layer": "foley",
+   "sync": "cut"
+  },
+  {
+   "time": 9.3,
+   "end": 9.64,
+   "name": "battery low",
+   "layer": "foley",
+   "sync": "battery icon pops up"
+  },
+  {
+   "time": 9.76,
+   "end": 10.46,
+   "name": "headphones die",
+   "layer": "foley",
+   "sync": "battery crossed out"
+  },
+  {
+   "time": 9.78,
+   "end": 20.0,
+   "name": "evening air",
+   "layer": "ambience",
+   "sync": "headphones off"
+  },
+  {
+   "time": 9.88,
+   "end": 15.88,
+   "name": "leaves in the tree",
+   "layer": "ambience",
+   "sync": "headphones off"
+  },
+  {
+   "time": 10.22,
+   "end": 10.38,
+   "name": "taps the ear cup",
+   "layer": "foley",
+   "sync": "fingers meet the cup"
+  },
+  {
+   "time": 10.44,
+   "end": 10.6,
+   "name": "taps the ear cup",
+   "layer": "foley",
+   "sync": "fingers meet the cup"
+  },
+  {
+   "time": 10.7,
+   "end": 11.0,
+   "name": "headphones slide off",
+   "layer": "foley",
+   "sync": "band leaves his head"
+  },
+  {
+   "time": 11.0,
+   "end": 11.6,
+   "name": "one far bird",
+   "layer": "ambience",
+   "sync": "silence"
+  },
+  {
+   "time": 11.18,
+   "end": 11.27,
+   "name": "rest on his neck",
+   "layer": "foley",
+   "sync": "cup meets the neck"
+  },
+  {
+   "time": 11.47,
+   "end": 11.97,
+   "name": "breath in",
+   "layer": "foley",
+   "sync": "he sees the dog"
+  },
+  {
+   "time": 11.76,
+   "end": 12.06,
+   "name": "petals fall off his head",
+   "layer": "foley",
+   "sync": "petals drop"
+  },
+  {
+   "time": 12.22,
+   "end": 12.36,
+   "name": "ivy snaps",
+   "layer": "foley",
+   "sync": "shoot falls off his leg"
+  },
+  {
+   "time": 12.24,
+   "end": 12.64,
+   "name": "slides off the bench",
+   "layer": "foley",
+   "sync": "he moves"
+  },
+  {
+   "time": 12.76,
+   "end": 12.926,
+   "name": "knee on the ground",
+   "layer": "foley",
+   "sync": "knee lands"
+  },
+  {
+   "time": 12.95,
+   "end": 13.75,
+   "name": "dog breathes",
+   "layer": "ambience",
+   "sync": "flank moves"
+  },
+  {
+   "time": 13.02,
+   "end": 13.26,
+   "name": "strokes the dog",
+   "layer": "foley",
+   "sync": "hand moves over the head"
+  },
+  {
+   "time": 13.34,
+   "end": 13.58,
+   "name": "strokes the dog",
+   "layer": "foley",
+   "sync": "hand moves over the head"
+  },
+  {
+   "time": 13.95,
+   "end": 14.75,
+   "name": "dog breathes",
+   "layer": "ambience",
+   "sync": "flank moves"
+  },
+  {
+   "time": 14.0,
+   "end": 14.09,
+   "name": "picks up the ball",
+   "layer": "foley",
+   "sync": "hand meets the ball"
+  },
+  {
+   "time": 14.31,
+   "end": 14.57,
+   "name": "squeak",
+   "layer": "foley",
+   "sync": "ball squeezed"
+  },
+  {
+   "time": 14.71,
+   "end": 15.01,
+   "name": "squeak",
+   "layer": "foley",
+   "sync": "ball squeezed"
+  },
+  {
+   "time": 14.9,
+   "end": 14.99,
+   "name": "sniffs",
+   "layer": "foley",
+   "sync": "head comes up"
+  },
+  {
+   "time": 15.02,
+   "end": 15.11,
+   "name": "tail thumps",
+   "layer": "foley",
+   "sync": "tail meets the ground"
+  },
+  {
+   "time": 15.06,
+   "end": 15.46,
+   "name": "happy whine",
+   "layer": "foley",
+   "sync": "mouth opens"
+  },
+  {
+   "time": 15.18,
+   "end": 15.27,
+   "name": "tail thumps",
+   "layer": "foley",
+   "sync": "tail meets the ground"
+  },
+  {
+   "time": 15.237,
+   "end": 15.287,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "dog gets up"
+  },
+  {
+   "time": 15.3,
+   "end": 20.0,
+   "name": "birds in the gold light",
+   "layer": "ambience",
+   "sync": "sun comes out"
+  },
+  {
+   "time": 15.34,
+   "end": 15.43,
+   "name": "tail thumps",
+   "layer": "foley",
+   "sync": "tail meets the ground"
+  },
+  {
+   "time": 15.366,
+   "end": 15.416,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "dog gets up"
+  },
+  {
+   "time": 15.494,
+   "end": 15.544,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "dog gets up"
+  },
+  {
+   "time": 15.56,
+   "end": 15.72,
+   "name": "stands up",
+   "layer": "foley",
+   "sync": "foot lands"
+  },
+  {
+   "time": 15.623,
+   "end": 15.673,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "dog gets up"
+  },
+  {
+   "time": 15.92,
+   "end": 16.094,
+   "name": "one bark: throw it!",
+   "layer": "foley",
+   "sync": "head jerks up"
+  },
+  {
+   "time": 16.08,
+   "end": 16.34,
+   "name": "throws",
+   "layer": "foley",
+   "sync": "arm swings"
+  },
+  {
+   "time": 16.423,
+   "end": 16.473,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "gallops"
+  },
+  {
+   "time": 16.499,
+   "end": 16.549,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "gallops"
+  },
+  {
+   "time": 16.574,
+   "end": 16.624,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "gallops"
+  },
+  {
+   "time": 16.65,
+   "end": 16.7,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "gallops"
+  },
+  {
+   "time": 16.7,
+   "end": 16.79,
+   "name": "ball bounces",
+   "layer": "foley",
+   "sync": "ball meets the ground"
+  },
+  {
+   "time": 16.7,
+   "end": 16.84,
+   "name": "ball squeaks",
+   "layer": "foley",
+   "sync": "ball meets the ground"
+  },
+  {
+   "time": 16.726,
+   "end": 16.776,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "gallops"
+  },
+  {
+   "time": 16.801,
+   "end": 16.851,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "gallops"
+  },
+  {
+   "time": 16.877,
+   "end": 16.927,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "gallops"
+  },
+  {
+   "time": 16.92,
+   "end": 17.16,
+   "name": "the leap",
+   "layer": "foley",
+   "sync": "paws leave the ground"
+  },
+  {
+   "time": 17.1,
+   "end": 17.32,
+   "name": "got it",
+   "layer": "foley",
+   "sync": "teeth meet the ball"
+  },
+  {
+   "time": 17.14,
+   "end": 17.34,
+   "name": "arms fly up",
+   "layer": "foley",
+   "sync": "he cheers"
+  },
+  {
+   "time": 17.34,
+   "end": 17.43,
+   "name": "lands",
+   "layer": "foley",
+   "sync": "paws land"
+  },
+  {
+   "time": 17.634,
+   "end": 17.684,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "trots back"
+  },
+  {
+   "time": 17.73,
+   "end": 17.78,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "trots back"
+  },
+  {
+   "time": 17.825,
+   "end": 17.875,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "trots back"
+  },
+  {
+   "time": 17.92,
+   "end": 17.97,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "trots back"
+  },
+  {
+   "time": 18.015,
+   "end": 18.065,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "trots back"
+  },
+  {
+   "time": 18.11,
+   "end": 18.16,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "trots back"
+  },
+  {
+   "time": 18.206,
+   "end": 18.256,
+   "name": "paws on the path",
+   "layer": "foley",
+   "sync": "trots back"
+  },
+  {
+   "time": 18.46,
+   "end": 18.55,
+   "name": "paws on his leg",
+   "layer": "foley",
+   "sync": "paws land"
+  },
+  {
+   "time": 18.66,
+   "end": 18.9,
+   "name": "strokes the dog",
+   "layer": "foley",
+   "sync": "hand on the head"
+  },
+  {
+   "time": 18.9,
+   "end": 18.95,
+   "name": "happy hop",
+   "layer": "foley",
+   "sync": "hind paws land"
+  },
+  {
+   "time": 18.9,
+   "end": 20.0,
+   "name": "happy panting",
+   "layer": "foley",
+   "sync": "mouth open"
+  },
+  {
+   "time": 19.06,
+   "end": 19.3,
+   "name": "strokes the dog",
+   "layer": "foley",
+   "sync": "hand on the head"
+  },
+  {
+   "time": 19.3,
+   "end": 19.35,
+   "name": "happy hop",
+   "layer": "foley",
+   "sync": "hind paws land"
+  },
+  {
+   "time": 19.3,
+   "end": 19.46,
+   "name": "chews the ball",
+   "layer": "foley",
+   "sync": "ball in the mouth"
+  },
+  {
+   "time": 19.46,
+   "end": 19.7,
+   "name": "strokes the dog",
+   "layer": "foley",
+   "sync": "hand on the head"
+  },
+  {
+   "time": 19.7,
+   "end": 19.75,
+   "name": "happy hop",
+   "layer": "foley",
+   "sync": "hind paws land"
+  }
+ ]
+}
