@@ -2,10 +2,17 @@
 
 Read by the scheduled run. Channel: **STILLRISE** (brand kit in `projects/brand/stillrise/`).
 
-**Uploading (owner's decision, 2026-12-26).** The Windsor.ai team allows **1 YouTube upload per day** (the count resets
-at midnight Pacific = 15:00 WIB). The owner's other channel (*Kota Ngawur*, Windsor account 190818) uploads every two
-days, so STILLRISE uses the free days: **STILLRISE uploads only on ODD dates, Kota Ngawur on EVEN dates** (date = the
-Pacific day, i.e. from 15:00 WIB that date until 15:00 WIB the next day). The scheduled run fires 15:10 WIB on odd dates.
+**Uploading (owner's rule, 2026-12-26): never upload on the same day as Kota Ngawur.** The Windsor.ai team allows
+**1 YouTube upload per day** (the count resets at midnight Pacific = 15:00 WIB, so an upload "day" runs from 15:00 WIB
+to 15:00 WIB next day). The owner's other channel *Kota Ngawur* (Windsor account 190818, managed by another Claude
+session) uploads around 15:12 WIB on days that its own schedule picks. STILLRISE takes only days that Kota Ngawur
+leaves free. The scheduled run fires every day at 15:47 WIB and, before any upload, checks:
+1. `get_action_history` (connector youtube): if ANY upload_video (succeeded or failed) was run since 15:00 WIB today
+   (= 08:00Z), skip today.
+2. `list_triggers`: if any enabled scheduled task whose name or prompt is about uploading Kota Ngawur to YouTube is due
+   between now and 15:00 WIB tomorrow, skip today.
+3. Only if both are clear, upload (one video at most). Otherwise leave it pending for the next free day and say why.
+Never edit, pause or delete Kota Ngawur's scheduled tasks.
 - Upload only to the STILLRISE channel. Check `get_connectors` first: use the YouTube account whose name is the
   STILLRISE / former Quiet Stickman channel (previously id 197651). **Never upload to 190818 or any other account.**
   If STILLRISE is not connected, upload nothing, deliver the MP4 in chat and say it needs reconnecting.
