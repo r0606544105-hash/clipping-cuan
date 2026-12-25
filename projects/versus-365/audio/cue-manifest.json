@@ -1,0 +1,302 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 31.5,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.05,
+   "end": 1.45,
+   "name": "opening hit",
+   "layer": "foley",
+   "sync": "DAY 1"
+  },
+  {
+   "time": 0.15,
+   "end": 0.4,
+   "name": "lane light on (motivation)",
+   "layer": "foley",
+   "sync": "lane switches on"
+  },
+  {
+   "time": 0.2,
+   "end": 0.65,
+   "name": "heartbeat 72 bpm",
+   "layer": "music",
+   "sync": "DAY 1"
+  },
+  {
+   "time": 0.37,
+   "end": 0.62,
+   "name": "lane light on (discipline)",
+   "layer": "foley",
+   "sync": "lane switches on"
+  },
+  {
+   "time": 0.59,
+   "end": 0.84,
+   "name": "lane light on (obsession)",
+   "layer": "foley",
+   "sync": "lane switches on"
+  },
+  {
+   "time": 1.1,
+   "end": 23.7,
+   "name": "rep thuds and breaths",
+   "layer": "foley",
+   "sync": "chest at the bottom"
+  },
+  {
+   "time": 1.348,
+   "end": 1.383,
+   "name": "obsession counter tick",
+   "layer": "foley",
+   "sync": "counter +1"
+  },
+  {
+   "time": 1.62,
+   "end": 1.655,
+   "name": "motivation counter tick",
+   "layer": "foley",
+   "sync": "counter +1"
+  },
+  {
+   "time": 1.807,
+   "end": 1.842,
+   "name": "discipline counter tick",
+   "layer": "foley",
+   "sync": "counter +1"
+  },
+  {
+   "time": 7.373,
+   "end": 7.873,
+   "name": "motivation flops down",
+   "layer": "foley",
+   "sync": "\"Too hard.\""
+  },
+  {
+   "time": 7.6,
+   "end": 8.05,
+   "name": "card whoosh",
+   "layer": "foley",
+   "sync": "30 DAYS LATER"
+  },
+  {
+   "time": 8.05,
+   "end": 9.65,
+   "name": "card hit",
+   "layer": "foley",
+   "sync": "30 DAYS LATER"
+  },
+  {
+   "time": 8.85,
+   "end": 13.3,
+   "name": "tension pad (d30)",
+   "layer": "music",
+   "sync": "DAY 30"
+  },
+  {
+   "time": 9.1,
+   "end": 9.55,
+   "name": "heartbeat 80 bpm",
+   "layer": "music",
+   "sync": "DAY 30"
+  },
+  {
+   "time": 9.35,
+   "end": 9.85,
+   "name": "phone ping",
+   "layer": "foley",
+   "sync": "motivation scrolling"
+  },
+  {
+   "time": 10.7,
+   "end": 11.2,
+   "name": "phone ping",
+   "layer": "foley",
+   "sync": "motivation scrolling"
+  },
+  {
+   "time": 12.5,
+   "end": 12.95,
+   "name": "card whoosh",
+   "layer": "foley",
+   "sync": "120 DAYS LATER"
+  },
+  {
+   "time": 12.95,
+   "end": 14.55,
+   "name": "card hit",
+   "layer": "foley",
+   "sync": "120 DAYS LATER"
+  },
+  {
+   "time": 13.7,
+   "end": 18.3,
+   "name": "rain",
+   "layer": "ambience",
+   "sync": "DAY 120"
+  },
+  {
+   "time": 13.75,
+   "end": 18.5,
+   "name": "tension pad (d120)",
+   "layer": "music",
+   "sync": "DAY 120"
+  },
+  {
+   "time": 14.0,
+   "end": 14.45,
+   "name": "heartbeat 92 bpm",
+   "layer": "music",
+   "sync": "DAY 120"
+  },
+  {
+   "time": 16.623,
+   "end": 17.123,
+   "name": "motivation flops down",
+   "layer": "foley",
+   "sync": "\"\u2026never mind.\""
+  },
+  {
+   "time": 17.7,
+   "end": 18.15,
+   "name": "card whoosh",
+   "layer": "foley",
+   "sync": "240 DAYS LATER"
+  },
+  {
+   "time": 18.15,
+   "end": 19.75,
+   "name": "card hit",
+   "layer": "foley",
+   "sync": "240 DAYS LATER"
+  },
+  {
+   "time": 18.95,
+   "end": 21.99,
+   "name": "tension pad (d240)",
+   "layer": "music",
+   "sync": "DAY 240"
+  },
+  {
+   "time": 19.2,
+   "end": 19.65,
+   "name": "heartbeat 108 bpm",
+   "layer": "music",
+   "sync": "DAY 240"
+  },
+  {
+   "time": 19.55,
+   "end": 20.05,
+   "name": "phone ping",
+   "layer": "foley",
+   "sync": "motivation scrolling"
+  },
+  {
+   "time": 21.2,
+   "end": 21.9,
+   "name": "strained breath",
+   "layer": "foley",
+   "sync": "stuck mid-rep"
+  },
+  {
+   "time": 21.9,
+   "end": 22.4,
+   "name": "phone ping",
+   "layer": "foley",
+   "sync": "motivation scrolling"
+  },
+  {
+   "time": 21.96,
+   "end": 22.46,
+   "name": "obsession collapses",
+   "layer": "foley",
+   "sync": "arms give out"
+  },
+  {
+   "time": 21.96,
+   "end": 23.96,
+   "name": "burnout hit",
+   "layer": "foley",
+   "sync": "arms give out"
+  },
+  {
+   "time": 22.04,
+   "end": 25.24,
+   "name": "ear ring",
+   "layer": "foley",
+   "sync": "\"Burned out.\""
+  },
+  {
+   "time": 23.3,
+   "end": 23.75,
+   "name": "card whoosh",
+   "layer": "foley",
+   "sync": "365 DAYS LATER"
+  },
+  {
+   "time": 23.75,
+   "end": 25.35,
+   "name": "card hit",
+   "layer": "foley",
+   "sync": "365 DAYS LATER"
+  },
+  {
+   "time": 24.65,
+   "end": 31.45,
+   "name": "warm pad",
+   "layer": "music",
+   "sync": "DAY 365"
+  },
+  {
+   "time": 24.7,
+   "end": 26.9,
+   "name": "warm piano chords",
+   "layer": "music",
+   "sync": "DAY 365"
+  },
+  {
+   "time": 25.0,
+   "end": 25.5,
+   "name": "phone ping",
+   "layer": "foley",
+   "sync": "motivation scrolling"
+  },
+  {
+   "time": 25.4,
+   "end": 25.48,
+   "name": "caption accent (motivation)",
+   "layer": "foley",
+   "sync": "lane line"
+  },
+  {
+   "time": 26.9,
+   "end": 28.5,
+   "name": "riser",
+   "layer": "foley",
+   "sync": "\"Discipline finishes it.\""
+  },
+  {
+   "time": 26.9,
+   "end": 26.98,
+   "name": "caption accent (obsession)",
+   "layer": "foley",
+   "sync": "lane line"
+  },
+  {
+   "time": 28.4,
+   "end": 28.48,
+   "name": "caption accent (discipline)",
+   "layer": "foley",
+   "sync": "lane line"
+  },
+  {
+   "time": 30.25,
+   "end": 31.5,
+   "name": "final shimmer",
+   "layer": "music",
+   "sync": "Show up anyway."
+  }
+ ]
+}

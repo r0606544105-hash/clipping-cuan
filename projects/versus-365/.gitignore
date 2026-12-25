@@ -1,0 +1,5 @@
+audio/*.wav
+output/picture.mp4
+output/render.log
+source/__pycache__/
+source/common/__pycache__/

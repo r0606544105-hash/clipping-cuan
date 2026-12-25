@@ -31,3 +31,13 @@ Each: slug · hook → consequence → twist · final caption
 28. kindness · walks past someone struggling every day → one day it's him who falls → someone helps; next day he helps · "Be the hand / you needed."
 29. hobby-dust · the paint set / camera / keyboard collects dust like the guitar → plays one note · "Your talent / is waiting."
 30. time-jar · a jar of marbles = days left; he wastes them → few left → spends one marble on something that matters · "Count days / make them count."
+
+## Versus 365 series (current format; take the first one not yet in log.md / queue.json)
+Each: slug · three lanes (colour) · activity + counter · how they split · ending lines (one per lane) · closing header
+
+1. versus-365 · MOTIVATION (gold) / DISCIPLINE (cyan) / OBSESSION (red) · push-ups, rep counter · motivation quits day 1 and scrolls, discipline the same 10 a day, obsession frantic then burns out on day 240 · "Motivation starts it." / "Obsession burns out." / "Discipline finishes it." · "Show up anyway."
+2. spender-saver-investor · SPENDER (gold) / SAVER (cyan) / INVESTOR (green) · each drops coins into a jar, $ counter · spender buys gadgets and his jar empties, saver's jar fills slowly, investor plants coins in a pot that sprouts a money tree that grows faster after day 240 · "Spending feels good." / "Saving feels safe." / "Investing feels slow." · "Until it isn't."
+3. scroller-reader-writer · SCROLLER (gold) / READER (cyan) / WRITER (violet) · scroll count vs pages read vs pages written · scroller's thumb counter flies up but nothing changes, reader's shelf fills, writer's stack of pages becomes a book with his name · "Scrolling consumes." / "Reading feeds." / "Writing creates." · "What did you make today?"
+4. talent-practice-excuses · TALENT (gold) / PRACTICE (cyan) / EXCUSES (grey) · basketball shots, made-shot counter · talent scores easily then stops training, practice misses a lot on day 1 then becomes unstoppable, excuses sits with a list ("too tired", "raining") · "Talent fades." / "Practice stays." / "Excuses never score." · "Talent is a start, not a finish."
+5. sprinter-jogger-walker · SPRINTER (red) / JOGGER (cyan) / WALKER (gold) · treadmill, km counter · sprinter flies then collapses (shin splints), walker strolls then steps off, jogger keeps the same pace to the marathon · "Fast burns out." / "Slow gives up." / "Steady finishes." · "Find your pace."
+6. dreamer-planner-doer · DREAMER (violet) / PLANNER (gold) / DOER (cyan) · bricks laid on a wall, brick counter · dreamer only draws castles in the air, planner keeps redrawing the blueprint, doer lays one brick a day and has a house by day 365 · "Dreaming is free." / "Planning is safe." / "Doing builds." · "Lay one brick."

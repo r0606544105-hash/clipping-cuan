@@ -12,15 +12,22 @@ rest of the run making **tomorrow's** video carefully. A video that fails the qu
    not `ready`. If no entry is ready, skip Part A, say so in the report, and go on to Part B.
 
 ### Part B — make tomorrow's video (take your time; quality over speed)
-2. Pick the first idea in `ideas.md` whose slug is not in `log.md` or `queue.json`.
-3. Produce it with the `motion-kece-by-alb` skill, style **B10 Slice of Life**: read the skill's B10 workflow first.
-   9:16, 1080x1920, 60 fps, ~20 s, no narration, short English captions (max 2 lines), faceless white stickman,
-   original procedural music/Foley/ambience. Use `projects/tomorrow-ill-start/` as the quality bar and the reusable
-   base: copy `source/` to `projects/<slug>/source/`, re-author story.py (poses, walks, camera, captions, cues) and
-   adapt world.py/scene.py/make_audio.py to the new story (new props, new location details, new music mood).
-   Do not just re-skin the guitar story: each idea needs its own staging, props and acting.
-   Structure: hook in the first second → relatable behaviour repeated → exaggerated consequence → small hopeful twist
-   → final 2-line caption, and a last frame that loops back to the first.
+**Format since 2026-12-26: the "VERSUS 365" series** (owner's choice). Three glowing stickmen, three stacked lanes,
+one rep/score counter per lane, days jumping on black title cards (DAY 1 → 30 → 120 → 240 → 365), ending one line
+per lane. The base and quality bar is `projects/versus-365/` (Motivation vs Discipline vs Obsession, push-ups).
+2. Pick the first idea in the **"Versus 365 series"** section of `ideas.md` whose slug is not in `log.md` or `queue.json`.
+   (The older single-actor ideas in the first section are no longer used unless the owner asks.)
+3. Produce it with the `motion-kece-by-alb` skill, style **B10 Slice of Life** (read the skill's B10 workflow first):
+   9:16, 1080x1920, 60 fps, 25–35 s, no narration, short English captions (max 2 lines, Anton for DAY/labels/counters,
+   Poppins Bold for captions), original procedural music/Foley/ambience. Copy `projects/versus-365/source/` to
+   `projects/<slug>/source/` and re-author story.py (the three roles, their activity, rep schedules, counters,
+   collapses/turning points, captions, cues) and adapt scene.py/make_audio.py (lane names, colours, props, effects,
+   music mood). Each idea needs its own activity, props and acting, and its own ending lesson; never copy another
+   channel's video, title or lines. Keep the lane layout: text only in the left column (x 18–190 of 540) and the
+   header, actors in the lanes, nothing important below y 1620 or in the right-hand button rail.
+   Structure: hook in the first second (lanes switch on + a question) → DAY 1 contrast → day jumps where the roles
+   split apart → a visible turning point (someone quits / burns out / breaks through) → DAY 365 result → one line per
+   lane, then a 1-line closing header.
 4. Run the **quality gate** (below), fix everything it finds, and re-run it on the repaired range. Then write
    `projects/<slug>/README.md` (cue table, publishing copy, honest review status), commit and push the project with
    the final MP4, and add a queue entry with `"status": "ready"` plus title/description/tags/pinned_comment.
@@ -34,13 +41,13 @@ rest of the run making **tomorrow's** video carefully. A video that fails the qu
 - **Frames:** render a contact sheet every 0.25 s (80 frames) and LOOK at all of it, plus full-size stills at each
   caption, each cut and each contact moment. Fix: cropped heads/hands, props drawn in the wrong layer, the actor
   off-screen, empty or dead compositions, caption over the head/face area or over the key action.
-- **Captions:** max 2 lines, Poppins Bold, inside the 9:16 safe area (keep text between y=260 and y=1500 of 1920
+- **Captions:** max 2 lines, inside the 9:16 safe area (keep text between y=260 and y=1500 of 1920
   and 90 px from the sides: the Shorts/TikTok UI covers the bottom and right), on screen long enough to read
   (>= 0.6 s per short line), timed to the action they name.
 - **Story:** understandable with the sound off and without the captions; the twist is visible in the action.
 - **Sound:** every visible action that makes noise has its cue on the same frame (from the cue manifest); music
   mood follows the story; no clipping. Loudness of the final AAC: -16 to -18 LUFS integrated, true peak <= -1.0 dBTP.
-- **Technical:** ffprobe shows h264 1080x1920, 60/1, 19.5–21 s, AAC 48 kHz; MP4 under 100 MB.
+- **Technical:** ffprobe shows h264 1080x1920, 60/1, 25–35 s, AAC 48 kHz; MP4 under 100 MB.
 - **Watch it:** play/scrub the encoded MP4 at normal speed via extracted frames at 60 fps around every action, not
   just stills; record in the project README what was and was not checked.
 
