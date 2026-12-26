@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT/'common'))
 from drawing import Painter, clamp, mix, color, rgb
 from rig import smooth
 from fx import sprite, put, composite_actor
+import realism as RL
 import story as S
 
 ACCENT = {'mot': '#ffc23d', 'ego': '#b58cff', 'obs': '#ff4d4d', 'dis': '#7fdcff'}
@@ -107,6 +108,14 @@ def sky(im, t, cam):
             pts.append((i, yy))
         pts.append((560, 1000))
         p.poly(pts, c)
+        if k == 1:
+            for i in range(0, 561, 23):
+                u = i + ox
+                yy = yoff - 110*abs(math.sin(u/120 + 1.3)) - 50*abs(math.sin(u/33 + 1)) + 4
+                h = 18 + 14*abs(math.sin(u*.37))
+                for q in range(3):
+                    w = (9 - 2.5*q)
+                    p.poly([(i - w, yy - q*h*.28), (i, yy - h - q*h*.15), (i + w, yy - q*h*.28)], c)
 
 
 # ------------------------------------------------------------------ stairs
@@ -528,15 +537,22 @@ def frame(t, width=1080):
     p0, cam = world_painter(im, t)
     cx, cy, z, roll = cam
     sky(im, a, cam)
+    RL.clouds(im, a, cam)
+    RL.fog(im, a, cam)
     off_y = p0.offset[1]
     vis = ((-80 - off_y)/z, (1040 - off_y)/z)
     x_lo, x_hi = (-80 - p0.offset[0])/z, (620 - p0.offset[0])/z
     vis4 = (x_lo, x_hi, vis[0], vis[1])
-    lanterns(p0, a, vis4)
     stairs(p0, a, vis4)
-    if x_hi > S.X_TOP:
+    RL.stairs_detail(p0, a, vis4)
+    RL.light_pools(p0, a, vis4)
+    lanterns(p0, a, vis4)
+    if x_hi > S.X_TOP - 200:
         gate(p0, a)
+        RL.gate_detail(p0, a)
+    RL.embers(p0, a, vis4)
     n = S.seg_name(a)
+    RL.contact_shadows(p0, {ac: S.body(ac, a) for ac in S.ACTORS})
     bodies = {}
     for actor in S.ACTORS:
         s = S.body(actor, a)
@@ -548,10 +564,14 @@ def frame(t, width=1080):
             strength = .8 if actor != 'dis' else 1.0
             if actor == 'dis' and n == 'c6':
                 strength = 1.2 + .4*math.exp(-max(0, a - S.CHEER)/.4)
-            composite_actor(im, s, p0, halo, strength, ACCENT[actor])
+            RL.light_actor(im, s, p0, a, halo, strength, ACCENT[actor])
     phones(im, p0, t, bodies)
+    RL.live_ui(im, p0, a, t, bodies)
     debris(p0, a)
-    rain(im, a, cam)
+    RL.splashes(p0, a, vis4, t)
+    RL.rain_layers(im, a, cam, t)
+    RL.fog(im, a, cam, near=True)
+    RL.lens_drops(im, a, t, cam)
     lightning(im, a)
     im = apply_roll(im, roll)
     im = motion_blur(im, t)

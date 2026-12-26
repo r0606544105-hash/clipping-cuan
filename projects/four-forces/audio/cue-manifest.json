@@ -12,18 +12,18 @@
    "sync": "tension"
   },
   {
-   "time": 0.05,
-   "end": 0.17,
-   "name": "footsteps on stone",
-   "layer": "foley",
-   "sync": "each foot contact"
-  },
-  {
    "time": 0.3,
    "end": 0.75,
    "name": "frantic breath",
    "layer": "foley",
    "sync": "Almost there!!"
+  },
+  {
+   "time": 0.392,
+   "end": 0.512,
+   "name": "footsteps on stone",
+   "layer": "foley",
+   "sync": "each foot contact"
   },
   {
    "time": 1.62,

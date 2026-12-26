@@ -63,6 +63,8 @@ Y_TOP = -RISE*len(RISERS)                         # -2700
 X_START, X_GOAL = -150.0, X_TOP
 X_GATE = X_TOP + 330
 LIE_X = 5450.0
+HELP_X = 5700.0
+GRIP = (5590.0, -RISE*50 - 115)          # where their hands meet
 STAND_H, RUN_H = 143.0, 136.0
 STRIDE = 2*STEP_W                                 # feet land on tread centres
 
@@ -123,10 +125,10 @@ KEYS = {
     'ego': [(0, LINEUP['ego']), (BOLT['ego'], LINEUP['ego']), (7.60, -80), (9.40, 600), (10.80, 950),
             (12.60, 1400), (14.20, 1800), (SIT_EGO - .3, SIT_X['ego']), (99, SIT_X['ego'])],
     'obs': [(0, LINEUP['obs']), (BOLT['obs'], LINEUP['obs']), (6.50, 60), (7.60, 620), (9.40, 1520),
-            (10.80, 2200), (12.60, 3300), (17.60, 6000), (STALL, 6640), (CRASH, 6650), (99, 6650)],
+            (10.80, 2200), (12.60, 3300), (17.60, 6540), (STALL, 6650), (CRASH, 6660), (99, 6660)],
     'dis': [(0, LINEUP['dis']), (BOLT['dis'], LINEUP['dis']), (7.60, -10), (9.40, 280), (10.80, 470),
-            (12.60, 760), (15.60, 2700), (17.60, 3020), (22.60, 5180), (23.45, 5330), (25.25, 5330),
-            (26.50, 5560), (26.50001, 5900), (27.70, 6240), (27.70001, 6610), (28.90, X_STALL2),
+            (12.60, 760), (15.60, 2700), (17.60, 3020), (22.60, 5380), (23.45, 5700), (RUN2, 5700),
+            (26.50, 5900), (26.50001, 5900), (27.70, 6240), (27.70001, 6610), (28.90, X_STALL2),
             (CREST[1], X_SUMMIT - 50), (99, X_SUMMIT - 50)],
 }
 
@@ -157,7 +159,7 @@ def percent(actor, a):
             x = mix(6650, LIE_X, smooth((a - CRASH)/FALL_D))
     if actor == 'dis' and a >= CREST[0]:
         return 100
-    return int(clamp((x - X_START)/(X_GOAL - X_START), 0, .99)*100)
+    return min(99, round(clamp((x - X_START)/(X_GOAL - X_START))*100))
 
 
 # --------------------------------------------------------- poses
@@ -209,9 +211,12 @@ def run(x, t, tired=0., tremble=0., frantic=0.):
         p[key] = _reach(hip, (fx, fy))
         p[pk] = 0. if up == 0 else (10 if u > .75 else -10)
     sw = math.sin(2*math.pi*ph)
-    amp = mix(36, 6, tired) + 26*frantic
-    p['hand'] = R(mix(-2, 6, tired) + amp*sw, mix(66, 96, tired) - mix(12, 0, tired)*sw - 30*frantic*abs(sw))
-    p['far'] = R(mix(-2, 4, tired) - amp*sw, mix(66, 96, tired) + mix(12, 0, tired)*sw - 30*frantic*abs(sw))
+    amp = mix(1., .2, tired)*(1 + .5*frantic)
+    def arm(s_):                                   # s_ = +1 hand forward, -1 hand back
+        fx = mix(6, 40, (s_ + 1)/2); fy = mix(78, 40, (s_ + 1)/2)
+        return R(mix(4, fx, amp), mix(92, fy - 14*frantic*max(0, s_), amp))
+    p['hand'] = arm(-sw); p['far'] = arm(sw)
+    p['hb'] = 1; p['fb'] = 1
     if tremble:
         p['head'] += tremble*2*math.sin(t*31)
     return p
@@ -360,7 +365,7 @@ def obs_pose(a):
         p['hand'] = R(20, 62); p['far'] = R(14, 66)
         return p
     if a < STALL:
-        rn = run(x, a, frantic=1 - smooth((a - 17.6)/1.2)*.5, tired=smooth((a - 18.0)/1.2)*.6)
+        rn = run(x, a, frantic=1 - smooth((a - 17.6)/1.2)*.5, tired=smooth((a - 17.0)/.6)*.85)
         if a < BOLT['obs'] + .2:
             return to_run(stand_at(LINEUP['obs'], 1, a), rn, smooth((a - BOLT['obs'])/.2))
         return rn
@@ -369,10 +374,14 @@ def obs_pose(a):
     start = run(pos('obs', CRASH), CRASH, tired=1., tremble=1.5)
     if a < LAND:
         return falling(a, start)
-    if a < HELP[0] + .6:
-        return lying(a, lift=smooth((a - HELP[0])/.5))
+    if a < HELP[1] - .3:
+        p = lying(a, lift=smooth((a - HELP[0])/.5))
+        g = smooth((a - HELP[0] - .25)/.4)
+        p['hand'] = (p['hand'], A(*GRIP), g) if g > 0 else p['hand']
+        return p
     sp = sit_step(LIE_X + 40, a, look=smooth((a - LOOKUP['obs'])/.45), slump=1 - smooth((a - 25.5)/.6))
-    return blend(relative_hands(lying(a, 1)), relative_hands(sp), smooth((a - HELP[0] - .6)/.6))
+    lp = lying(a, 1); lp['hand'] = A(*GRIP)
+    return blend(relative_hands(lp), relative_hands(sp), smooth((a - HELP[1] + .3)/.6))
 
 
 def dis_pose(a):
@@ -383,14 +392,16 @@ def dis_pose(a):
         if a > 6.6:
             p['head'] = 4 - 10*smooth((a - 6.6)/.3)
         return p
-    if n == 'c5' and a < RUN2 + .05:
-        st = stand_at(x, 1, a)
-        q = smooth((a - HELP[0])/.4)*(1 - smooth((a - HELP[1] + .35)/.35))
-        st['hand'] = (R(8, 100), R(70, 60), q)        # a hand down to Obsession
-        st['torso'] = -90 + 14*q; st['head'] = 4 + 22*q
-        if a < HELP[0]:
-            return to_run(run(5330, HELP[0] - .3), st, smooth((a - 23.4)/.3))
+    if n == 'c5' and a < RUN2:
+        st = stand_at(HELP_X, -1, a)                  # turned back down the stairs to Obsession
+        q = smooth((a - HELP[0])/.45)*(1 - smooth((a - HELP[1] + .3)/.3))
+        st['torso'] = -90 + 45*q; st['head'] = 4 + 20*q
+        full = dict(st); full['torso'] = -45; full['head'] = 24
+        sh = skeleton(full, a)['shoulder']
+        st['hand'] = (R(8, 100), R((GRIP[0] - sh[0])*-1, GRIP[1] - sh[1]), q)
         return st
+    if n == 'c4' and a > 23.3:
+        return to_run(run(x, a), stand_at(HELP_X, 1, a), smooth((a - 23.3)/.15))
     if n == 'c6' or a >= CREST[0]:
         if a < STANDUP[0]:
             return run(x, a, tired=1 - smooth((a - CREST[0])/.2))
@@ -406,8 +417,6 @@ def dis_pose(a):
         return p
     if n == 'c5' and a >= STALL2[0]:
         return run(x, a, tired=1., tremble=1.4)
-    if n == 'c4' and a > 23.3:
-        return to_run(run(x, a), stand_at(5330, 1, a), smooth((a - 23.3)/.15))
     rn = run(x, a, tired=.15 + .1*(S_storm(a) > .5))
     if a < BOLT['dis'] + .3:
         return to_run(stand_at(LINEUP['dis'], 1, a), rn, smooth((a - BOLT['dis'])/.3))
@@ -561,9 +570,9 @@ def camera(t):
         hx, hy = head('obs', a)
         return (hx - 30, hy + 30, mix(1.15, 1.75, eo(q)), 0.)
     if name == 'dis_arrives':
-        return (mix(5260, 5320, q), gy(5400) - 140, mix(.70, .76, eo(q)), 0.)
+        return (mix(5420, 5480, q), gy(5450) - 150, mix(.62, .68, eo(q)), 0.)
     if name == 'help_low':
-        return (LIE_X - 20, gy(LIE_X) - 110, mix(.95, 1.08, eo(q)), 3.)
+        return (mix(5560, 5580, q), gy(LIE_X) - 120, mix(1.00, 1.15, eo(q)), mix(4, 1, q))
     if name == 'run2_follow':
         x, y = at('dis', a)
         return (x + 80, y + 70, mix(.78, .86, eo(q)), -2.)
@@ -687,3 +696,18 @@ LABELS = [
     (29.60, 30.85, 'SUNRISE', 'yellow'),
 ]
 CARD_HITS = [s[0] for s in SEGMENTS]
+
+
+def viewers(a):
+    """Ego's live audience: big at the start, gone in the storm."""
+    if a < 4.0:
+        return 1240
+    if a < 12.6:
+        return int(1240 - (a - 4.0)*60)
+    if a < DEAD_PHONE:
+        return max(0, int(724*(1 - smooth((a - 12.6)/(DEAD_PHONE - 12.6 - .1)))))
+    return 0
+
+
+COMMENTS = [(4.6, 'lol W'), (5.0, 'GOAT'), (9.5, 'go go go'), (9.9, 'so fast'), (10.3, 'king'),
+            (13.0, 'boring'), (13.4, 'bye'), (13.8, 'left')]
