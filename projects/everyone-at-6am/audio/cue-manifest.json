@@ -1,0 +1,393 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 38.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 0.5,
+   "name": "heartbeat (cold open)",
+   "layer": "foley",
+   "sync": "tension"
+  },
+  {
+   "time": 0.3,
+   "end": 0.75,
+   "name": "straining breath",
+   "layer": "foley",
+   "sync": "Come on"
+  },
+  {
+   "time": 1.62,
+   "end": 1.97,
+   "name": "shoe slips on wet asphalt",
+   "layer": "foley",
+   "sync": "hook cliffhanger"
+  },
+  {
+   "time": 1.66,
+   "end": 1.91,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "4:30 AM (cream flash)"
+  },
+  {
+   "time": 1.8,
+   "end": 8.0,
+   "name": "pad (c1)",
+   "layer": "music",
+   "sync": "c1"
+  },
+  {
+   "time": 1.8,
+   "end": 2.8,
+   "name": "cut hit",
+   "layer": "foley",
+   "sync": "bedroom"
+  },
+  {
+   "time": 1.8,
+   "end": 2.9,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 1.8,
+   "end": 3.55,
+   "name": "bedroom clock ticking",
+   "layer": "ambience",
+   "sync": "bedroom shots"
+  },
+  {
+   "time": 1.85,
+   "end": 2.95,
+   "name": "alarm clock 4:30",
+   "layer": "foley",
+   "sync": "4:30 AM"
+  },
+  {
+   "time": 3.0,
+   "end": 3.16,
+   "name": "alarm slapped off",
+   "layer": "foley",
+   "sync": "snooze"
+  },
+  {
+   "time": 3.52,
+   "end": 3.97,
+   "name": "whip pan to the hill",
+   "layer": "foley",
+   "sync": "whip_hill"
+  },
+  {
+   "time": 3.85,
+   "end": 5.25,
+   "name": "hilltop reveal",
+   "layer": "foley",
+   "sync": "SUNRISE POINT 12 km"
+  },
+  {
+   "time": 4.8,
+   "end": 7.6,
+   "name": "bedroom clock ticking",
+   "layer": "ambience",
+   "sync": "bedroom shots"
+  },
+  {
+   "time": 4.85,
+   "end": 6.45,
+   "name": "roommate laughs",
+   "layer": "foley",
+   "sync": "At 4 AM? HAHA!"
+  },
+  {
+   "time": 5.55,
+   "end": 6.75,
+   "name": "roommate laughs",
+   "layer": "foley",
+   "sync": "You'll be back"
+  },
+  {
+   "time": 6.9,
+   "end": 7.4,
+   "name": "breath in",
+   "layer": "foley",
+   "sync": "Watch me"
+  },
+  {
+   "time": 7.6,
+   "end": 13.0,
+   "name": "pad (c2)",
+   "layer": "music",
+   "sync": "c2"
+  },
+  {
+   "time": 7.6,
+   "end": 8.7,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 7.62,
+   "end": 7.78,
+   "name": "door shuts",
+   "layer": "foley",
+   "sync": "THE RUN."
+  },
+  {
+   "time": 7.832,
+   "end": 7.952,
+   "name": "footsteps on asphalt",
+   "layer": "foley",
+   "sync": "each foot contact"
+  },
+  {
+   "time": 9.9,
+   "end": 11.1,
+   "name": "bedroom clock ticking",
+   "layer": "ambience",
+   "sync": "bedroom shots"
+  },
+  {
+   "time": 9.92,
+   "end": 10.37,
+   "name": "phone tap",
+   "layer": "foley",
+   "sync": "friends_phone"
+  },
+  {
+   "time": 10.0,
+   "end": 11.3,
+   "name": "roommates laugh at phone",
+   "layer": "foley",
+   "sync": "He's still running? lol"
+  },
+  {
+   "time": 12.6,
+   "end": 19.0,
+   "name": "pad (c3)",
+   "layer": "music",
+   "sync": "c3"
+  },
+  {
+   "time": 12.6,
+   "end": 13.7,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 13.35,
+   "end": 15.95,
+   "name": "thunder",
+   "layer": "ambience",
+   "sync": "lightning"
+  },
+  {
+   "time": 13.6,
+   "end": 14.1,
+   "name": "heartbeat",
+   "layer": "foley",
+   "sync": "tension"
+  },
+  {
+   "time": 14.6,
+   "end": 15.1,
+   "name": "straining",
+   "layer": "foley",
+   "sync": "Come on"
+  },
+  {
+   "time": 15.98,
+   "end": 16.38,
+   "name": "shoe slips",
+   "layer": "foley",
+   "sync": "flash shots"
+  },
+  {
+   "time": 16.05,
+   "end": 17.0,
+   "name": "tumble whoosh",
+   "layer": "foley",
+   "sync": "fall"
+  },
+  {
+   "time": 16.22,
+   "end": 16.57,
+   "name": "shout",
+   "layer": "foley",
+   "sync": "NO!!"
+  },
+  {
+   "time": 16.35,
+   "end": 16.85,
+   "name": "tumbling hits",
+   "layer": "foley",
+   "sync": "fall"
+  },
+  {
+   "time": 16.99,
+   "end": 17.69,
+   "name": "body hits the road",
+   "layer": "foley",
+   "sync": "impact (white flash)"
+  },
+  {
+   "time": 16.99,
+   "end": 17.89,
+   "name": "impact hit",
+   "layer": "foley",
+   "sync": "impact"
+  },
+  {
+   "time": 18.6,
+   "end": 24.0,
+   "name": "pad (c4)",
+   "layer": "music",
+   "sync": "c4"
+  },
+  {
+   "time": 18.6,
+   "end": 19.7,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 19.0,
+   "end": 19.45,
+   "name": "chat notification",
+   "layer": "foley",
+   "sync": "ROOMMATES"
+  },
+  {
+   "time": 19.9,
+   "end": 20.35,
+   "name": "chat notification",
+   "layer": "foley",
+   "sync": "ROOMMATES"
+  },
+  {
+   "time": 20.25,
+   "end": 22.85,
+   "name": "thunder",
+   "layer": "ambience",
+   "sync": "lightning"
+  },
+  {
+   "time": 22.75,
+   "end": 25.35,
+   "name": "thunder",
+   "layer": "ambience",
+   "sync": "lightning"
+  },
+  {
+   "time": 23.6,
+   "end": 29.3,
+   "name": "pad (c5)",
+   "layer": "music",
+   "sync": "c5"
+  },
+  {
+   "time": 23.6,
+   "end": 24.7,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 23.65,
+   "end": 24.65,
+   "name": "deep breath",
+   "layer": "foley",
+   "sync": "he gets up"
+  },
+  {
+   "time": 24.15,
+   "end": 24.55,
+   "name": "stands up",
+   "layer": "foley",
+   "sync": "One more try"
+  },
+  {
+   "time": 25.2,
+   "end": 27.7,
+   "name": "build riser",
+   "layer": "foley",
+   "sync": "second run"
+  },
+  {
+   "time": 27.6,
+   "end": 28.1,
+   "name": "heartbeat (99% again)",
+   "layer": "foley",
+   "sync": "tension"
+  },
+  {
+   "time": 28.9,
+   "end": 38.0,
+   "name": "pad (c6)",
+   "layer": "music",
+   "sync": "c6"
+  },
+  {
+   "time": 28.9,
+   "end": 30.0,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 28.9,
+   "end": 29.4,
+   "name": "last push",
+   "layer": "foley",
+   "sync": "crest (white flash)"
+  },
+  {
+   "time": 28.9,
+   "end": 31.1,
+   "name": "sunrise hit",
+   "layer": "foley",
+   "sync": "100%"
+  },
+  {
+   "time": 30.4,
+   "end": 30.58,
+   "name": "phone camera shutter",
+   "layer": "foley",
+   "sync": "photo"
+  },
+  {
+   "time": 31.1,
+   "end": 31.7,
+   "name": "victory shout",
+   "layer": "foley",
+   "sync": "arms up"
+  },
+  {
+   "time": 32.6,
+   "end": 34.3,
+   "name": "bedroom clock ticking",
+   "layer": "ambience",
+   "sync": "bedroom shots"
+  },
+  {
+   "time": 32.7,
+   "end": 33.15,
+   "name": "photo arrives in the chat",
+   "layer": "foley",
+   "sync": "photo card"
+  },
+  {
+   "time": 34.3,
+   "end": 35.7,
+   "name": "pull-out whoosh",
+   "layer": "foley",
+   "sync": "pull_out"
+  }
+ ]
+}
