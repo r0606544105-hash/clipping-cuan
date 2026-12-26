@@ -1,0 +1,337 @@
+{
+ "timeline": "source/story.py",
+ "sample_rate": 48000,
+ "duration": 38.0,
+ "voice_over": false,
+ "cues": [
+  {
+   "time": 0.0,
+   "end": 0.5,
+   "name": "heartbeat (cold open)",
+   "layer": "foley",
+   "sync": "tension"
+  },
+  {
+   "time": 0.05,
+   "end": 0.17,
+   "name": "footsteps on stone",
+   "layer": "foley",
+   "sync": "each foot contact"
+  },
+  {
+   "time": 0.3,
+   "end": 0.75,
+   "name": "frantic breath",
+   "layer": "foley",
+   "sync": "Almost there!!"
+  },
+  {
+   "time": 1.62,
+   "end": 1.97,
+   "name": "foot slips",
+   "layer": "foley",
+   "sync": "hook cliffhanger"
+  },
+  {
+   "time": 1.66,
+   "end": 1.91,
+   "name": "time-jump whoosh",
+   "layer": "foley",
+   "sync": "2 HOURS EARLIER"
+  },
+  {
+   "time": 1.8,
+   "end": 8.0,
+   "name": "pad (c1)",
+   "layer": "music",
+   "sync": "c1"
+  },
+  {
+   "time": 1.8,
+   "end": 2.8,
+   "name": "cut hit",
+   "layer": "foley",
+   "sync": "start"
+  },
+  {
+   "time": 1.8,
+   "end": 2.9,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 2.05,
+   "end": 2.55,
+   "name": "hype shout",
+   "layer": "foley",
+   "sync": "LET'S GOOO!"
+  },
+  {
+   "time": 3.37,
+   "end": 3.82,
+   "name": "whip-tilt up the stairs",
+   "layer": "foley",
+   "sync": "whip_up"
+  },
+  {
+   "time": 3.7,
+   "end": 5.3,
+   "name": "gate reveal",
+   "layer": "foley",
+   "sync": "1,000 STEPS"
+  },
+  {
+   "time": 4.5,
+   "end": 5.7,
+   "name": "Ego laughs",
+   "layer": "foley",
+   "sync": "You? Too slow lol"
+  },
+  {
+   "time": 5.62,
+   "end": 6.02,
+   "name": "whip pan with the sprinters",
+   "layer": "foley",
+   "sync": "bolt_whip"
+  },
+  {
+   "time": 6.7,
+   "end": 7.2,
+   "name": "calm breath",
+   "layer": "foley",
+   "sync": "One step at a time"
+  },
+  {
+   "time": 7.6,
+   "end": 13.0,
+   "name": "pad (c2)",
+   "layer": "music",
+   "sync": "c2"
+  },
+  {
+   "time": 7.6,
+   "end": 8.7,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 9.45,
+   "end": 9.9,
+   "name": "phone camera beep",
+   "layer": "foley",
+   "sync": "Look at me!"
+  },
+  {
+   "time": 12.6,
+   "end": 18.0,
+   "name": "pad (c3)",
+   "layer": "music",
+   "sync": "c3"
+  },
+  {
+   "time": 12.6,
+   "end": 13.7,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 13.15,
+   "end": 15.75,
+   "name": "thunder",
+   "layer": "ambience",
+   "sync": "lightning"
+  },
+  {
+   "time": 13.4,
+   "end": 13.56,
+   "name": "Motivation sits down",
+   "layer": "foley",
+   "sync": "Not today..."
+  },
+  {
+   "time": 14.3,
+   "end": 14.8,
+   "name": "phone dies",
+   "layer": "foley",
+   "sync": "LIVE 0 VIEWERS"
+  },
+  {
+   "time": 15.0,
+   "end": 15.16,
+   "name": "Ego sits down",
+   "layer": "foley",
+   "sync": "Nobody's watching?"
+  },
+  {
+   "time": 16.45,
+   "end": 19.05,
+   "name": "thunder",
+   "layer": "ambience",
+   "sync": "lightning"
+  },
+  {
+   "time": 17.6,
+   "end": 24.0,
+   "name": "pad (c4)",
+   "layer": "music",
+   "sync": "c4"
+  },
+  {
+   "time": 17.6,
+   "end": 18.7,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 17.82,
+   "end": 18.12,
+   "name": "crash zoom",
+   "layer": "foley",
+   "sync": "crash_zoom"
+  },
+  {
+   "time": 17.9,
+   "end": 18.4,
+   "name": "heartbeat",
+   "layer": "foley",
+   "sync": "tension"
+  },
+  {
+   "time": 18.1,
+   "end": 19.3,
+   "name": "crash zoom hit",
+   "layer": "foley",
+   "sync": "99%"
+  },
+  {
+   "time": 19.98,
+   "end": 20.38,
+   "name": "legs give way",
+   "layer": "foley",
+   "sync": "flash shots"
+  },
+  {
+   "time": 20.05,
+   "end": 21.0,
+   "name": "tumble whoosh",
+   "layer": "foley",
+   "sync": "fall"
+  },
+  {
+   "time": 20.22,
+   "end": 20.57,
+   "name": "shout",
+   "layer": "foley",
+   "sync": "NO!!"
+  },
+  {
+   "time": 20.35,
+   "end": 20.85,
+   "name": "hits on the steps",
+   "layer": "foley",
+   "sync": "fall"
+  },
+  {
+   "time": 20.99,
+   "end": 21.69,
+   "name": "body hits the landing",
+   "layer": "foley",
+   "sync": "impact (white flash)"
+  },
+  {
+   "time": 20.99,
+   "end": 21.89,
+   "name": "impact hit",
+   "layer": "foley",
+   "sync": "impact"
+  },
+  {
+   "time": 21.95,
+   "end": 24.55,
+   "name": "thunder",
+   "layer": "ambience",
+   "sync": "lightning"
+  },
+  {
+   "time": 23.6,
+   "end": 29.3,
+   "name": "pad (c5)",
+   "layer": "music",
+   "sync": "c5"
+  },
+  {
+   "time": 23.6,
+   "end": 24.7,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 23.9,
+   "end": 24.7,
+   "name": "Discipline breathes",
+   "layer": "foley",
+   "sync": "Get up"
+  },
+  {
+   "time": 25.2,
+   "end": 27.7,
+   "name": "build riser",
+   "layer": "foley",
+   "sync": "last climb"
+  },
+  {
+   "time": 27.6,
+   "end": 28.1,
+   "name": "heartbeat (99%)",
+   "layer": "foley",
+   "sync": "tension"
+  },
+  {
+   "time": 28.9,
+   "end": 38.0,
+   "name": "pad (c6)",
+   "layer": "music",
+   "sync": "c6"
+  },
+  {
+   "time": 28.9,
+   "end": 30.0,
+   "name": "chapter hit",
+   "layer": "foley",
+   "sync": "chapter header"
+  },
+  {
+   "time": 28.9,
+   "end": 29.4,
+   "name": "last step",
+   "layer": "foley",
+   "sync": "crest (white flash)"
+  },
+  {
+   "time": 28.9,
+   "end": 31.1,
+   "name": "sunrise hit",
+   "layer": "foley",
+   "sync": "100%"
+  },
+  {
+   "time": 30.6,
+   "end": 31.2,
+   "name": "victory shout",
+   "layer": "foley",
+   "sync": "arms up"
+  },
+  {
+   "time": 34.3,
+   "end": 35.7,
+   "name": "pull-out whoosh",
+   "layer": "foley",
+   "sync": "pull_out"
+  }
+ ]
+}
